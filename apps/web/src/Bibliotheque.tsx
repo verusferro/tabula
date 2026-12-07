@@ -324,7 +324,7 @@ type Fenetre =
 type Renommage = { cle: string }
 
 /** Le menu du clic droit : sur des tuiles, ou sur le fond ; ou celui du bouton « Trier ». */
-type Menu = { x: number; y: number } & ({ type: 'tuiles'; cles: string[] } | { type: 'fond' } | { type: 'tri' })
+type Menu = { x: number; y: number } & ({ type: 'tuiles'; cles: string[] } | { type: 'fond' } | { type: 'tri'; largeur: number })
 
 /** Où ce qu'on glisse prendrait place, dans un dossier rangé à la main : avant ou après cette tuile. */
 interface Insertion {
@@ -2156,7 +2156,11 @@ function BibliothequeBureau({
         </div>
       )}
       {menu && (
-        <div className="biblio-calque-menu">
+        <div
+          className="biblio-calque-menu"
+          data-menu={menu.type}
+          style={menu.type === 'tri' ? ({ '--biblio-tri-largeur': `${Math.max(Math.round(menu.largeur), 156)}px` } as Record<string, string>) : undefined}
+        >
           <MenuContextuel x={menu.x} y={menu.y} entrees={entreesDuMenu(menu)} fermer={() => setMenu(null)} />
         </div>
       )}
@@ -2421,8 +2425,8 @@ function BibliothequeBureau({
                 aria-label={t('biblio.tri.bouton', { tri: t(`biblio.tri.${tri}`) })}
                 title={t('biblio.tri')}
                 onClick={(ev) => {
-                  const r = ev.currentTarget.getBoundingClientRect()
-                  setMenu((m) => (m?.type === 'tri' ? null : { x: r.left, y: r.bottom + 6, type: 'tri' }))
+                  const r = (ev.currentTarget.closest('.notak-ilot') ?? ev.currentTarget).getBoundingClientRect()
+                  setMenu((m) => (m?.type === 'tri' ? null : { x: r.left, y: r.bottom + 8, largeur: r.width, type: 'tri' }))
                 }}
               >
                 <Icone nom={ICONE_TRI[tri]} taille={16} />

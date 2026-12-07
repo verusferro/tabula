@@ -4352,6 +4352,23 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
   transform: rotate(180deg);
 }
 
+/* Menu de tri : bord gauche, icône (12 px) et libellé (34 px) alignés au pixel sur la pilule du déclencheur. */
+.biblio-calque-menu[data-menu='tri'] .notak-menu-ctx {
+  min-width: var(--biblio-tri-largeur, 156px);
+  width: max-content;
+  transform-origin: top left;
+}
+
+.biblio-calque-menu[data-menu='tri'] .notak-menu {
+  padding: 5px;
+  gap: 2px;
+}
+
+.biblio-calque-menu[data-menu='tri'] .notak-e {
+  padding: 6px 7px;
+  gap: 6px;
+}
+
 .biblio-tri-choix[aria-pressed='true'] {
   background: var(--notak-selection, #323b4a);
   color: var(--notak-fond, #fff);
