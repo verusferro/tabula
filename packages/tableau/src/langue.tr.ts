@@ -52,6 +52,7 @@ export const tr: Textes = {
   "reglages.langue.auto": "Otomatik",
   "reglages.langue.fr": "Français",
   "reglages.langue.en": "English",
+  "reglages.langue.tr": "Türkçe",
   "reglages.compte.photoChanger": "Fotoğrafı değiştir",
   "reglages.compte.photoChoisir": "Fotoğraf seç",
   "reglages.compte.photoRetirer": "Fotoğrafı kaldır",
