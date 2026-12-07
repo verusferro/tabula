@@ -23,7 +23,7 @@ import { ouvrirFil } from './elements/decor/etat'
 import { cleEpingleLibre } from './elements/commentaire/Epingle'
 import { type DetailImport, EVENEMENT_IMPORT, operationsDImport } from './recevoirImport'
 import { type Point, type Rect, centre, chevauche, depuisCoins, englobant, point, soustraire } from './coeur/geometrie'
-import { type Hauteur, hauteurTiree, memeHauteur } from './coeur/hauteur'
+import { type Hauteur, hauteurPx, hauteurSuivie, hauteurTiree, hauteurVers, memeHauteur } from './coeur/hauteur'
 import { CANEVAS, type Fond, NOMS_CANEVAS, estLibre, estNomme, estSombre, fondParDefaut, fondRange, pointsAllumes } from './coeur/fond'
 import { creerLimiteur } from './coeur/limiteur'
 import { type Magasin, enLectureSeule, sansCorbeille } from './coeur/magasin'
@@ -3038,8 +3038,8 @@ export function Toile({ magasin: source, services = {}, cameraInitiale, surCamer
       }
       const n = g.borne && noeudDe(g.id)
       if (g.borne && n) {
-        const h = hauteurTiree(g.borne.px + (ici.y - g.depart.y) * cam.PX_PAR_UG, hauteurNaturelle(n))
-        pas.push({ type: 'borner', id: g.id, de: g.borne.de ?? null, vers: h ?? null })
+        const h = hauteurSuivie(g.borne.px + (ici.y - g.depart.y) * cam.PX_PAR_UG, hauteurNaturelle(n))
+        pas.push({ type: 'borner', id: g.id, de: g.borne.de ?? null, vers: h })
       }
       return magasin.appliquerSeulement(pas)
     }
@@ -3342,7 +3342,10 @@ export function Toile({ magasin: source, services = {}, cameraInitiale, surCamer
    * Un groupe se pose l'un après l'autre, du haut gauche au bas droit (500 ms en tout, 50 ms d'écart au plus, d'un
    * coup au-delà de 50 éléments). `conclure` inscrit le geste ; un nouveau geste ou un zoom y mettent fin d'emblée.
    */
-  const animerFin = (cibles: { id: Id; x: number; y: number; largeur: number; ligne: boolean }[], conclure: () => void) => {
+  const animerFin = (
+    cibles: { id: Id; x: number; y: number; largeur: number; ligne: boolean; borne?: { vers: Hauteur | undefined; naturelle: number } }[],
+    conclure: () => void,
+  ) => {
     finRedim.current?.()
     const ordre = [...cibles].sort((a, b) => a.y - b.y || a.x - b.x)
     const ecart = ordre.length > 1 && ordre.length <= 50 ? Math.min(50, 500 / ordre.length) : 0
@@ -3358,6 +3361,8 @@ export function Toile({ magasin: source, services = {}, cameraInitiale, surCamer
         const sorties: Operation[] = []
         if (x !== el.x || y !== el.y) sorties.push({ type: 'deplacer', id: c.id, de: [el.x, el.y], vers: [x, y] })
         if (largeur !== el.largeur) sorties.push({ type: 'redimensionner', id: c.id, de: el.largeur, vers: largeur })
+        const h = c.borne && hauteurVers(el.hauteur, c.borne.vers, c.borne.naturelle, final)
+        if (c.borne && !memeHauteur(h, el.hauteur)) sorties.push({ type: 'borner', id: c.id, de: el.hauteur ?? null, vers: h ?? null })
         return sorties
       })
       if (pas.length > 0) magasin.appliquerSeulement(pas)
@@ -3439,9 +3444,16 @@ export function Toile({ magasin: source, services = {}, cameraInitiale, surCamer
         }
         magasin.inscrire(pas)
       }
+      // La hauteur a suivi le pointeur sans arrondi : elle rejoint la grille (`hauteurTiree`) avec la largeur.
+      const n = g.borne && noeudDe(g.id)
+      const naturelle = n ? hauteurNaturelle(n) : 0
+      const borne = n ? { vers: hauteurTiree(hauteurPx(el.hauteur, naturelle), naturelle), naturelle } : undefined
       // Une poignée qui change le contenu travaille déjà en entiers ; les autres rejoignent la grille en douceur.
-      if (g.avant) return conclure()
-      animerFin([{ id: g.id, x: el.x, y: el.y, largeur: largeurTiree(el.largeur, g.min), ligne: false }], conclure)
+      if (g.avant) {
+        if (borne && !memeHauteur(el.hauteur, borne.vers)) magasin.appliquerSeulement([{ type: 'borner', id: g.id, de: el.hauteur ?? null, vers: borne.vers ?? null }])
+        return conclure()
+      }
+      animerFin([{ id: g.id, x: el.x, y: el.y, largeur: largeurTiree(el.largeur, g.min), ligne: false, ...(borne ? { borne } : {}) }], conclure)
       return
     }
     const visee = cible.current

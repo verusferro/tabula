@@ -1,5 +1,5 @@
-import { type RefObject, useRef } from 'react'
-import { type Hauteur, hauteurTiree, memeHauteur } from '../../coeur/hauteur'
+import { type RefObject, useEffect, useRef } from 'react'
+import { type Hauteur, hauteurPx, hauteurSuivie, hauteurTiree, hauteurVers, memeHauteur } from '../../coeur/hauteur'
 import type { Element, Operation } from '../../coeur/tableau'
 import type { ContexteToile } from '../types'
 import { t } from '../../langue'
@@ -21,13 +21,17 @@ interface Geste {
 }
 
 /**
- * La poignée de hauteur d'un élément rangé dans une colonne, au bas de sa carte : on la tire, la carte suit, et le
- * geste n'entre dans l'historique qu'au relâchement. Mêmes règles que la poignée du coin d'un élément libre
- * (`hauteurTiree` : calée sur la grille, jamais sous une ligne, rendue au contenu quand elle en est proche). Un
- * double-clic rend la hauteur au contenu. Les boutons « Hauteur − / + » de la barre font la même chose, d'un cran.
+ * La poignée de hauteur d'un élément rangé dans une colonne, au bas de sa carte : on la tire, la carte suit le pointeur
+ * sans arrondi, et au relâchement elle rejoint en douceur la hauteur de `hauteurTiree` (calée sur la grille, jamais sous
+ * une ligne, rendue au contenu quand elle en est proche), comme la poignée du coin d'un élément libre. Le geste n'entre
+ * dans l'historique qu'une fois posé. Un double-clic rend la hauteur au contenu. Les boutons « Hauteur − / + » de la
+ * barre font la même chose, d'un cran.
  */
 export function PoigneeHauteur({ element, carte, contexte }: { element: Element; carte: RefObject<HTMLDivElement | null>; contexte: ContexteToile }) {
   const geste = useRef<Geste | null>(null)
+  /** Termine tout de suite le retour vers la grille en cours, s'il y en a un. */
+  const retour = useRef<(() => void) | null>(null)
+  useEffect(() => () => retour.current?.(), [])
   const { magasin } = contexte
 
   const poser = (g: Geste, vers: Hauteur | undefined) => {
@@ -40,7 +44,25 @@ export function PoigneeHauteur({ element, carte, contexte }: { element: Element;
     geste.current = null
     if (!g) return
     if (annuler) return poser(g, g.depart)
-    if (!memeHauteur(g.depart, g.courante)) magasin.inscrire([{ type: 'borner', id: element.id, de: g.depart ?? null, vers: g.courante ?? null }])
+    const noeud = carte.current
+    const naturelle = noeud ? hauteurNaturelle(noeud) : 0
+    const cible = noeud ? hauteurTiree(hauteurPx(g.courante, naturelle), naturelle) : g.courante
+    let image = 0
+    const fin = () => {
+      cancelAnimationFrame(image)
+      retour.current = null
+      poser(g, cible)
+      if (!memeHauteur(g.depart, g.courante)) magasin.inscrire([{ type: 'borner', id: element.id, de: g.depart ?? null, vers: g.courante ?? null }])
+    }
+    retour.current = fin
+    const pas = () => {
+      const h = hauteurVers(g.courante, cible, naturelle, false)
+      poser(g, h)
+      if (memeHauteur(h, cible)) return fin()
+      image = requestAnimationFrame(pas)
+    }
+    // La première image tout de suite : déjà sur la grille, le geste est posé sans attendre.
+    pas()
   }
 
   return (
@@ -54,6 +76,7 @@ export function PoigneeHauteur({ element, carte, contexte }: { element: Element;
       onPointerDown={(e) => {
         const noeud = carte.current
         if (e.button !== 0 || !noeud) return
+        retour.current?.()
         // Ni glisser de l'élément, ni sélection : la poignée n'est pas la carte.
         e.stopPropagation()
         e.preventDefault()
@@ -74,7 +97,7 @@ export function PoigneeHauteur({ element, carte, contexte }: { element: Element;
         const noeud = carte.current
         if (!g || !noeud) return
         const tiree = g.hauteur + (e.clientY - g.y) / g.echelle
-        poser(g, hauteurTiree(tiree, hauteurNaturelle(noeud)))
+        poser(g, hauteurSuivie(tiree, hauteurNaturelle(noeud)))
       }}
       onPointerUp={() => finir(false)}
       onPointerCancel={() => finir(true)}

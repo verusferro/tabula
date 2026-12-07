@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, createRef } from 'react'
 import { type Root, createRoot } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { creerMagasin } from '../../coeur/magasin'
 import { type Element, nouvelleColonne, nouvelleNote } from '../../coeur/tableau'
 import type { ContexteToile } from '../types'
@@ -92,5 +92,23 @@ describe('la poignée de hauteur d’un élément rangé', () => {
     expect(hauteur()).toBeUndefined()
     magasin.annuler()
     expect(hauteur()).toEqual({ min: 40 })
+  })
+
+  it('suit le pointeur sans arrondi, puis rejoint la grille en douceur au relâchement, en un seul pas', () => {
+    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] })
+    try {
+      const { magasin, hauteur, evt } = monter()
+      evt('pointerdown', 100)
+      evt('pointermove', 223)
+      expect(hauteur()).toEqual({ max: 22.3 })
+      evt('pointerup', 223)
+      expect(hauteur()).not.toEqual({ max: 22 })
+      act(() => vi.runAllTimers())
+      expect(hauteur()).toEqual({ max: 22 })
+      magasin.annuler()
+      expect(hauteur()).toBeUndefined()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
