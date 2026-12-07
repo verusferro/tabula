@@ -596,7 +596,7 @@ export const ouvrirSignaler = () => ouvrirLaFenetre?.()
 export function BoutonSignaler() {
   return (
     <Infobulle libelle={t('signaler.bouton')}>
-      <button type="button" className="bouton bouton-nu" onClick={ouvrirSignaler}>
+      <button type="button" className="bouton bouton-nu bouton-signaler" onClick={ouvrirSignaler}>
         <Icone nom="bug" taille={22} trait={1.5} />
         <span className="sr-seulement">{t('signaler.titre')}</span>
       </button>

@@ -21,7 +21,7 @@
   /* Une case d'option de formulaire, cochée : le fond foncé du texte, pour qu'elle ne se lise pas « désactivée ». */
   --notak-case-option: #323b4a;
   --notak-case-coche-option: #fff;
-  --notak-case-anneau: #d94f6a;
+  --notak-case-anneau: #b83553;
   /* Le texte d'une tâche faite. */
   --notak-case-texte-fait: #8d929a;
   /* Le popover (.notak-pop) et le dialogue (.notak-dialogue) : fond, texte, texte secondaire, ombre, voile. */
@@ -49,7 +49,7 @@
   --notak-case-cochee: #5b616b;
   --notak-case-option: #e3e5e9;
   --notak-case-coche-option: #1b1e23;
-  --notak-case-anneau: #f4837d;
+  --notak-case-anneau: #f58c86;
   --notak-case-texte-fait: #9aa0a8;
   --notak-pop-fond: #262a31;
   --notak-pop-texte: #e3e5e9;
@@ -84,7 +84,7 @@
   --notak-ctl-piste: color-mix(in srgb, var(--notak-ctl-texte) 24%, var(--notak-ctl-carte));
   --notak-ctl-poignee: #fff;
   --notak-ctl-rouge: #a31d13;
-  --notak-ctl-anneau: var(--notak-accent, #d94f6a);
+  --notak-ctl-anneau: var(--notak-accent, #b83553);
   --notak-ctl-duree: var(--ink-dur-fast);
   --notak-ctl-sortie: var(--ink-ease-out);
   --notak-ctl-police: var(--notak-police, 'Inter Variable', Inter, system-ui, sans-serif);

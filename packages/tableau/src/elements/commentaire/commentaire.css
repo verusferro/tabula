@@ -42,7 +42,7 @@
 }
 
 .notak-espace[data-theme='sombre'] .notak-commentaire-pastille[data-ecrit] {
-  box-shadow: 0 0 0 2px #262c3a, 0 0 0 4px var(--anneau, #f4837d);
+  box-shadow: 0 0 0 2px #262c3a, 0 0 0 4px var(--anneau, #f58c86);
 }
 
 .notak-espace[data-theme='sombre'] .notak-commentaire-reagir[aria-expanded='true'],
@@ -146,7 +146,7 @@
 }
 
 .notak-commentaire-pastille[data-ecrit] {
-  box-shadow: 0 0 0 2px #f4f7fe, 0 0 0 4px var(--anneau, #d94f6a);
+  box-shadow: 0 0 0 2px #f4f7fe, 0 0 0 4px var(--anneau, #b83553);
 }
 
 .notak-commentaire-corps {
@@ -335,7 +335,7 @@
 /* « Modifier » : à droite de l'en-tête, au survol, sur mes messages. */
 .notak-commentaire-modifier {
   margin-left: auto;
-  color: var(--notak-accent, #d94f6a) !important;
+  color: var(--notak-accent, #b83553) !important;
   font-size: 12px !important;
   opacity: 0;
 }
@@ -359,7 +359,7 @@
   align-self: flex-start;
   margin: 8px 14px 4px 64px;
   padding: 0;
-  color: var(--notak-accent, #d94f6a) !important;
+  color: var(--notak-accent, #b83553) !important;
   font-size: 12px !important;
   text-align: left;
 }
@@ -437,7 +437,7 @@
 }
 
 .notak-compositeur:focus-within {
-  border-color: var(--notak-accent, #d94f6a);
+  border-color: var(--notak-accent, #b83553);
 }
 
 .notak-compositeur .ProseMirror {
@@ -489,7 +489,7 @@
 /* « Publier » : bleu, grisé tant que le champ est vide. */
 .notak-commentaire-publier {
   padding: 0;
-  color: var(--notak-accent, #d94f6a) !important;
+  color: var(--notak-accent, #b83553) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
 }
@@ -632,7 +632,7 @@
   padding: 0 !important;
   border: 0;
   background: none;
-  color: var(--notak-accent, #d94f6a) !important;
+  color: var(--notak-accent, #b83553) !important;
   font: inherit;
   font-weight: 600 !important;
   cursor: pointer;
@@ -670,7 +670,7 @@
 .notak-resolu-rouvrir {
   margin-left: auto;
   padding: 0 !important;
-  color: var(--notak-accent, #d94f6a) !important;
+  color: var(--notak-accent, #b83553) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
 }

@@ -637,7 +637,7 @@
   padding: 0 3px;
   border-radius: 3px;
   background: #eaeffe;
-  color: var(--notak-accent, #d94f6a);
+  color: var(--notak-accent, #b83553);
   font-weight: 600;
 }
 
@@ -707,7 +707,7 @@
 
 .notak-proposition-nom {
   font-weight: 700;
-  color: var(--notak-accent, #d94f6a);
+  color: var(--notak-accent, #b83553);
   white-space: nowrap;
 }
 
@@ -730,7 +730,7 @@
 .notak-texte .notak-fil-texte {
   padding-block: 1.5px;
   background: #f4f7fe;
-  border-bottom: 1px solid var(--notak-accent, #d94f6a);
+  border-bottom: 1px solid var(--notak-accent, #b83553);
 }
 
 .notak-espace[data-theme='sombre'] .notak-texte .notak-fil-texte {

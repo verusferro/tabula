@@ -10,7 +10,7 @@
   --notak-point: #3a3f47;
   --notak-carte: #2a2e35;
   --notak-texte: #e3e5e9;
-  --notak-accent: #f4837d;
+  --notak-accent: #f58c86;
   --notak-ombre: 0 1px 3px rgb(0 0 0 / 0.45), 0 0 0 1px var(--notak-fond);
   --notak-ombre-vol: 0 8px 22px -6px rgb(0 0 0 / 0.4), 0 14px 32px -4px rgb(0 0 0 / 0.45), 0 2px 20px 4px rgb(0 0 0 / 0.2);
   --notak-attente: rgb(255 255 255 / 0.3);
@@ -55,7 +55,7 @@
   --notak-vignette-carte: #3a404c;
   --notak-vignette-bord: rgb(255 255 255 / 0.16);
   --notak-vignette-trait: #c5ccd8;
-  --notak-vignette-accent: #f4837d;
+  --notak-vignette-accent: #f58c86;
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 
@@ -101,7 +101,7 @@
 }
 
 .notak-espace[data-theme='sombre'] .notak-avis button {
-  color: #d94f6a;
+  color: #b83553;
 }
 
 .notak-espace[data-theme='sombre'] .notak-enregistrement[data-etat='hors-ligne'] {

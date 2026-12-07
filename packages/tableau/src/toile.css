@@ -13,7 +13,7 @@
   --notak-point: #c4c8ce;
   --notak-carte: #ffffff;
   --notak-texte: #323b4a;
-  --notak-accent: #d94f6a;
+  --notak-accent: #b83553;
   /* Le filet de sélection des cartes : gris-bleu foncé, distinct de l'accent de l'interface. */
   --notak-selection: #323b4a;
   --notak-selection-verrou: #bbbec3;
@@ -256,7 +256,7 @@
   --notak-vignette-carte: #f3f5f8;
   --notak-vignette-bord: rgb(27 37 54 / 0.16);
   --notak-vignette-trait: #9ba3b0;
-  --notak-vignette-accent: #e06363;
+  --notak-vignette-accent: #c4445a;
 
   /* Un îlot vertical, décollé du bord comme ceux de la barre du haut (ilots.css), sous elle et à 16 px du bord, à la
      hauteur de ses outils : quand la fenêtre en manque, ils se resserrent puis passent dans le « ••• » (repli.ts). */
@@ -595,7 +595,7 @@
   --notak-fond: #ebedee;
   --notak-carte: #ffffff;
   --notak-texte: #323b4a;
-  --notak-accent: #d94f6a;
+  --notak-accent: #b83553;
   --notak-selection: #323b4a;
   /* La hauteur de la barre du haut, sous laquelle passe la toile : ce qui s'accroche en haut de la toile descend d'autant.
      Sur un téléphone, la toile passe aussi sous la barre d'état : la barre du haut l'enjambe. */
@@ -844,7 +844,7 @@
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  background: linear-gradient(135deg, #f08360 0%, #d94f6a 100%);
+  background: linear-gradient(135deg, #b84b36 0%, #b83553 100%);
   color: #fff;
 }
 
@@ -1762,8 +1762,8 @@
   max-width: min(300px, calc(100vw - 32px));
   padding: 10px 12px;
   border-radius: var(--notak-rayon-panneau, 10px);
-  background: linear-gradient(135deg, #e46958 0%, #d14665 100%);
-  box-shadow: 0 10px 28px -6px rgb(209 70 101 / 0.45);
+  background: linear-gradient(135deg, #b84b36 0%, #b83553 100%);
+  box-shadow: 0 10px 28px -6px rgb(184 53 83 / 0.42);
   color: #fff;
   font-size: 13px;
   line-height: 1.4;
@@ -2690,8 +2690,8 @@ body:has(.notak-note-barre) .notak-bulle-decouverte[data-ou='milieu'] {
 }
 
 .notak-choix-modele-corps button[aria-selected='true'] {
-  background: color-mix(in srgb, var(--notak-accent, #d94f6a) 13%, transparent);
-  color: var(--notak-accent, #d94f6a);
+  background: color-mix(in srgb, var(--notak-accent, #b83553) 13%, transparent);
+  color: var(--notak-accent, #b83553);
   font-weight: 600;
 }
 
@@ -2704,8 +2704,8 @@ body:has(.notak-note-barre) .notak-bulle-decouverte[data-ou='milieu'] {
   margin-left: 10px;
   padding: 2px 6px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--notak-accent, #d94f6a) 14%, transparent);
-  color: var(--notak-accent, #d94f6a);
+  background: color-mix(in srgb, var(--notak-accent, #b83553) 14%, transparent);
+  color: var(--notak-accent, #b83553);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -2725,8 +2725,8 @@ body:has(.notak-note-barre) .notak-bulle-decouverte[data-ou='milieu'] {
   padding: 10px 20px;
   border: 0;
   border-radius: var(--notak-rayon-controle, 10px);
-  background: linear-gradient(135deg, #e87259 0%, #d94f6a 100%);
-  box-shadow: 0 6px 18px -6px rgb(217 79 106 / 0.55);
+  background: linear-gradient(135deg, #b84b36 0%, #b83553 100%);
+  box-shadow: 0 6px 18px -6px rgb(184 53 83 / 0.5);
   color: #fff;
   font: inherit;
   font-weight: 600;
