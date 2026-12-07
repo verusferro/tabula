@@ -5137,6 +5137,7 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
 .biblio-grille[data-affichage='liste'] .biblio-tuile-plus {
   /* Dans le flux, et repère de sa cible élargie (`::before`). */
   position: relative;
+  inset: auto;
   grid-area: plus;
 }
 
@@ -5269,6 +5270,7 @@ button.biblio-recent-ou:focus-visible {
 .biblio-grille[data-affichage='recents'] .biblio-tuile-plus {
   /* Dans le flux, et repère de sa cible élargie (`::before`). */
   position: relative;
+  inset: auto;
   width: 32px;
   height: 32px;
   box-shadow: none;
