@@ -110,6 +110,8 @@ export function reglerRubriqueBureau(rendre: (() => ReactNode) | null) {
 export interface RubriqueCompte {
   carte(c: ContexteReglages): ReactNode
   rendre(c: ContexteReglages): ReactNode
+  /** Au bureau, dans « Profil » : de quoi changer le mot de passe (au téléphone, la rubrique « Compte » le porte). */
+  motDePasse?(c: ContexteReglages): ReactNode
 }
 let rubriqueCompte: RubriqueCompte | null = null
 export function reglerRubriqueCompte(r: RubriqueCompte | null) {
@@ -160,7 +162,13 @@ export const RUBRIQUES: Rubrique[] = [
         <path d="M5 20a7 7 0 0 1 14 0" />
       </>,
     ),
-    sections: [IDENTITE],
+    sections: [
+      IDENTITE,
+      {
+        titre: 'connexion.mdp',
+        lignes: [{ id: 'motDePasse', libelle: 'connexion.changerMdp', si: (c) => !!c.compte && !!rubriqueCompte?.motDePasse, controle: { type: 'libre', rendre: (c) => rubriqueCompte?.motDePasse?.(c) } }],
+      },
+    ],
   },
   {
     id: 'notifications',

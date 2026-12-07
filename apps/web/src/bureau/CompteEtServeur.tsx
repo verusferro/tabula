@@ -100,7 +100,7 @@ function Ligne({
   )
 }
 
-function FormulaireMotDePasse({ email, termine }: { email: string | undefined; termine(): void }) {
+function FormulaireMotDePasse({ email, termine, annuler }: { email: string | undefined; termine(): void; annuler?(): void }) {
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
 
@@ -144,8 +144,53 @@ function FormulaireMotDePasse({ email, termine }: { email: string | undefined; t
           <input name="confirmation" type="password" autoComplete="new-password" required disabled={envoi} />
         </label>
         {erreur && <p className="connexion-erreur" role="alert">{erreur}</p>}
-        <button type="submit" className="bouton bouton-plein" disabled={envoi}>{t(envoi ? 'connexion.enCours' : 'connexion.changerMdp')}</button>
+        <div className="acces-actions">
+          {annuler && (
+            <button type="button" className="bouton" disabled={envoi} onClick={annuler}>
+              {t('commun.annuler')}
+            </button>
+          )}
+          <button type="submit" className="bouton bouton-plein" disabled={envoi}>
+            {t(envoi ? 'connexion.enCours' : 'connexion.changerMdp')}
+          </button>
+        </div>
       </form>
+    </div>
+  )
+}
+
+/** Au bureau, dans « Profil » : le bouton, puis le formulaire à sa place ; fait, une phrase le dit. */
+function MotDePasseBureau({ email }: { email: string | undefined }) {
+  const [ouvert, setOuvert] = useState(false)
+  const [fait, setFait] = useState(false)
+  if (ouvert)
+    return (
+      <FormulaireMotDePasse
+        email={email}
+        annuler={() => setOuvert(false)}
+        termine={() => {
+          setOuvert(false)
+          setFait(true)
+        }}
+      />
+    )
+  return (
+    <div className="notak-rg-controle">
+      <button
+        type="button"
+        className="bouton"
+        onClick={() => {
+          setFait(false)
+          setOuvert(true)
+        }}
+      >
+        {t('commun.modifier')}
+      </button>
+      {fait && (
+        <p className="notak-rg-note" role="status">
+          {t('compte.mdpChange')}
+        </p>
+      )}
     </div>
   )
 }
@@ -306,5 +351,6 @@ export function brancherReglagesCompte() {
   reglerRubriqueCompte({
     carte: (c: ContexteReglages) => <ResumeCompte compte={c.compte} />,
     rendre: (c: ContexteReglages) => <CompteEtServeur compte={c.compte} ouvrirSousPage={c.ouvrirSousPage} />,
+    motDePasse: (c: ContexteReglages) => <MotDePasseBureau email={c.compte?.email} />,
   })
 }
