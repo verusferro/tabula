@@ -30,6 +30,7 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -848,11 +849,49 @@ function BibliothequeBureau({
     deplieALArrivee.current = true
     if (dossier) setDeplies((d) => new Set([...d, ...filDAriane(dossier, toutes, racine)]))
   }, [toutes]) // une fois, à l'arrivée de la liste
+  const positionsAvant = useRef<Map<string, DOMRect> | null>(null)
+  const memoriserTuiles = () => {
+    if (typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const boite = corps.current
+    if (!boite) return
+    const m = new Map<string, DOMRect>()
+    for (const el of boite.querySelectorAll<HTMLElement>('.biblio-tuile[data-cle]')) {
+      const cle = el.dataset.cle
+      if (cle) m.set(cle, el.getBoundingClientRect())
+    }
+    positionsAvant.current = m
+  }
+  useLayoutEffect(() => {
+    const avant = positionsAvant.current
+    positionsAvant.current = null
+    const boite = corps.current
+    if (!avant || !boite || avant.size === 0) return
+    let i = 0
+    for (const el of boite.querySelectorAll<HTMLElement>('.biblio-tuile[data-cle]')) {
+      const cle = el.dataset.cle
+      const r0 = cle ? avant.get(cle) : undefined
+      if (!r0 || typeof el.animate !== 'function') continue
+      const r1 = el.getBoundingClientRect()
+      const dx = r0.left - r1.left
+      const dy = r0.top - r1.top
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue
+      el.animate(
+        [
+          { transform: `translate(${dx}px, ${dy}px) scale(0.96)`, opacity: 0.72 },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 340, easing: 'cubic-bezier(0.22, 1.18, 0.36, 1)', delay: Math.min(i * 18, 140), fill: 'backwards' },
+      )
+      i++
+    }
+  }, [affichage, tri])
   const afficher = (a: Affichage) => {
+    if (a !== affichage) memoriserTuiles()
     setAffichage(a)
     ecrireAffichage(a)
   }
   const trier = (x: Tri) => {
+    if (x !== tri) memoriserTuiles()
     setTri(x)
     ecrireTri(x)
   }

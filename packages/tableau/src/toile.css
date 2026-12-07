@@ -339,12 +339,20 @@
   cursor: grab;
 }
 
+.notak-outil-icone {
+  transition: transform 220ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)), background-color 140ms ease;
+}
+
 .notak-outil:hover .notak-outil-icone {
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.06);
+}
+
+.notak-outil:active .notak-outil-icone {
+  transform: scale(0.94);
 }
 
 .notak-outil:hover .notak-vignette {
-  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.1));
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.14));
 }
 
 /* Un geste (image, fichier, dessin, étiquettes) : une tuile grise et son icône. */

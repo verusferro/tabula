@@ -4337,6 +4337,19 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 160ms ease, color 180ms ease, transform 200ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.biblio-tri-choix:active {
+  transform: scale(0.94);
+}
+
+.biblio-tri-bouton > svg:last-child {
+  transition: transform 240ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.biblio-tri-bouton[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
 }
 
 .biblio-tri-choix[aria-pressed='true'] {
@@ -4344,11 +4357,40 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
   color: var(--notak-fond, #fff);
 }
 
-/* Grille / liste : des icônes seules, centrées (le 9 / 11 du dessus est fait pour une icône suivie d'un libellé). */
+/* Grille / liste : pastille coulissante à ressort derrière les deux icônes. */
+.biblio-affichage {
+  position: relative;
+}
+
+.biblio-affichage::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 36px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--notak-selection, #323b4a);
+  transition: transform 300ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+  pointer-events: none;
+}
+
+.biblio-affichage:has(> .biblio-tri-choix:last-child[aria-pressed='true'])::before {
+  transform: translateX(100%);
+}
+
 .biblio-affichage .biblio-tri-choix {
+  position: relative;
+  z-index: 1;
   justify-content: center;
   width: 36px;
   padding: 0;
+  background: transparent;
+}
+
+.biblio-affichage .biblio-tri-choix[aria-pressed='true'] {
+  background: transparent;
+  color: var(--notak-fond, #fff);
 }
 
 .biblio-recherche-champ {
@@ -4524,7 +4566,7 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
   border-radius: 12px;
   background: var(--notak-carte, #fff);
   box-shadow: 0 0 0 1px rgb(27 37 54 / 0.13), 0 1px 3px rgb(27 37 54 / 0.08), 0 8px 20px -10px rgb(27 37 54 / 0.18);
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: box-shadow 220ms var(--notak-fluide, cubic-bezier(0.16, 1, 0.3, 1)), transform 260ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 
 [data-theme='sombre'] .biblio-vignette {
@@ -4543,12 +4585,25 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
 }
 
 .biblio-tuile:hover .biblio-vignette {
-  box-shadow: 0 0 0 1px rgb(27 37 54 / 0.2), 0 12px 28px -10px rgb(27 37 54 / 0.26);
-  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgb(27 37 54 / 0.2), 0 14px 30px -10px rgb(27 37 54 / 0.26);
+  transform: translateY(-4px) scale(1.015);
+}
+
+.biblio-tuile:active .biblio-vignette {
+  transform: translateY(-1px) scale(0.98);
 }
 
 [data-theme='sombre'] .biblio-tuile:hover .biblio-vignette {
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28), 0 12px 28px -10px rgb(0 0 0 / 0.75);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28), 0 14px 30px -10px rgb(0 0 0 / 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .biblio-affichage::before,
+  .biblio-tri-choix,
+  .biblio-tri-bouton > svg:last-child,
+  .biblio-vignette {
+    transition: none;
+  }
 }
 
 .biblio-tuile:focus-visible {

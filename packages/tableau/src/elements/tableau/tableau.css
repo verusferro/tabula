@@ -56,7 +56,7 @@
   margin-bottom: 3px;
   padding: 3px 3px 2px;
   overflow-wrap: anywhere;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--notak-police, 'Inter Variable', Inter, system-ui, sans-serif);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.2px;

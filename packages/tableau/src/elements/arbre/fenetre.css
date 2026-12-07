@@ -19,7 +19,7 @@
   --notak-ilot-plein: var(--notak-arbre-plein);
   --notak-ilot-encre: var(--notak-arbre-fond);
   background: var(--notak-arbre-cadre);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--notak-police, 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif);
   color: var(--notak-arbre-texte);
 }
 

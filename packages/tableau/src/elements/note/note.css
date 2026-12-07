@@ -1110,7 +1110,7 @@
 }
 
 .notak-panneau-couleur .notak-pastilles-grille button.notak-pastille-paire {
-  font: 600 12px/18px var(--notak-police, Inter, system-ui, sans-serif);
+  font: 600 12px/18px var(--notak-police, 'Inter Variable', Inter, system-ui, sans-serif);
   text-align: center;
 }
 

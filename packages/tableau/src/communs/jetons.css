@@ -87,7 +87,10 @@
   --notak-ctl-anneau: var(--notak-accent, #2f6feb);
   --notak-ctl-duree: var(--ink-dur-fast);
   --notak-ctl-sortie: var(--ink-ease-out);
-  --notak-ctl-police: var(--notak-police, Inter, system-ui, sans-serif);
+  --notak-ctl-police: var(--notak-police, 'Inter Variable', Inter, system-ui, sans-serif);
+  --notak-ressort: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --notak-ressort-doux: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --notak-fluide: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme='sombre'] :is(.notak-inter, .notak-seg, .notak-champ, .notak-choix, .notak-champ-recherche, .notak-libelle, .notak-aide, .notak-av, .notak-reglage, .notak-filet) {
