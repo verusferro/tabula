@@ -8109,15 +8109,27 @@ button.biblio-arbre-chevron:hover {
 }
 
 @keyframes app-etoile-pop {
-  0% { transform: scale(1) rotate(0deg); }
-  45% { transform: scale(1.38) rotate(18deg); }
-  75% { transform: scale(0.92) rotate(-6deg); }
-  100% { transform: scale(1) rotate(0deg); }
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  75% { transform: scale(0.95); }
+  100% { transform: scale(1); }
 }
 
-.notak-ilot .bouton.bouton-etoile[aria-pressed='true'] svg,
+@keyframes ico-etoile-scintille {
+  0% { opacity: 0; transform: scale(0); }
+  45% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes ico-etoile-eclat {
+  0% { opacity: 0; transform: scale(0); }
+  35% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(0.2); }
+}
+
+.notak-ilot .bouton.bouton-etoile[aria-pressed='true'] > svg:not(.bouton-etoile-eclats),
 .taches-page-etoile.est-active {
-  animation: app-etoile-pop 380ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+  animation: app-etoile-pop 340ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 
 .biblio-tuile[aria-selected='true'] .biblio-tuile-case {
@@ -8248,13 +8260,60 @@ button.biblio-arbre-chevron:hover {
   animation: ico-export-fleche 440ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 
-.notak-ilot .bouton-etoile svg {
-  transition: transform 280ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)), color 180ms ease;
+.notak-ilot .bouton-etoile {
+  position: relative;
+  overflow: visible;
 }
 
-.notak-ilot .bouton-etoile:hover:not(:disabled) svg {
-  transform: rotate(-14deg) scale(1.18);
+.bouton-etoile-eclats {
+  position: absolute;
+  inset: 0;
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  fill: #eab308;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.bouton-etoile-eclats path {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.notak-ilot .bouton-etoile > svg:not(.bouton-etoile-eclats) {
+  transition: transform 240ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)), color 180ms ease;
+}
+
+.notak-ilot .bouton-etoile:hover:not(:disabled) > svg:not(.bouton-etoile-eclats) {
+  transform: scale(1.06);
   color: #e6a817;
+}
+
+.notak-ilot .bouton-etoile:hover:not(:disabled) .etoile-eclat-1 {
+  animation: ico-etoile-scintille 620ms var(--notak-fluide, cubic-bezier(0.16, 1, 0.3, 1)) 0ms;
+}
+
+.notak-ilot .bouton-etoile:hover:not(:disabled) .etoile-eclat-2 {
+  animation: ico-etoile-scintille 620ms var(--notak-fluide, cubic-bezier(0.16, 1, 0.3, 1)) 120ms;
+}
+
+.notak-ilot .bouton-etoile:hover:not(:disabled) .etoile-eclat-3 {
+  animation: ico-etoile-scintille 620ms var(--notak-fluide, cubic-bezier(0.16, 1, 0.3, 1)) 220ms;
+}
+
+.notak-ilot .bouton-etoile[aria-pressed='true'] .etoile-eclat-1 {
+  animation: ico-etoile-eclat 520ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)) 0ms;
+}
+
+.notak-ilot .bouton-etoile[aria-pressed='true'] .etoile-eclat-2 {
+  animation: ico-etoile-eclat 520ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)) 70ms;
+}
+
+.notak-ilot .bouton-etoile[aria-pressed='true'] .etoile-eclat-3 {
+  animation: ico-etoile-eclat 520ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)) 140ms;
 }
 
 .notak-ilot .commentaires .bouton-cloche svg :is(path:nth-of-type(1), path:nth-of-type(2)) {
@@ -8355,7 +8414,8 @@ button.biblio-arbre-chevron:hover {
   .biblio-nav-ligne svg,
   .biblio-dossier-ligne,
   .notak-ilot .export .bouton:hover svg :is(path:nth-of-type(2), path:nth-of-type(3)),
-  .notak-ilot .bouton-etoile svg,
+  .notak-ilot .bouton-etoile > svg:not(.bouton-etoile-eclats),
+  .bouton-etoile-eclats path,
   .notak-ilot .commentaires .bouton-cloche:hover svg :is(path:nth-of-type(1), path:nth-of-type(2)),
   .notak-ilot .plus-entete .bouton svg,
   .notak-ilot .bouton-signaler:hover svg,
