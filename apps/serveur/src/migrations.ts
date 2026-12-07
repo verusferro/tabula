@@ -628,6 +628,19 @@ CREATE INDEX envois_a_faire ON envois(prochain) WHERE livre IS NULL AND prochain
 CREATE INDEX IF NOT EXISTS versions_tableau_cree ON versions(tableau, cree DESC);`)
     },
   },
+  {
+    version: 22,
+    nom: 'étoiles sur les tâches transverses',
+    appliquer(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS taches_etoiles (
+  utilisateur TEXT NOT NULL,
+  tableau TEXT NOT NULL REFERENCES tableaux(id) ON DELETE CASCADE,
+  element TEXT NOT NULL,
+  indice INTEGER NOT NULL,
+  PRIMARY KEY (utilisateur, tableau, element, indice)
+);`)
+    },
+  },
 ]
 
 /**

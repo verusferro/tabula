@@ -7695,3 +7695,114 @@ button.biblio-arbre-chevron:hover {
   padding: 0 10px;
   font-size: 12px;
 }
+
+/* — Vue transverse des tâches (/taches, Taches.tsx) — */
+.taches-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.taches-page-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.taches-page-tete h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.taches-page-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.taches-page-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.taches-page-recherche {
+  flex: 1;
+  min-width: 200px;
+}
+
+.taches-page-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taches-page-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--notak-rayon-carte, var(--ink-radius-md));
+  background: var(--carte);
+  box-shadow: var(--app-ombre-ilot);
+}
+
+.taches-page-item input[type='checkbox'] {
+  flex: none;
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.taches-page-item.est-faite .taches-page-texte {
+  color: var(--app-pale);
+  text-decoration: line-through;
+}
+
+.taches-page-corps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.taches-page-texte {
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.taches-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.taches-page-puce {
+  padding: 1px 7px;
+  border-radius: var(--ink-radius-full);
+  background: var(--app-survol);
+  color: var(--app-pale);
+}
+
+.taches-page-puce.est-retard {
+  color: var(--app-danger);
+}
+
+.taches-page-etoile {
+  font-size: 16px;
+}
+
+.taches-page-etoile.est-active {
+  color: #e6a817;
+}

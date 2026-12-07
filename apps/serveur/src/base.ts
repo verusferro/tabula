@@ -358,6 +358,9 @@ export interface Base {
   supprimerVersion(tableau: string, id: string): boolean
   purgerVersionsAuto(tableau: string, garder: number): void
 
+  tachesEtoilees(utilisateur: string): Set<string>
+  definirEtoileTache(utilisateur: string, tableau: string, element: string, indice: number, etoile: boolean): void
+
   creerFichier(f: Fichier): void
   fichier(id: string): Fichier | null
 
@@ -941,6 +944,27 @@ export function ouvrirBase(chemin: string, cle: Cle | null = null): Base {
         tableau,
         garder,
       ),
+
+    tachesEtoilees: (utilisateur) => {
+      const lignes = tous('SELECT tableau, element, indice FROM taches_etoiles WHERE utilisateur = ?', utilisateur)
+      return new Set(lignes.map((l) => `${l.tableau as string}:${l.element as string}:${Number(l.indice)}`))
+    },
+    definirEtoileTache: (utilisateur, tableau, element, indice, etoile) =>
+      void (etoile
+        ? executer(
+            'INSERT OR IGNORE INTO taches_etoiles (utilisateur, tableau, element, indice) VALUES (?, ?, ?, ?)',
+            utilisateur,
+            tableau,
+            element,
+            indice,
+          )
+        : executer(
+            'DELETE FROM taches_etoiles WHERE utilisateur = ? AND tableau = ? AND element = ? AND indice = ?',
+            utilisateur,
+            tableau,
+            element,
+            indice,
+          )),
 
     creerFichier: (f) => void executer('INSERT INTO fichiers (id,type,taille,auteur) VALUES (?,?,?,?)', f.id, f.type, f.taille, f.auteur),
     fichier: (id) => (un('SELECT * FROM fichiers WHERE id = ?', id) as Fichier | null),

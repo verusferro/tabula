@@ -62,6 +62,7 @@ import { routesAgent } from './fram.ts'
 import { lireBorne } from './lireBorne.ts'
 import { TAILLE_MORCEAU, creerDepotLots, fichierLotMaxDe, validerDepotFichier } from './lots.ts'
 import { NOM_VERSION_MAX, empreinteEtat, remplacerDocumentYjs } from './versions.ts'
+import { type TacheTransverse, basculerTacheDansDoc, extraireTachesDuTableau } from './taches.ts'
 import { estFormatExport, exporterTexte, langueExport } from './exporter.ts'
 import { ErreurBanque, chercherImages } from './images.ts'
 import { indexerDocument, requeteIndex } from './indexation.ts'
@@ -1510,6 +1511,60 @@ export function creerApp(ctx: Contexte): Hono {
     })
     await modifierDocument(g.id, g.u, (doc) => remplacerDocumentYjs(doc, cible.etat))
     return c.json({ restaure: cible.meta.id }, 200)
+  })
+
+  // ---- Tâches transverses (vue globale de toutes les cartes « tâches » des tableaux lisibles) ----
+
+  app.get('/api/taches', async (c) => {
+    const u = await utilisateurCourant(c)
+    if (!u) return c.json({ erreur: 'non connecté', code: 'non_connecte' }, 401)
+    const ids = await lisibles(u.id)
+    const etoiles = base.tachesEtoilees(u.id)
+    const toutes: TacheTransverse[] = []
+    // Décode chaque tableau lisible à la demande ; mettre en cache par empreinte de document si le nombre de tableaux grossit.
+    for (const id of ids) {
+      const t = base.tableau(id)
+      if (!t || verrouPar(base, u.id, id) !== null) continue
+      const role = await roleSur(u.id, id)
+      if (!auMoins(role, 'lecture')) continue
+      const etat = await etatActuelDuTableau(id)
+      const lu = lireEtat(etat)
+      toutes.push(...extraireTachesDuTableau(id, t.titre || lu.titre, lu, etoiles, auMoins(role, 'edition')))
+    }
+    return c.json(toutes, 200, { 'cache-control': 'no-store' })
+  })
+
+  app.patch('/api/taches', async (c) => {
+    const u = await utilisateurCourant(c)
+    if (!u) return c.json({ erreur: 'non connecté', code: 'non_connecte' }, 401)
+    const b = await corps(c)
+    const tableauId = texte(b?.tableauId)
+    const elementId = texte(b?.elementId)
+    const indice = Number(b?.indice)
+    if (!ID_TABLEAU.test(tableauId) || !elementId || !Number.isInteger(indice) || indice < 0)
+      return c.json({ erreur: 'paramètres invalides', code: 'corps_invalide' }, 400)
+    if (!base.tableau(tableauId) || verrouPar(base, u.id, tableauId) !== null)
+      return c.json({ erreur: 'introuvable', code: 'introuvable' }, 404)
+    const role = await roleSur(u.id, tableauId)
+    if (!auMoins(role, 'lecture')) return c.json({ erreur: 'introuvable', code: 'introuvable' }, 404)
+
+    if (typeof b?.etoile === 'boolean') {
+      base.definirEtoileTache(u.id, tableauId, elementId, indice, b.etoile)
+    }
+
+    if (typeof b?.faite === 'boolean') {
+      if (!auMoins(role, 'edition')) return c.json({ erreur: 'interdit', code: 'interdit' }, 403)
+      const texteAttendu = typeof b?.texte === 'string' ? b.texte : null
+      if (texteAttendu === null) return c.json({ erreur: 'texte attendu manquant', code: 'corps_invalide' }, 400)
+      let resultat: ReturnType<typeof basculerTacheDansDoc> | null = null
+      await modifierDocument(tableauId, u, (doc) => {
+        resultat = basculerTacheDansDoc(doc, elementId, indice, texteAttendu, b.faite as boolean)
+      })
+      const r = resultat as ReturnType<typeof basculerTacheDansDoc> | null
+      if (r && !r.ok) return c.json({ erreur: r.erreur, code: r.code }, r.statut)
+    }
+
+    return c.json({ ok: true }, 200)
   })
 
   /**

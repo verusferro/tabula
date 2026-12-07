@@ -2,6 +2,7 @@ import {
   BullesDecouverte,
   EspaceNotak,
   HoteNotak,
+  Icone,
   reglerCapture,
   type ServiceCompte,
   type Services,
@@ -39,6 +40,7 @@ import { PageEnvoyer } from '../Envoyer'
 import { PageEspaces } from '../Espaces'
 import { Activite } from '../Activite'
 import { Versions } from '../Versions'
+import { PageTaches } from '../Taches'
 import { BulleAgent } from '../BulleAgent'
 import { Cloche, elementDuFilDemande } from '../Cloche'
 import { PageBibliotheque } from '../Bibliotheque'
@@ -305,6 +307,7 @@ function Application() {
   }
   const page = (() => {
     if (chemin === '/rapide') return <PageLegere {...proprietes}>{() => <PageRapide espace={espacePour(etat.moi)} fichiers={fichiers} />}</PageLegere>
+    if (chemin === '/taches') return <PageLegere {...proprietes}>{() => <PageTaches ouvrirTableau={(id) => allerA(`/t/${encodeURIComponent(id)}`)} />}</PageLegere>
     if (chemin === '/partage') return <PageLegere {...proprietes}>{() => <PagePartage espace={espacePour(etat.moi)} fichiers={fichiers} />}</PageLegere>
     if (chemin === '/envoyer') return <PageLegere {...proprietes}>{() => <PageEnvoyer adresseDeclaree={instance.adresse} />}</PageLegere>
     if (chemin === '/espace') return <PageLegere {...proprietes}>{() => <PageEspaces />}</PageLegere>
@@ -470,6 +473,12 @@ function Espace({ moi, instance, changerMoi, deconnexion }: ProprietesEcran) {
             <PlusEntete>
               <Activite tableau={courant} moi={moi.id} surNouveaux={recents.noter} />
               <Versions tableau={courant} />
+              <button type="button" className="app-menu-ligne" onClick={() => allerA('/taches')}>
+                <Icone nom="tache" taille={18} trait={1.5} />
+                <span className="app-menu-texte">
+                  <span>Tâches</span>
+                </span>
+              </button>
               <Importer espace={espace} tableau={courant} ouvrir={ouvrir} fichiers={fichiers} />
             </PlusEntete>
             <VerrouTableau tableau={courant} accueil={moi.racine} ouvrir={ouvrir} />
