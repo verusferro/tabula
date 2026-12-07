@@ -24,6 +24,16 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 180ms ease,
+    transform 200ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.notak-btn.notak-btn:active:not([disabled], [aria-disabled='true']),
+.notak-ic.notak-ic:active:not([disabled]) {
+  transform: scale(0.94);
 }
 
 .notak-btn.notak-btn-g {
@@ -74,10 +84,12 @@
 
 .notak-btn.notak-btn-principal:hover {
   background: color-mix(in srgb, var(--notak-btn-plein) 88%, var(--notak-btn-sur-plein));
+  transform: translateY(-1px);
 }
 
 .notak-btn.notak-btn-danger:hover {
   background: color-mix(in srgb, var(--notak-btn-danger) 88%, #000);
+  transform: translateY(-1px);
 }
 
 .notak-btn.notak-btn[disabled],
@@ -114,6 +126,17 @@
   background: transparent;
   color: var(--notak-btn-texte);
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 200ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notak-btn.notak-btn,
+  .notak-ic.notak-ic {
+    transition: none;
+  }
 }
 
 .notak-ic.notak-ic-g {

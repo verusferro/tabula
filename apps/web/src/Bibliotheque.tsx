@@ -2437,11 +2437,23 @@ function BibliothequeBureau({
           )}
           {!enRecents && (
             <Ilot className="biblio-tri biblio-affichage" etiquette={t('biblio.affichage')}>
-              {(['grille', 'liste'] as const).map((a) => (
-                <button key={a} type="button" className="biblio-tri-choix" aria-pressed={affichage === a} aria-label={t(`biblio.affichage.${a}`)} title={t(`biblio.affichage.${a}`)} onClick={() => afficher(a)}>
-                  <Icone nom={a === 'grille' ? 'vueGrille' : 'vueListe'} taille={16} />
-                </button>
-              ))}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={affichage === 'liste'}
+                className="biblio-tri-choix biblio-affichage-bascule"
+                data-affichage={affichage}
+                aria-label={t(`biblio.affichage.${affichage === 'grille' ? 'liste' : 'grille'}`)}
+                title={t(`biblio.affichage.${affichage === 'grille' ? 'liste' : 'grille'}`)}
+                onClick={() => afficher(affichage === 'grille' ? 'liste' : 'grille')}
+              >
+                <span className="biblio-affichage-option" data-actif={affichage === 'grille' || undefined} aria-hidden="true">
+                  <Icone nom="vueGrille" taille={16} />
+                </span>
+                <span className="biblio-affichage-option" data-actif={affichage === 'liste' || undefined} aria-hidden="true">
+                  <Icone nom="vueListe" taille={16} />
+                </span>
+              </button>
             </Ilot>
           )}
           <Ilot className="biblio-recherche">
