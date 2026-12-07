@@ -1,4 +1,5 @@
 import { type Textes, ajouterTextes } from '@notak/tableau'
+import { trWeb } from './langue.tr'
 
 export { langue, t, tn } from '@notak/tableau'
 
@@ -2489,4 +2490,4 @@ export const en: Textes = {
   'compteServeur.changer': 'Change server',
 }
 
-ajouterTextes(fr, en)
+ajouterTextes(fr, en, trWeb)

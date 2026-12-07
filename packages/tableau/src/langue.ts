@@ -1,33 +1,40 @@
 import { useSyncExternalStore } from 'react'
+import { tr as TR_TOILE } from './langue.tr'
 
 /**
- * Les langues de l'interface. Le français est la source : tout texte vu à l'écran a une clé dans `fr`, et `en`
- * la traduit (un test vérifie que les deux ont les mêmes clés). Une clé absente de la langue choisie retombe sur
- * le français, puis sur la clé elle-même : un oubli se voit, il ne casse rien.
+ * Les langues de l'interface. Le français est la source : tout texte vu à l'écran a une clé dans `fr`, `en` et `tr`
+ * le traduisent (un test vérifie qu'ils ont les mêmes clés). Une clé absente de la langue choisie retombe sur
+ * l'anglais pour le turc, puis sur le français, puis sur la clé elle-même : un oubli se voit, il ne casse rien.
  *
  * Le choix vit dans les réglages (`notak:reglages`) : `auto` suit la langue du navigateur.
  */
-export type Langue = 'fr' | 'en'
+export type Langue = 'fr' | 'en' | 'tr'
 export type ChoixLangue = 'auto' | Langue
 export type Textes = Record<string, string>
 
-export const LANGUES: readonly Langue[] = ['fr', 'en']
+export const LANGUES: readonly Langue[] = ['fr', 'en', 'tr']
+
+/** La région de chaque langue, pour `Intl` (dates, nombres, devises). */
+export const LOCALES: Record<Langue, string> = { fr: 'fr-FR', en: 'en-US', tr: 'tr-TR' }
+
+const estLangue = (v: unknown): v is Langue => (LANGUES as readonly unknown[]).includes(v)
 
 const CLE_REGLAGES = 'notak:reglages'
 
-/** Le français pour un navigateur français (ou sans langue connue), l'anglais pour tout autre. */
+/** Le français ou le turc pour un navigateur dans l'une d'elles (le français sans langue connue), l'anglais sinon. */
 export function langueDuNavigateur(): Langue {
   const l = typeof navigator === 'undefined' ? '' : (navigator.languages?.[0] ?? navigator.language ?? '')
-  return !l || /^fr/i.test(l) ? 'fr' : 'en'
+  if (!l || /^fr/i.test(l)) return 'fr'
+  return /^tr/i.test(l) ? 'tr' : 'en'
 }
 
-export const resoudreLangue = (choix: ChoixLangue | undefined): Langue => (choix === 'fr' || choix === 'en' ? choix : langueDuNavigateur())
+export const resoudreLangue = (choix: ChoixLangue | undefined): Langue => (estLangue(choix) ? choix : langueDuNavigateur())
 
 /** Le choix gardé par les réglages de ce navigateur. */
 export function choixEnregistre(): ChoixLangue {
   try {
     const brut = (JSON.parse(localStorage.getItem(CLE_REGLAGES) ?? '{}') as { langue?: unknown }).langue
-    return brut === 'fr' || brut === 'en' ? brut : 'auto'
+    return estLangue(brut) ? brut : 'auto'
   } catch {
     return 'auto'
   }
@@ -62,19 +69,24 @@ export function definirLangue(choix: ChoixLangue | undefined) {
 export const useLangue = (): Langue => useSyncExternalStore(ecouter, langue, () => 'fr')
 
 /** Les textes qu'une application ajoute aux siens (`apps/web`), à l'import de son module de textes. */
-export function ajouterTextes(source: Textes, traduction: Textes) {
+export function ajouterTextes(source: Textes, traduction: Textes, turc: Textes = {}) {
   Object.assign(fr, source)
   Object.assign(en, traduction)
+  Object.assign(tr, turc)
 }
 
 /**
  * Le texte d'une clé dans la langue en cours ; `{nom}` dans le texte prend `valeurs.nom`.
- * Un oubli de traduction retombe sur le français.
+ * Un oubli de traduction retombe sur l'anglais (pour le turc), puis sur le français.
  */
 export function t(cle: string, valeurs?: Record<string, string | number>): string {
-  const texte = (langue() === 'en' ? en[cle] : undefined) ?? fr[cle] ?? cle
+  const l = langue()
+  const texte = (l === 'tr' ? (tr[cle] ?? en[cle]) : l === 'en' ? en[cle] : undefined) ?? fr[cle] ?? cle
   return valeurs ? texte.replace(/\{(\w+)\}/g, (m, k: string) => (k in valeurs ? String(valeurs[k]) : m)) : texte
 }
+
+/** Le turc : les textes de la toile (`langue.tr.ts`), puis ceux qu'une application ajoute. */
+export const tr: Textes = { ...TR_TOILE }
 
 /**
  * Un texte qui s'accorde en nombre : la clé porte deux formes, `cle.one` et `cle.other` (le pluriel de la
@@ -138,6 +150,7 @@ export const fr: Textes = {
   'reglages.langue.auto': 'Automatique',
   'reglages.langue.fr': 'Français',
   'reglages.langue.en': 'English',
+  'reglages.langue.tr': 'Türkçe',
   'reglages.compte.photoChanger': 'Changer la photo',
   'reglages.compte.photoChoisir': 'Choisir une photo',
   'reglages.compte.photoRetirer': 'Retirer la photo',
@@ -2348,6 +2361,7 @@ export const en: Textes = {
   'reglages.langue.auto': 'Automatic',
   'reglages.langue.fr': 'Français',
   'reglages.langue.en': 'English',
+  'reglages.langue.tr': 'Türkçe',
   'reglages.compte.photoChanger': 'Change photo',
   'reglages.compte.photoChoisir': 'Choose a photo',
   'reglages.compte.photoRetirer': 'Remove photo',

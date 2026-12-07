@@ -1,6 +1,7 @@
 import { type EspaceNavigable, type Id, auDoigt, creerDans, nouvelId, quandPretes } from '@notak/tableau'
 import { ACCUEIL } from '@notak/tableau/modeles/accueil'
 import { ACCUEIL_EN } from '@notak/tableau/modeles/accueil.en'
+import { ACCUEIL_TR } from '@notak/tableau/modeles/accueil.tr'
 import { accueilAuDoigt } from '@notak/tableau/modeles/accueilDoigt'
 import { elementsDuModele } from '@notak/tableau/modeles/construire'
 import { langue, t } from '../langue'
@@ -15,8 +16,9 @@ export async function poserLeGuideServeur(
 ): Promise<Id> {
   await quandPretes(espace, [espace.racine])
   const { tableau } = creerDans(espace, espace.racine, 'toile', t('guide.titre'))
-  const l = langue() === 'en' ? 'en' : 'fr'
-  const modele = l === 'en' ? ACCUEIL_EN : ACCUEIL
+  // Les réécritures « au doigt » sont écrites en anglais et en français ; le turc garde son texte tel quel.
+  const l = langue() === 'fr' ? 'fr' : 'en'
+  const modele = langue() === 'tr' ? ACCUEIL_TR : l === 'en' ? ACCUEIL_EN : ACCUEIL
   const elements = elementsDuModele(auDoigt() ? accueilAuDoigt(modele, l) : modele, () => nouvelId())
   // Il arrive d'un modèle, hors de l'historique : sinon le premier geste qu'on y fait s'y joindrait, et l'annuler
   // effacerait tout le guide.

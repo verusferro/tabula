@@ -213,6 +213,8 @@ export function libelleEcheance(echeance: string, maintenant = new Date()): stri
   if (echeance === decale(1)) return t('decor.demain')
   if (echeance === decale(-1)) return t('fil.hier')
   const [a, m, j] = echeance.split('-').map(Number) as [number, number, number]
+  if (langue() === 'tr')
+    return new Date(a, m - 1, j).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', ...(a === maintenant.getFullYear() ? {} : { year: 'numeric' }) })
   const annee = a === maintenant.getFullYear() ? '' : langue() === 'en' ? `, ${a}` : ` ${a}`
   return langue() === 'en' ? `${MOIS_EN[m - 1]} ${j}${annee}` : `${j} ${MOIS[m - 1]}${annee}`
 }

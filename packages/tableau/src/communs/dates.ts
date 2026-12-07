@@ -3,7 +3,7 @@
  * voisins masqués) et la mise en forme des dates à l'écran, au même endroit pour les trois produits. Un jour
  * s'écrit `AAAA-MM-JJ`, un mois se compte de 0 (janvier) à 11, une heure s'écrit `HH:MM`.
  */
-import { langue } from '../langue'
+import { LOCALES, langue } from '../langue'
 
 const nb = (n: number, largeur = 2) => String(n).padStart(largeur, '0')
 
@@ -53,8 +53,8 @@ export function semaines(annee: number, mois: number, lundi: boolean): (string |
   )
 }
 
-/** La langue des dates : l'anglais, ou le français. */
-const lieu = () => (langue() === 'en' ? 'en' : 'fr')
+/** La langue des dates : celle de l'écran. */
+const lieu = () => langue()
 
 /** Le nom du mois et l'année : « octobre 2026 ». */
 export const nomDuMois = (annee: number, mois: number) =>
@@ -89,7 +89,7 @@ export const formaterDate = (quand: Instant, forme: FormeDate = 'long') =>
 
 /** La date et l'heure d'un instant : « 25 oct. 2026, 14:30 ». */
 export const formaterInstant = (quand: Instant) =>
-  dateDe(quand).toLocaleString(lieu() === 'en' ? 'en-US' : 'fr-FR', { dateStyle: 'medium', timeStyle: 'short' })
+  dateDe(quand).toLocaleString(LOCALES[lieu()], { dateStyle: 'medium', timeStyle: 'short' })
 
 /** L'heure `HH:MM` : les deux nombres, ramenés dans 0-23 et 0-59. */
 export function heureDe(h: number, m: number): string {

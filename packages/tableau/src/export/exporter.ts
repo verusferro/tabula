@@ -14,7 +14,8 @@ const chaine = (v: unknown): string => (typeof v === 'string' ? v : '')
  */
 export type LangueExport = 'fr' | 'en'
 
-export const langueExport = (v: unknown): LangueExport => (v === 'en' ? 'en' : 'fr')
+// Le turc n'a pas encore ses mots d'export : il prend l'anglais.
+export const langueExport = (v: unknown): LangueExport => (v === 'en' || v === 'tr' ? 'en' : 'fr')
 
 const MOTS: Record<LangueExport, { tableau: string; image: string; fichier: string; resolu: string; sansTitre: string; nonTries: string; deuxPoints: string }> = {
   fr: { tableau: 'Toile', image: 'Image', fichier: 'Fichier', resolu: 'résolu', sansTitre: 'Sans titre', nonTries: 'Non triés', deuxPoints: ' : ' },

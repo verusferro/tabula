@@ -207,6 +207,7 @@ export const RUBRIQUES: Rubrique[] = [
               { valeur: 'auto', libelle: t('reglages.langue.auto'), detail: t(`reglages.langue.${langueDuNavigateur()}`) },
               { valeur: 'fr', libelle: t('reglages.langue.fr'), lang: 'fr' },
               { valeur: 'en', libelle: t('reglages.langue.en'), lang: 'en' },
+              { valeur: 'tr', libelle: t('reglages.langue.tr'), lang: 'tr' },
             ]),
           },
         ],

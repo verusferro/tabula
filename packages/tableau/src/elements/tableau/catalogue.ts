@@ -346,5 +346,5 @@ export const CATALOGUE: Readonly<Record<string, EntreeCatalogue>> = {
 /** Le nom lisible d'une icône du catalogue, dans la langue en cours. */
 export const libelleCatalogue = (nom: string): string => {
   const e = CATALOGUE[nom]
-  return e ? (langue() === 'en' ? e.en : e.fr) : nom
+  return e ? (langue() === 'fr' ? e.fr : e.en) : nom
 }

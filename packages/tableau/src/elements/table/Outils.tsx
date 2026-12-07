@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { Element, FormatCellule, Id, Table, TypeCellule } from '../../coeur/tableau'
 import { BoutonOutil, OutilAvecMenu } from '../../BoutonOutil'
 import { type NomIcone, Icone } from '../../icones'
-import { langue, t } from '../../langue'
+import { LOCALES, langue, t } from '../../langue'
 import { MenuEntrees } from '../../communs'
 import { fermerMenus, useMenu } from '../../menuUnique'
 import type { ContexteToile, PropsOutils } from '../types'
@@ -221,7 +221,7 @@ const devises = (() => {
     const codes = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('currency') : ['EUR', 'USD', 'GBP', 'JPY', 'CHF']
     let noms: Intl.DisplayNames | null = null
     try {
-      noms = new Intl.DisplayNames(langue() === 'fr' ? 'fr-FR' : 'en-US', { type: 'currency' })
+      noms = new Intl.DisplayNames(LOCALES[langue()], { type: 'currency' })
     } catch {
       noms = null
     }

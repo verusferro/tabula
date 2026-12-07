@@ -368,7 +368,7 @@ const JOURS_SEMAINE = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samed
 /** Le mois (1 à 12) d'un nom, et s'il est écrit en entier ; la langue de l'utilisateur d'abord. */
 function lireMois(nom: string, langue: Regional): { mois: number; entier: boolean } | null {
   const n = sansAccent(nom)
-  const ordre: Langue[] = francais(langue) ? ['fr', 'en'] : ['en', 'fr']
+  const ordre: ('fr' | 'en')[] = francais(langue) ? ['fr', 'en'] : ['en', 'fr']
   for (const l of ordre) {
     const entier = MOIS[l].indexOf(n)
     if (entier >= 0) return { mois: entier + 1, entier: true }

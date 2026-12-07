@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { definirLangue, en, fr, langue, resoudreLangue, t, tn } from './langue'
+import { definirLangue, en, fr, langue, resoudreLangue, t, tn, tr } from './langue'
 
 afterEach(() => definirLangue('fr'))
 
@@ -16,6 +16,26 @@ describe('dictionnaires', () => {
     for (const k of Object.keys(fr)) {
       expect(en[k]?.trim(), k).toBeTruthy()
       expect(variables(en[k]!), k).toEqual(variables(fr[k]!))
+    }
+  })
+
+  it('le turc a chaque clé de l’anglais, avec les mêmes {valeurs}, et rien de plus', () => {
+    const variables = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
+    expect(Object.keys(en).filter((k) => !tr[k]?.trim())).toEqual([])
+    expect(Object.keys(tr).filter((k) => !(k in en))).toEqual([])
+    for (const k of Object.keys(tr)) expect(variables(tr[k]!), k).toEqual(variables(en[k]!))
+  })
+
+  it('en turc, une clé sans traduction retombe sur l’anglais, puis le français', () => {
+    definirLangue('tr')
+    expect(langue()).toBe('tr')
+    expect(resoudreLangue('tr')).toBe('tr')
+    const cle = 'essai.seulementAnglais'
+    en[cle] = 'English only'
+    try {
+      expect(t(cle)).toBe('English only')
+    } finally {
+      delete en[cle]
     }
   })
 

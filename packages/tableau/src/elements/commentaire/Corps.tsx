@@ -3,7 +3,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'rea
 import type { Auteur, Commentaire, Id, Message, NoeudTexte } from '../../coeur/tableau'
 import type { ContexteToile } from '../types'
 import { AUTEUR_INCONNU, dateLisible, initiales, modifierMessage, morceauxDeTexte, prenom, reagirAuMessage, retirerMessage } from './fil'
-import { langue, t, tn } from '../../langue'
+import { LOCALES, langue, t, tn } from '../../langue'
 import { Icone } from '../../icones'
 import { adressesEnLiens } from '../note/conversion'
 import { BoutonAjoutReaction } from '../decor/FenetreEmojis'
@@ -136,7 +136,7 @@ export function Ligne({ message, retirer, dernier, modifier, contexte, reagir, n
     setEdition(false)
   }
   const date = new Date(message.date)
-  const quand = date.toLocaleString(langue() === 'en' ? 'en-US' : 'fr-FR')
+  const quand = date.toLocaleString(LOCALES[langue()])
   const jeSuis = contexte ? moi(contexte).id : ''
   const ecrire = !!contexte && peutCommenter(contexte.services)
   const reactions = compterReactions(message.reactions, jeSuis)

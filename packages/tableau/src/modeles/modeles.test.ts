@@ -6,6 +6,8 @@ import { ACCUEIL } from './accueil'
 import { ACCUEIL_EN } from './accueil.en'
 import { MODELES } from './catalogue'
 import { MODELES_EN } from './catalogue.en'
+import { MODELES_TR } from './catalogue.tr'
+import { ACCUEIL_TR } from './accueil.tr'
 import { type ElementModele, type ModeleTableau, elementsDuModele, hauteurEstimee, sansExemple } from './construire'
 
 let n = 0
@@ -130,6 +132,20 @@ describe('modèles en anglais', () => {
   })
 
   it.each([...MODELES_EN, ACCUEIL_EN].map((m) => [m.id, m] as const))('%s est valide et ne superpose rien', (_nom, m) => {
+    expect(problemes(elementsDuModele(m, id))).toEqual([])
+    expect(chevauchements(m)).toEqual([])
+  })
+})
+
+describe('modèles en turc', () => {
+  it('suivent le catalogue anglais : mêmes identifiants, mêmes éléments, mêmes positions, leurs propres textes', () => {
+    expect(MODELES_TR.map((m) => m.id)).toEqual(MODELES_EN.map((m) => m.id))
+    MODELES_EN.forEach((m, i) => expect(forme(MODELES_TR[i]!), m.id).toBe(forme(m)))
+    expect(forme(ACCUEIL_TR)).toBe(forme(ACCUEIL_EN))
+    MODELES_EN.forEach((m, i) => expect(MODELES_TR[i]!.resume, m.id).not.toBe(m.resume))
+  })
+
+  it.each([...MODELES_TR, ACCUEIL_TR].map((m) => [m.id, m] as const))('%s est valide et ne superpose rien', (_nom, m) => {
     expect(problemes(elementsDuModele(m, id))).toEqual([])
     expect(chevauchements(m)).toEqual([])
   })

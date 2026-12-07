@@ -1,4 +1,4 @@
-import { langue, t } from '../../langue'
+import { LOCALES, langue, t } from '../../langue'
 import { decaler, jourDe } from '../../communs/dates'
 /**
  * Ce qui se pose sur une tâche en plus de son texte : une échéance, une personne. Des règles pures sur les
@@ -137,9 +137,11 @@ export function libelleEcheance(jour: string, aujourdhui: string): string {
   if (jour === decaler(aujourdhui, 1)) return t('taches.demain')
   if (jour === decaler(aujourdhui, -1)) return t('taches.hier')
   const [a, m, j] = jour.split('-').map(Number) as [number, number, number]
+  const memeAnnee = String(a) === aujourdhui.slice(0, 4)
+  if (langue() === 'tr') return new Date(a, m - 1, j).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', ...(memeAnnee ? {} : { year: 'numeric' }) })
   const en = langue() === 'en'
   const court = en ? `${MOIS_EN[m - 1]} ${j}` : `${j} ${MOIS[m - 1]}`
-  return String(a) === aujourdhui.slice(0, 4) ? court : en ? `${court}, ${a}` : `${court} ${a}`
+  return memeAnnee ? court : en ? `${court}, ${a}` : `${court} ${a}`
 }
 
 /**
@@ -149,13 +151,13 @@ export function libelleEcheance(jour: string, aujourdhui: string): string {
 export function texteEcheance(jour: string, aujourdhui: string, heure: string | null = null, maintenant: Date = new Date(), faite = false): string {
   if (heure !== null && !faite && jour === aujourdhui && instant(jour, heure) < maintenant) {
     const minutes = Math.max(1, Math.round((maintenant.getTime() - instant(jour, heure).getTime()) / 60_000))
-    const rtf = new Intl.RelativeTimeFormat(langue() === 'en' ? 'en' : 'fr', { numeric: 'auto' })
+    const rtf = new Intl.RelativeTimeFormat(LOCALES[langue()], { numeric: 'auto' })
     return `${t('taches.pour')} ${minutes < 60 ? rtf.format(-minutes, 'minute') : rtf.format(-Math.floor(minutes / 60), 'hour')}`
   }
   const relatif = [aujourdhui, decaler(aujourdhui, 1), decaler(aujourdhui, -1)].includes(jour)
   const libelle = libelleEcheance(jour, aujourdhui)
   const base =
-    langue() === 'en'
+    langue() !== 'fr'
       ? `${t('taches.pour')} ${relatif ? libelle.toLowerCase() : libelle}`
       : relatif
         ? `${t('taches.pour')} ${libelle.toLowerCase()}`

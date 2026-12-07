@@ -2,6 +2,7 @@ import { auDoigt } from '@notak/tableau'
 import type { ModeleTableau } from '@notak/tableau/modeles/construire'
 import { ACCUEIL } from '@notak/tableau/modeles/accueil'
 import { ACCUEIL_EN } from '@notak/tableau/modeles/accueil.en'
+import { ACCUEIL_TR } from '@notak/tableau/modeles/accueil.tr'
 import { AU_DOIGT, type Reecritures, reecrire, titreAuDoigt } from '@notak/tableau/modeles/accueilDoigt'
 
 /**
@@ -34,4 +35,4 @@ const adapter = (m: ModeleTableau, langue: 'fr' | 'en', doigt: boolean): ModeleT
   doigt ? titreAuDoigt(reecrire(m, [...REMPLACEMENTS[langue], ...AU_DOIGT[langue], ...COPIE_AU_DOIGT[langue]])) : reecrire(m, REMPLACEMENTS[langue])
 
 export const accueilLocal = (langue: string, doigt = auDoigt()): ModeleTableau =>
-  langue === 'en' ? adapter(ACCUEIL_EN, 'en', doigt) : adapter(ACCUEIL, 'fr', doigt)
+  langue === 'tr' ? adapter(ACCUEIL_TR, 'en', doigt) : langue === 'en' ? adapter(ACCUEIL_EN, 'en', doigt) : adapter(ACCUEIL, 'fr', doigt)

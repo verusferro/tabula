@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import type { GroupeActivite } from './api'
 import { quand } from './Activite'
 import { en, fr } from './langue'
+import { trWeb } from './langue.tr'
 import { phraseDuGroupe } from './phrases'
 
 afterEach(() => definirLangue('fr'))
@@ -11,6 +12,11 @@ describe('textes de l’application web', () => {
   it('chaque clé du français existe en anglais, et l’inverse', () => {
     expect(Object.keys(fr).filter((k) => !(k in en))).toEqual([])
     expect(Object.keys(en).filter((k) => !(k in fr))).toEqual([])
+  })
+
+  it('le turc d’ici a chaque clé de l’anglais d’ici, et rien de plus', () => {
+    expect(Object.keys(en).filter((k) => !trWeb[k]?.trim())).toEqual([])
+    expect(Object.keys(trWeb).filter((k) => !(k in en))).toEqual([])
   })
 
   it('les textes d’ici et ceux de la toile, réunis, ont les mêmes clés dans les deux langues', () => {

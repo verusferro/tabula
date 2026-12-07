@@ -65,6 +65,7 @@ export function dateLisible(date: number, maintenant = Date.now()): string {
   const semaines = Math.floor(jours / 7)
   if (semaines <= 4) return tn('fil.semaines', semaines)
   const d = new Date(date)
+  if (langue() === 'tr') return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' })
   return langue() === 'en' ? `${d.getDate()} ${MOIS_EN[d.getMonth()]} ${d.getFullYear()}` : `${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`
 }
 

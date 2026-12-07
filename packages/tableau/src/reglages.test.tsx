@@ -323,13 +323,13 @@ describe('le clavier', () => {
 })
 
 describe('langue des réglages', () => {
-  it('propose automatique, français et anglais, et passe l’interface en anglais', async () => {
+  it('propose automatique, français, anglais et turc, et passe l’interface en anglais', async () => {
     const { definirLangue } = await import('./langue')
     const choisis: unknown[] = []
     monter({ changer: (r) => choisis.push(r) })
     ouvrir('Général')
     const boutons = [...hote.querySelectorAll<HTMLElement>('[aria-label="Langue de l’interface"] [role="radio"]')].map((b) => b.textContent)
-    expect(boutons).toEqual(['AutomatiqueFrançais', 'Français', 'English'])
+    expect(boutons).toEqual(['AutomatiqueFrançais', 'Français', 'English', 'Türkçe'])
     act(() => bouton('English')!.click())
     expect(choisis).toEqual([{ langue: 'en' }])
     try {

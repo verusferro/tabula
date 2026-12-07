@@ -1,5 +1,5 @@
 import { type Element, type Nuancier, nouvelId } from '../../coeur/tableau'
-import { langue } from '../../langue'
+import { type Langue, langue } from '../../langue'
 
 export const LARGEUR_NUANCIER = 17
 /** Largeur sur hauteur : 17 × 12 UG. */
@@ -149,8 +149,8 @@ const NOMS: readonly (readonly [string, string, string])[] = [
   ['#f5f5dc', 'Beige', 'Écru'],
 ]
 
-/** Le nom de la couleur la plus proche (`langue` : « fr » ou « en »). */
-export function nomDeCouleur(couleur: string, langue: 'fr' | 'en' = 'en'): string {
+/** Le nom de la couleur la plus proche, en français ou en anglais (le turc prend l'anglais). */
+export function nomDeCouleur(couleur: string, langue: Langue = 'en'): string {
   if (!/^#[0-9a-f]{6}$/i.test(couleur)) return ''
   const [r, g, b] = canaux(couleur)
   let meilleur = NOMS[0]!

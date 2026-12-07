@@ -92,7 +92,21 @@ export { type ContexteReglages, type RubriqueCompte, reglerRubriqueBureau, regle
 export { themeEffectif, useSystemeSombre } from './themeVivant'
 export { PastillePersonne } from './pastille'
 export { Infobulle } from './Infobulle'
-export { type ChoixLangue, type Langue, type Textes, ajouterTextes, definirLangue, en as textesEn, fr as textesFr, langue, t, tn, useLangue } from './langue'
+export {
+  type ChoixLangue,
+  type Langue,
+  LOCALES,
+  type Textes,
+  ajouterTextes,
+  definirLangue,
+  en as textesEn,
+  fr as textesFr,
+  langue,
+  t,
+  tn,
+  tr as textesTr,
+  useLangue,
+} from './langue'
 export { Icone, ico, type NomIcone, type PropsIcone } from './icones'
 export { ICONE_DU_GENRE, type Genre as GenreFichier, extensionDe, genreDe, tailleLisible } from './elements/fichier/genre'
 export { ModaleFichier } from './elements/fichier/ModaleFichier'

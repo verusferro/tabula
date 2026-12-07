@@ -83,7 +83,7 @@ export function lireReglages(): Reglages {
       // Avant le 23/10, « flottante » était la valeur par défaut et s'enregistrait seule : elle ne compte que choisie.
       barre: brut.barreChoisie && brut.barre === 'flottante' ? 'flottante' : 'gauche',
       ...(brut.barreChoisie ? { barreChoisie: true } : {}),
-      langue: brut.langue === 'fr' || brut.langue === 'en' ? brut.langue : 'auto',
+      langue: brut.langue === 'fr' || brut.langue === 'en' || brut.langue === 'tr' ? brut.langue : 'auto',
       // Le défaut dépend de l'appareil (affichageMinicarteParDefaut) : un choix, même « En mouvement », se garde.
       ...(brut.minicarte && AFFICHAGES_MINICARTE.includes(brut.minicarte) ? { minicarte: brut.minicarte } : {}),
       ...(typeof brut.habillage === 'string' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(brut.habillage) ? { habillage: brut.habillage } : {}),
