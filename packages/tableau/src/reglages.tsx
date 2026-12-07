@@ -94,6 +94,8 @@ export function lireReglages(): Reglages {
   }
 }
 
+const ecouteursReglages = new Set<(r: Reglages) => void>()
+
 export function useReglages() {
   const [reglages, setReglages] = useState(lireReglages)
   useEffect(() => {
@@ -103,21 +105,37 @@ export function useReglages() {
       // Sans stockage (navigation privée), les réglages valent pour la page.
     }
   }, [reglages])
-  // Un autre onglet change les réglages : celui-ci les reprend aussitôt (thème, langue, taille…).
   useEffect(() => {
+    const surMaj = (r: Reglages) => setReglages((v) => (JSON.stringify(v) === JSON.stringify(r) ? v : r))
+    ecouteursReglages.add(surMaj)
+    // Un autre onglet change les réglages : celui-ci les reprend aussitôt (thème, langue, taille…).
     const ailleurs = (e: StorageEvent) => {
       if (e.key !== CLE) return
       const r = lireReglages()
       definirLangue(r.langue)
-      setReglages((v) => (JSON.stringify(v) === JSON.stringify(r) ? v : r))
+      surMaj(r)
     }
     window.addEventListener('storage', ailleurs)
-    return () => window.removeEventListener('storage', ailleurs)
+    return () => {
+      ecouteursReglages.delete(surMaj)
+      window.removeEventListener('storage', ailleurs)
+    }
   }, [])
   const changer = useCallback((r: Partial<Reglages>) => {
     // La langue change avant le rendu : tout ce qui se redessine ensuite parle déjà la nouvelle.
     if (r.langue) definirLangue(r.langue)
-    setReglages((v) => ({ ...v, ...r, ...(r.barre ? { barreChoisie: true } : {}) }))
+    setReglages((v) => {
+      const suivant: Reglages = { ...v, ...r, ...(r.barre ? { barreChoisie: true as const } : {}) }
+      try {
+        localStorage.setItem(CLE, JSON.stringify(suivant))
+      } catch {
+        // Sans stockage (navigation privée).
+      }
+      queueMicrotask(() => {
+        for (const fn of ecouteursReglages) fn(suivant)
+      })
+      return suivant
+    })
   }, [])
   return [reglages, changer] as const
 }

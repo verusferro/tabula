@@ -89,6 +89,7 @@ export { EVENEMENT_DOUBLE_TOUCHER, type ActionDoubleToucher } from './elements/d
 export { BULLES, bulleAMontrer, vuesDuCompte, type Bulle, type GesteDecouverte } from './decouverte'
 export { type ServiceCompte, COULEURS_COMPTE, lireReglages } from './reglages'
 export { type ContexteReglages, type RubriqueCompte, reglerRubriqueBureau, reglerRubriqueCompte } from './rubriquesReglages'
+export { useReglages } from './reglages'
 export { themeEffectif, useSystemeSombre } from './themeVivant'
 export { PastillePersonne } from './pastille'
 export { Infobulle } from './Infobulle'

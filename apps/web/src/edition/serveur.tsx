@@ -78,6 +78,7 @@ import { EcranPanne } from '../serveur/EcranPanne'
 import { servicesDeLaFenetre } from '../serveur/ouvrirAilleurs'
 import { choisirEmplacement } from '../enregistrer'
 import { type SurveillanceVersion, surveillerVersionDuServeur } from '../serveur/versionServeur'
+import { BoutonTheme } from '../BoutonTheme'
 import { BoutonSignaler, brancherSignaler } from '../signaler/Signaler'
 import { VerrouTableau } from '../Verrou'
 import { t, tn } from '../langue'
@@ -369,6 +370,7 @@ function Accueil({ moi, instance, changerMoi, deconnexion }: ProprietesEcran) {
             importer={(f, dans) => importerFichiers(f, dans, espace, services)}
             compte={
               <>
+                <BoutonTheme />
                 <BoutonSignaler />
                 <Cloche ouvrir={(id) => allerA(`/t/${encodeURIComponent(id)}`)} />
                 <Compte moi={moi} deconnexion={deconnexion} aide={fenetres.aide} />
@@ -488,6 +490,7 @@ function Espace({ moi, instance, changerMoi, deconnexion }: ProprietesEcran) {
         partage={(courant) => <Partage tableau={courant} moi={moi} />}
         actionsCompte={(_courant, ouvrir, aide) => (
           <>
+            <BoutonTheme />
             <BoutonSignaler />
             <Cloche ouvrir={ouvrir} />
             <Compte moi={moi} deconnexion={deconnexion} aide={aide} />

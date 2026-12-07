@@ -7883,3 +7883,225 @@ button.biblio-arbre-chevron:hover {
 .taches-page-etoile.est-active {
   color: #e6a817;
 }
+
+/* ═══ Bascule de thème animée (Soleil ↔ Lune) et micro-interactions joyeuses ═══ */
+
+.bouton-theme {
+  position: relative;
+  overflow: visible;
+  color: #d97706;
+  transition: color 360ms ease, background-color 180ms ease, transform 240ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.bouton-theme[data-sombre='true'] {
+  color: #fbbf24;
+}
+
+.bouton-theme:hover {
+  transform: scale(1.1);
+}
+
+.bouton-theme:active {
+  transform: scale(0.88);
+}
+
+.bouton-theme-svg {
+  display: block;
+  overflow: visible;
+  transition: transform 520ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.bouton-theme:hover .bouton-theme-svg {
+  transform: rotate(24deg);
+}
+
+.bouton-theme[data-sombre='true'] .bouton-theme-svg {
+  transform: rotate(-16deg);
+}
+
+.bouton-theme[data-sombre='true']:hover .bouton-theme-svg {
+  transform: rotate(8deg) scale(1.06);
+}
+
+.bouton-theme-disque {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 440ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.bouton-theme[data-sombre='true'] .bouton-theme-disque {
+  transform: scale(1.42);
+}
+
+.bouton-theme-decoupe {
+  transform: translate(11px, -11px);
+  transition: transform 460ms var(--notak-ressort-doux, cubic-bezier(0.22, 1.18, 0.36, 1));
+}
+
+.bouton-theme[data-sombre='true'] .bouton-theme-decoupe {
+  transform: translate(0, 0);
+}
+
+.bouton-theme-rayons {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition:
+    transform 420ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    opacity 220ms ease;
+}
+
+.bouton-theme[data-sombre='true'] .bouton-theme-rayons {
+  opacity: 0;
+  transform: scale(0.15) rotate(65deg);
+}
+
+.bouton-theme-etoile-1,
+.bouton-theme-etoile-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0) rotate(-60deg);
+  transition:
+    transform 380ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    opacity 220ms ease;
+}
+
+.bouton-theme[data-sombre='true'] .bouton-theme-etoile-1 {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition-delay: 110ms;
+}
+
+.bouton-theme[data-sombre='true'] .bouton-theme-etoile-2 {
+  opacity: 0.9;
+  transform: scale(1) rotate(0deg);
+  transition-delay: 190ms;
+}
+
+.bouton-theme-onde {
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  pointer-events: none;
+  animation: bouton-theme-onde 480ms var(--notak-fluide, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+}
+
+@keyframes bouton-theme-onde {
+  from {
+    opacity: 0.65;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+/* Micro-interactions joyeuses sur l'ensemble de l'interface. */
+.biblio,
+.biblio-colonne,
+.notak-ilot {
+  transition: background-color 300ms var(--notak-fluide, cubic-bezier(0.16, 1, 0.3, 1)), color 240ms ease, box-shadow 260ms ease;
+}
+
+.biblio-nouveau-bouton {
+  transition:
+    transform 240ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    box-shadow 220ms ease,
+    background-color 180ms ease;
+}
+
+.biblio-nouveau-bouton svg {
+  transition: transform 280ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.biblio-nouveau-bouton:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 8px 20px -6px rgb(27 37 54 / 0.35);
+}
+
+.biblio-nouveau-bouton:hover svg {
+  transform: rotate(90deg) scale(1.1);
+}
+
+.biblio-nouveau-bouton:active {
+  transform: scale(0.96);
+}
+
+.biblio-puce {
+  transition:
+    transform 220ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.biblio-puce:hover {
+  transform: translateY(-2px);
+}
+
+.biblio-puce:active {
+  transform: scale(0.93);
+}
+
+.biblio-nav-ligne,
+.biblio-dossier-ligne {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 200ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.biblio-nav-ligne:active,
+.biblio-dossier-ligne:active {
+  transform: scale(0.975);
+}
+
+.biblio-nav-ligne svg {
+  transition: transform 220ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.biblio-nav-ligne:hover svg {
+  transform: scale(1.12);
+}
+
+.notak-ilot :is(.bouton-nu, .notak-ilot-bouton, .notak-reglages-bouton) {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 220ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.notak-ilot :is(.bouton-nu, .notak-ilot-bouton, .notak-reglages-bouton):active {
+  transform: scale(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton-theme,
+  .bouton-theme-svg,
+  .bouton-theme-disque,
+  .bouton-theme-decoupe,
+  .bouton-theme-rayons,
+  .bouton-theme-etoile-1,
+  .bouton-theme-etoile-2,
+  .biblio,
+  .biblio-colonne,
+  .notak-ilot,
+  .biblio-nouveau-bouton,
+  .biblio-nouveau-bouton svg,
+  .biblio-puce,
+  .biblio-nav-ligne,
+  .biblio-nav-ligne svg,
+  .biblio-dossier-ligne,
+  .notak-ilot :is(.bouton-nu, .notak-ilot-bouton, .notak-reglages-bouton) {
+    transition: none;
+    animation: none;
+  }
+
+  .bouton-theme-onde {
+    display: none;
+  }
+}

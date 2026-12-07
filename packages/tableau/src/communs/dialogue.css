@@ -41,6 +41,24 @@
   font-size: 13.5px;
   line-height: 1.5;
   text-align: left;
+  animation: notak-dialogue-entree 240ms var(--notak-ressort-doux, cubic-bezier(0.22, 1.18, 0.36, 1)) both;
+}
+
+@keyframes notak-dialogue-entree {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notak-dialogue {
+    animation: none;
+  }
 }
 
 /* Sans marge ni défilement : le contenu dessine tout (les réglages, deux colonnes). */
