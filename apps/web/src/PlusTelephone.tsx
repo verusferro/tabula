@@ -2,6 +2,7 @@ import { useCallback, useState, useSyncExternalStore } from 'react'
 import { BoutonIlot, type DepotFichiers, type EntreeMenu, type EspaceNavigable, FeuilleBas, FeuilleMenu, type Id } from '@notak/tableau'
 import type { EvenementActivite, Moi } from './api'
 import { ListeActivite, useActivite } from './Activite'
+import { ListeCommentaires, useCommentaires } from './Commentaires'
 import { exporterTableau } from './Export'
 import { useFavori } from './Favori'
 import { TYPES_IMPORT, useImport } from './Importer'
@@ -10,7 +11,7 @@ import { ouvrirSignaler } from './signaler/Signaler'
 import { t } from './langue'
 
 /** Ce que la feuille ouvre : elle-même, puis ce qu'une de ses lignes appelle. */
-type Ouverte = 'menu' | 'activite' | 'partage' | 'protection' | null
+type Ouverte = 'menu' | 'activite' | 'commentaires' | 'partage' | 'protection' | null
 
 /**
  * « ••• », dans la barre d'un téléphone (édition serveur) : ce que le bureau met en boutons à droite de la barre
@@ -45,6 +46,8 @@ export function PlusTelephone({
   const { favori, sansObjet, bascule } = useFavori(tableau, moi.racine)
   const { activite, erreur } = useActivite(tableau, moi.id, surNouveaux)
   const importer = useImport({ espace, tableau, ouvrir, fichiers })
+  const commentaires = useCommentaires(espace, tableau, moi.id)
+  const aLire = commentaires.aLire.length
 
   const entrees: EntreeMenu[] = [
     { libelle: t('partage.titre'), icone: 'partager', faire: () => setOuverte('partage') },
@@ -54,6 +57,7 @@ export function PlusTelephone({
       ? []
       : [{ libelle: favori ? t('favori.retirer') : t('favori.mettre'), icone: favori ? ('favoriPlein' as const) : ('favori' as const), desactive: favori === null, faire: bascule }]),
     { libelle: t('activite.titre'), icone: 'activite', faire: () => setOuverte('activite') },
+    { libelle: aLire > 0 ? `${t('commentaire.titre')} (${aLire})` : t('commentaire.titre'), icone: 'commentaire', faire: () => setOuverte('commentaires') },
     ...(importer.possible
       ? [
           {
@@ -81,6 +85,11 @@ export function PlusTelephone({
       {ouverte === 'activite' && (
         <FeuilleBas titre={t('activite.titre')} fermer={fermer} className="activite-feuille">
           <ListeActivite activite={activite} erreur={erreur} moi={moi.id} />
+        </FeuilleBas>
+      )}
+      {ouverte === 'commentaires' && (
+        <FeuilleBas titre={t('commentaire.titre')} fermer={fermer} className="cloche-feuille">
+          <ListeCommentaires commentaires={commentaires} aller={fermer} />
         </FeuilleBas>
       )}
       {(ouverte === 'partage' || ouverte === 'protection') && <PartageEnFenetre tableau={tableau} moi={moi} fermer={fermer} protection={ouverte === 'protection'} />}

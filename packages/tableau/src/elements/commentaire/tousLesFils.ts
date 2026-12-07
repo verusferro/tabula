@@ -15,8 +15,8 @@ export interface FilDuTableau {
 
 /**
  * Tous les fils non vides des éléments de la toile, le plus récemment écrit d'abord ; ce qui est à la corbeille n'en a
- * plus. Mêmes fils que ceux que le serveur suit pour ses notifications (`filsDe`), hors ceux des sujets d'une carte
- * mentale, rangés à part du tableau.
+ * plus. Mêmes fils que ceux que le serveur suit pour ses notifications (`filsDe`) : ceux des sujets d'une carte mentale
+ * arrivent avec son contenu, que le magasin assemble depuis `arbres`.
  */
 export function filsDuTableau(elements: readonly Element[]): FilDuTableau[] {
   const fils: FilDuTableau[] = []
@@ -29,7 +29,9 @@ export function filsDuTableau(elements: readonly Element[]): FilDuTableau[] {
     const c = e.contenu
     if (c.type === 'commentaire') ajouter(e.id, '', e.id, c)
     if (e.commentaire) ajouter(e.id, '', `fil:${e.id}`, e.commentaire)
-    if ('fils' in c && c.fils) for (const [cle, f] of Object.entries(c.fils)) ajouter(e.id, cle, cle, f)
+    // Le « lu » d'un fil de PDF ou de sujet porte l'élément (`cleFilPdf`, `cleFil` de la carte) ; celui d'une marge, non.
+    const prefixe = c.type === 'fichier' || c.type === 'arbre' ? `fil:${e.id}:` : ''
+    if ('fils' in c && c.fils) for (const [cle, f] of Object.entries(c.fils)) ajouter(e.id, cle, prefixe + cle, f)
   }
   return fils.sort((a, b) => b.dernier - a.dernier)
 }

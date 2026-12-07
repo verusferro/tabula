@@ -81,6 +81,7 @@ describe('« ••• » au téléphone', () => {
       'Exporter ou télécharger',
       'Mettre en favori',
       'Activité',
+      'Commentaires',
       'Importer',
       'Mot de passe de la toile',
       'Signaler un bug',
