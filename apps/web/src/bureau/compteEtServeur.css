@@ -191,6 +191,14 @@
   flex: 1;
 }
 
+.compte-serveur-formulaire .compte-mdp-actions {
+  flex-wrap: wrap;
+}
+
+.compte-serveur-formulaire .compte-mdp-actions .bouton {
+  flex-basis: auto;
+}
+
 .compte-serveur-formulaire .connexion-aide,
 .compte-serveur-formulaire .connexion-erreur,
 .compte-serveur-formulaire .connexion-avis {

@@ -166,7 +166,7 @@ export const RUBRIQUES: Rubrique[] = [
       IDENTITE,
       {
         titre: 'connexion.mdp',
-        lignes: [{ id: 'motDePasse', libelle: 'connexion.changerMdp', si: (c) => !!c.compte && !!rubriqueCompte?.motDePasse, controle: { type: 'libre', rendre: (c) => rubriqueCompte?.motDePasse?.(c) } }],
+        lignes: [{ id: 'motDePasse', libelle: 'connexion.changerMdp', haut: true, si: (c) => !!c.compte && !!rubriqueCompte?.motDePasse, controle: { type: 'libre', rendre: (c) => rubriqueCompte?.motDePasse?.(c) } }],
       },
     ],
   },

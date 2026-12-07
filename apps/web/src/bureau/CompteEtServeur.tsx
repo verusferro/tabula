@@ -144,7 +144,7 @@ function FormulaireMotDePasse({ email, termine, annuler }: { email: string | und
           <input name="confirmation" type="password" autoComplete="new-password" required disabled={envoi} />
         </label>
         {erreur && <p className="connexion-erreur" role="alert">{erreur}</p>}
-        <div className="acces-actions">
+        <div className="acces-actions compte-mdp-actions">
           {annuler && (
             <button type="button" className="bouton" disabled={envoi} onClick={annuler}>
               {t('commun.annuler')}
