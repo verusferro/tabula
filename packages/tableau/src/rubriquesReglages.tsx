@@ -20,8 +20,8 @@ export interface ContexteReglages {
   changer(r: Partial<Reglages>): void
   compte?: ServiceCompte | undefined
   habillages?: Habillages | undefined
-  /** Sur téléphone, ouvre une sous-page sans démonter la rubrique qui la porte. */
-  ouvrirSousPage?(titre: string, rendre: (retour: () => void) => ReactNode, source: HTMLElement): void
+  /** Ouvre une sous-page depuis un réglage. */
+  ouvrirSousPage?(titre: string, rendre: (retour: (avis?: string) => void) => ReactNode, source: HTMLElement): void
   /** La barre des outils de gauche, cachée ou non : le même état que le bouton du premier îlot. */
   outils?: { caches: boolean; basculer(): void } | undefined
 }
@@ -166,7 +166,7 @@ export const RUBRIQUES: Rubrique[] = [
       IDENTITE,
       {
         titre: 'connexion.mdp',
-        lignes: [{ id: 'motDePasse', libelle: 'connexion.changerMdp', haut: true, si: (c) => !!c.compte && !!rubriqueCompte?.motDePasse, controle: { type: 'libre', rendre: (c) => rubriqueCompte?.motDePasse?.(c) } }],
+        lignes: [{ id: 'motDePasse', libelle: 'connexion.changerMdp', bureauSeul: true, si: (c) => !!c.compte && !!rubriqueCompte?.motDePasse, controle: { type: 'libre', rendre: (c) => rubriqueCompte?.motDePasse?.(c) } }],
       },
     ],
   },

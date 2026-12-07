@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { BoutonIcone, Dialogue } from './communs'
 import { enFeuille } from './communs/Feuille'
 import { ReglagesTelephone } from './ReglagesTelephone'
@@ -111,14 +111,32 @@ function PageReglagesBureau({ fermer, ...c }: ContexteReglages & { fermer(): voi
   const [rubriqueVoulue, setRubriqueVoulue] = useState(lireRubrique)
   const rubrique = visibles.find((r) => r.id === rubriqueVoulue) ?? visibles.find((r) => r.id === RUBRIQUE_DEFAUT) ?? visibles[0]
   const [cherche, setCherche] = useState('')
+  const [sousPage, setSousPage] = useState<{ titre: string; contenu: ReactNode } | null>(null)
+  const [avis, setAvis] = useState<string>()
   const enRecherche = cherche.trim() !== ''
   const trouvees = enRecherche ? chercher(visibles, cherche) : []
   const total = trouvees.reduce((n, r) => n + nombreDeLignes(r), 0)
 
   const champ = useRef<HTMLInputElement>(null)
   const page = useRef<HTMLDivElement>(null)
+  const retourSousPage = useRef<HTMLButtonElement>(null)
+  const titrePage = useRef<HTMLHeadingElement>(null)
+  const etaitSousPage = useRef(false)
+
+  const revenir = (message?: string) => {
+    setSousPage(null)
+    setAvis(message)
+  }
+  const contexte: ContexteReglages = {
+    ...c,
+    ouvrirSousPage: (titre, rendre) => {
+      setAvis(undefined)
+      setSousPage({ titre, contenu: rendre(revenir) })
+    },
+  }
 
   const ouvrir = (id: string) => {
+    revenir()
     setRubriqueVoulue(id)
     ecrireRubrique(id)
     setCherche('')
@@ -126,7 +144,13 @@ function PageReglagesBureau({ fermer, ...c }: ContexteReglages & { fermer(): voi
   // Une autre rubrique, ou d'autres résultats, se lisent depuis le haut.
   useLayoutEffect(() => {
     if (page.current) page.current.scrollTop = 0
-  }, [rubrique?.id, enRecherche])
+  }, [rubrique?.id, enRecherche, sousPage])
+
+  useLayoutEffect(() => {
+    if (sousPage) retourSousPage.current?.focus()
+    else if (etaitSousPage.current && document.activeElement === document.body) titrePage.current?.focus()
+    etaitSousPage.current = !!sousPage
+  }, [sousPage])
 
   // Cmd+F cherche, où que soit le focus dans la fenêtre.
   useEffect(() => {
@@ -141,9 +165,10 @@ function PageReglagesBureau({ fermer, ...c }: ContexteReglages & { fermer(): voi
     document.addEventListener('keydown', touche, true)
     return () => document.removeEventListener('keydown', touche, true)
   }, [])
-  // Échap vide d'abord la recherche, puis ferme.
+  // Échap revient de la sous-page, vide la recherche, puis ferme.
   const echap = () => {
-    if (cherche) {
+    if (sousPage) revenir()
+    else if (cherche) {
       setCherche('')
       champ.current?.focus()
     } else fermer()
@@ -165,7 +190,18 @@ function PageReglagesBureau({ fermer, ...c }: ContexteReglages & { fermer(): voi
             </span>
           </button>
         )}
-        <Recherche ref={champ} autoFocus valeur={cherche} onChange={setCherche} placeholder={t('reglages.chercher')} aria-label={t('reglages.chercher')} fin={!cherche && <TouchesRaccourci touches="⌘F" />} />
+        <Recherche
+          ref={champ}
+          autoFocus
+          valeur={cherche}
+          onChange={(v) => {
+            revenir()
+            setCherche(v)
+          }}
+          placeholder={t('reglages.chercher')}
+          aria-label={t('reglages.chercher')}
+          fin={!cherche && <TouchesRaccourci touches="⌘F" />}
+        />
         <div className="notak-rg-liste">
           {GROUPES.map((g) => {
             const rubriques = visibles.filter((r) => r.groupe === g)
@@ -204,9 +240,18 @@ function PageReglagesBureau({ fermer, ...c }: ContexteReglages & { fermer(): voi
         <BoutonIcone className="notak-rg-fermer" aria-label={t('reglages.fermer')} onClick={fermer}>
           <Icone nom="fermer" taille={16} trait={2} />
         </BoutonIcone>
-        {enRecherche ? (
+        {avis && <p role="status" className="notak-rg-phrase">{avis}</p>}
+        {sousPage ? (
           <>
-            <h2>{total > 0 ? tn('reglages.recherche.titre', total, { q: cherche.trim() }) : t('reglages.recherche.aucun', { q: cherche.trim() })}</h2>
+            <button ref={retourSousPage} type="button" className="bouton-lien" onClick={() => revenir()}>
+              ‹ {enRecherche || !rubrique ? t('reglages.titre') : lire(rubrique.titre)}
+            </button>
+            <h2>{sousPage.titre}</h2>
+            {sousPage.contenu}
+          </>
+        ) : enRecherche ? (
+          <>
+            <h2 ref={titrePage} tabIndex={-1}>{total > 0 ? tn('reglages.recherche.titre', total, { q: cherche.trim() }) : t('reglages.recherche.aucun', { q: cherche.trim() })}</h2>
             <p className="notak-rg-phrase" aria-live="polite">
               {total > 0 ? t('reglages.recherche.phrase') : t('reglages.recherche.aucunePhrase')}
             </p>
@@ -223,7 +268,7 @@ function PageReglagesBureau({ fermer, ...c }: ContexteReglages & { fermer(): voi
                     </button>
                   </h3>
                   {r.sections.flatMap((s) => s.lignes).map((l) => (
-                    <LigneReglage key={l.id} ligne={l} c={c} cherche={cherche} />
+                    <LigneReglage key={l.id} ligne={l} c={contexte} cherche={cherche} />
                   ))}
                 </section>
               ))}
@@ -231,9 +276,9 @@ function PageReglagesBureau({ fermer, ...c }: ContexteReglages & { fermer(): voi
         ) : (
           rubrique && (
             <>
-              <h2>{lire(rubrique.titre)}</h2>
+              <h2 ref={titrePage} tabIndex={-1}>{lire(rubrique.titre)}</h2>
               {rubrique.phrase && <p className="notak-rg-phrase">{lire(rubrique.phrase)}</p>}
-              <Sections rubrique={rubrique} c={c} />
+              <Sections rubrique={rubrique} c={contexte} />
             </>
           )
         )}

@@ -159,39 +159,27 @@ function FormulaireMotDePasse({ email, termine, annuler }: { email: string | und
   )
 }
 
-/** Au bureau, dans « Profil » : le bouton, puis le formulaire à sa place ; fait, une phrase le dit. */
-function MotDePasseBureau({ email }: { email: string | undefined }) {
-  const [ouvert, setOuvert] = useState(false)
-  const [fait, setFait] = useState(false)
-  if (ouvert)
-    return (
-      <FormulaireMotDePasse
-        email={email}
-        annuler={() => setOuvert(false)}
-        termine={() => {
-          setOuvert(false)
-          setFait(true)
-        }}
-      />
-    )
+function MotDePasseBureau({ compte, ouvrirSousPage }: ContexteReglages) {
+  if (!compte || !ouvrirSousPage) return null
   return (
-    <div className="notak-rg-controle">
-      <button
-        type="button"
-        className="bouton"
-        onClick={() => {
-          setFait(false)
-          setOuvert(true)
-        }}
-      >
-        {t('commun.modifier')}
-      </button>
-      {fait && (
-        <p className="notak-rg-note" role="status">
-          {t('compte.mdpChange')}
-        </p>
+    <button
+      type="button"
+      className="bouton"
+      aria-label={t('connexion.changerMdp')}
+      onClick={(e) => ouvrirSousPage(
+        t('connexion.changerMdp'),
+        (retour) => (
+          <FormulaireMotDePasse
+            email={compte.email}
+            annuler={() => retour()}
+            termine={() => retour(t('compte.mdpChange'))}
+          />
+        ),
+        e.currentTarget,
       )}
-    </div>
+    >
+      {t('commun.modifier')}
+    </button>
   )
 }
 
@@ -351,6 +339,6 @@ export function brancherReglagesCompte() {
   reglerRubriqueCompte({
     carte: (c: ContexteReglages) => <ResumeCompte compte={c.compte} />,
     rendre: (c: ContexteReglages) => <CompteEtServeur compte={c.compte} ouvrirSousPage={c.ouvrirSousPage} />,
-    motDePasse: (c: ContexteReglages) => <MotDePasseBureau email={c.compte?.email} />,
+    motDePasse: (c: ContexteReglages) => <MotDePasseBureau {...c} />,
   })
 }
