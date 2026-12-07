@@ -1,0 +1,13 @@
+{
+  "name": "@notak/clipper",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MPL-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/package.mjs icons && ../../apps/web/node_modules/.bin/vite build && node scripts/package.mjs package",
+    "watch": "node scripts/package.mjs icons && ../../apps/web/node_modules/.bin/vite build --watch --mode development",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --config vite.config.ts"
+  }
+}

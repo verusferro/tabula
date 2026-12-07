@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notak Clipper</title>
+    <link rel="stylesheet" href="./src/clipper.css" />
+  </head>
+  <body class="options">
+    <main class="card">
+      <header class="brand">
+        <img src="/icons/icon-48.png" width="40" height="40" alt="" />
+        <h1>Notak Clipper</h1>
+      </header>
+
+      <section id="connect-panel">
+        <p data-i18n="connect_intro">Connect the clipper to your Notak server with a personal token created in Settings.</p>
+        <p id="revoked" class="notice" data-i18n="error_unauthorized" hidden>Access was revoked or has expired: paste a new token.</p>
+        <form id="connect-form" class="field">
+          <label class="ink-label" for="server-url" data-i18n="field_server">Server address</label>
+          <input id="server-url" type="url" inputmode="url" autocomplete="url" required placeholder="https://note.example.com" aria-describedby="server-url-help" />
+          <p id="server-url-help" class="ink-muted small" data-i18n="connect_server_help">Address of your Notak server, e.g. https://note.example.com.</p>
+
+          <label class="ink-label" for="api-token" data-i18n="field_token">Personal token</label>
+          <input id="api-token" type="password" autocomplete="off" required placeholder="nk_…" aria-describedby="token-help" />
+          <p id="token-help" class="ink-muted small" data-i18n="connect_token_help">Create a personal token (nk_…) in Notak Settings.</p>
+
+          <button id="connect" type="submit" class="btn btn--primary" data-i18n="action_connect">Connect</button>
+        </form>
+      </section>
+
+      <section id="connected" hidden>
+        <p data-i18n="connected_to">Connected to</p>
+        <p id="connected-server" class="strong"></p>
+        <button id="disconnect" type="button" class="btn" data-i18n="action_disconnect">Disconnect</button>
+      </section>
+
+      <p id="error" class="notice notice--error" role="alert" hidden></p>
+
+      <section class="help">
+        <h2 class="ink-label" data-i18n="help_title">How to use it</h2>
+        <p>
+          <span data-i18n="help_shortcut">Save the page to the last board used:</span>
+          <kbd id="shortcut"></kbd>
+          <button id="shortcuts" type="button" class="link" data-i18n="help_shortcut_change">Change</button>
+        </p>
+        <p data-i18n="help_menus">Right-click an image, selected text, a link or the page, then choose a recent board.</p>
+      </section>
+    </main>
+    <script type="module" src="./src/options.ts"></script>
+  </body>
+</html>

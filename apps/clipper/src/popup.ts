@@ -1,0 +1,355 @@
+// SPDX-License-Identifier: MPL-2.0
+// Ported from github.com/inkadra/inkadra apps/clipper/src/popup.ts for Notak.
+import { readTabImages, readTabSelection, webUrl } from './clip.ts'
+import { ClipperError, serializeError } from './errors.ts'
+import { errorText, localize, plural, t } from './i18n.ts'
+import { type BoardOption, type SavedImages, send } from './messages.ts'
+import { imageLabel, type PageImageOption } from './page-images.ts'
+import { type BoardRef, boardLabel, homeBoard } from './storage.ts'
+
+localize()
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+const form = $<HTMLFormElement>('clip-form')
+const search = $<HTMLInputElement>('board-search')
+const list = $<HTMLUListElement>('board-list')
+const note = $<HTMLTextAreaElement>('note')
+const save = $<HTMLButtonElement>('save')
+const result = $<HTMLElement>('result')
+const grid = $<HTMLElement>('images-grid')
+
+const SECTION_LABELS: Record<BoardOption['section'], string> = {
+  recent: 'section_recent',
+  boards: 'section_boards',
+}
+
+let pageUrl: string | undefined
+let pageTitle: string | undefined
+let saving = false
+let noteEdited = false
+let selected: BoardRef | null = null
+let allBoards: BoardOption[] = []
+let mode: 'page' | 'images' = 'page'
+let tabId: number | undefined
+let images: PageImageOption[] | null = null
+const picked = new Set<string>()
+
+function updateSelection() {
+  const count = picked.size
+  const ready = mode === 'page' ? !!pageUrl : count > 0
+  save.disabled = saving || !selected || !ready
+  save.textContent = mode === 'page' ? t('action_save_page') : plural('action_save_images', count)
+  $('selected-board').textContent = selected ? selected.title : t('board_none_selected')
+}
+
+function openOptions() {
+  void chrome.runtime.openOptionsPage()
+  window.close()
+}
+
+function showResult(
+  tone: 'ok' | 'error',
+  text: string,
+  action?: { label: string; run: () => void },
+  warning?: string,
+) {
+  result.replaceChildren()
+  result.dataset.tone = tone
+  const message = document.createElement('span')
+  message.textContent = text
+  result.append(message)
+  if (action) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'link'
+    button.textContent = action.label
+    button.addEventListener('click', action.run)
+    result.append(button)
+  }
+  if (warning) {
+    const line = document.createElement('p')
+    line.className = 'result__warning'
+    line.textContent = warning
+    result.append(line)
+  }
+  result.hidden = false
+}
+
+function showError(err: unknown) {
+  const { kind } = serializeError(err)
+  const reconnect = kind === 'unauthorized' || kind === 'not_connected'
+  showResult(
+    'error',
+    errorText(err),
+    reconnect ? { label: t('action_reconnect'), run: openOptions } : undefined,
+  )
+}
+
+function visibleBoards(): BoardOption[] {
+  const q = search.value.trim().toLocaleLowerCase()
+  if (!q) return allBoards
+  const seen = new Set<string>()
+  return allBoards.filter((b) => {
+    if (!b.title.toLocaleLowerCase().includes(q)) return false
+    if (seen.has(b.id)) return false
+    seen.add(b.id)
+    return true
+  })
+}
+
+function renderBoards() {
+  const boards = visibleBoards()
+  list.replaceChildren()
+  let section: BoardOption['section'] | null = null
+  const searching = search.value.trim().length > 0
+  for (const board of boards) {
+    if (!searching && board.depth === 0 && board.section !== section) {
+      section = board.section
+      const header = document.createElement('li')
+      header.className = 'ink-label board-section'
+      header.setAttribute('role', 'presentation')
+      header.textContent = t(SECTION_LABELS[section])
+      list.append(header)
+    }
+    const item = document.createElement('li')
+    item.className = selected?.id === board.id ? 'board is-selected' : 'board'
+    item.style.setProperty('--depth', String(searching ? 0 : board.depth))
+
+    const pick = document.createElement('button')
+    pick.type = 'button'
+    pick.className = 'board__pick'
+    pick.setAttribute('aria-pressed', String(selected?.id === board.id))
+    const title = document.createElement('span')
+    title.className = 'board__title'
+    title.textContent = board.title
+    pick.append(title)
+    pick.addEventListener('click', () => {
+      selected = board
+      updateSelection()
+      renderBoards()
+    })
+    item.append(pick)
+    list.append(item)
+  }
+  if (boards.length === 0) {
+    const empty = document.createElement('li')
+    empty.className = 'board-empty ink-muted'
+    empty.textContent = t(searching ? 'boards_none_found' : 'boards_none')
+    list.append(empty)
+  }
+}
+
+search.addEventListener('input', () => renderBoards())
+
+function setMode(next: typeof mode) {
+  mode = next
+  document.body.dataset.mode = next
+  $('page').hidden = next !== 'page'
+  $('note-field').hidden = next !== 'page'
+  $('images').hidden = next !== 'images'
+  result.hidden = true
+  updateSelection()
+}
+
+function renderImages() {
+  const listItems = images ?? []
+  $('mode-images').textContent = images
+    ? t('mode_images_count', String(listItems.length))
+    : t('mode_images')
+  $('images-count').textContent = plural('images_selected', picked.size)
+  $('images-empty').hidden = !images || listItems.length > 0
+  grid.hidden = listItems.length === 0
+  for (const id of ['images-all', 'images-none'])
+    $<HTMLButtonElement>(id).disabled = listItems.length === 0
+  grid.replaceChildren(
+    ...listItems.map((image) => {
+      const tile = document.createElement('button')
+      tile.type = 'button'
+      tile.className = 'tile'
+      tile.setAttribute('aria-pressed', String(picked.has(image.url)))
+      tile.setAttribute('aria-label', imageLabel(image, t('images_untitled')))
+      const thumb = document.createElement('img')
+      thumb.alt = ''
+      thumb.loading = 'lazy'
+      thumb.addEventListener('error', () => tile.classList.add('is-broken'), { once: true })
+      thumb.src = image.thumbUrl
+      const check = document.createElement('span')
+      check.className = 'tile__check'
+      check.setAttribute('aria-hidden', 'true')
+      tile.append(thumb, check)
+      if (image.width) {
+        const size = document.createElement('span')
+        size.className = 'tile__size'
+        size.setAttribute('aria-hidden', 'true')
+        size.textContent = `${image.width}×${image.height}`
+        tile.append(size)
+      }
+      const item = document.createElement('li')
+      item.append(tile)
+      tile.addEventListener('click', () => {
+        if (picked.has(image.url)) picked.delete(image.url)
+        else picked.add(image.url)
+        tile.setAttribute('aria-pressed', String(picked.has(image.url)))
+        $('images-count').textContent = plural('images_selected', picked.size)
+        updateSelection()
+      })
+      return item
+    }),
+  )
+  updateSelection()
+}
+
+function showSavedImages(outcome: SavedImages, total: number) {
+  for (const url of outcome.saved) picked.delete(url)
+  renderImages()
+  const first = outcome.failed[0]?.error
+  if (outcome.saved.length === 0 && first) {
+    showError(new ClipperError(first.kind, first.message, first))
+    return
+  }
+  const board = boardLabel(outcome.board)
+  const open = {
+    label: t('toast_open_board'),
+    run: () => {
+      void chrome.tabs.create({ url: outcome.boardUrl })
+      window.close()
+    },
+  }
+  if (!first) {
+    showResult('ok', plural('images_saved', outcome.saved.length, [board]), open)
+    return
+  }
+  const unread = outcome.failed.every((f) => f.error.kind === 'bad_request')
+  showResult(
+    'ok',
+    plural('images_saved_partial', outcome.saved.length, [String(total), board]),
+    open,
+    unread ? plural('images_failed', outcome.failed.length) : errorText(first),
+  )
+}
+
+async function saveImages() {
+  if (!selected || tabId === undefined || picked.size === 0) return
+  const srcUrls = (images ?? []).filter((i) => picked.has(i.url)).map((i) => i.url)
+  const outcome = await send('save-images', {
+    board: selected,
+    tabId,
+    sourceUrl: pageUrl,
+    srcUrls,
+  })
+  showSavedImages(outcome, srcUrls.length)
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  if (mode === 'images') {
+    if (saving) return
+    saving = true
+    updateSelection()
+    result.hidden = true
+    try {
+      await saveImages()
+    } catch (err) {
+      showError(err)
+    } finally {
+      saving = false
+      updateSelection()
+    }
+    return
+  }
+  if (!selected || !pageUrl || saving) return
+  saving = true
+  noteEdited = true
+  updateSelection()
+  result.hidden = true
+  try {
+    const saved = await send('save-page', {
+      board: selected,
+      url: pageUrl,
+      title: pageTitle,
+      note: note.value.trim() || undefined,
+    })
+    note.value = ''
+    showResult('ok', t('toast_saved', boardLabel(saved.board)), {
+      label: t('toast_open_board'),
+      run: () => {
+        void chrome.tabs.create({ url: saved.boardUrl })
+        window.close()
+      },
+    })
+  } catch (err) {
+    showError(err)
+  } finally {
+    saving = false
+    updateSelection()
+  }
+})
+
+note.addEventListener('input', () => {
+  noteEdited = true
+})
+for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="mode"]'))
+  radio.addEventListener('change', () => setMode(radio.value === 'images' ? 'images' : 'page'))
+$('images-all').addEventListener('click', () => {
+  for (const image of images ?? []) picked.add(image.url)
+  renderImages()
+})
+$('images-none').addEventListener('click', () => {
+  picked.clear()
+  renderImages()
+})
+$('open-options').addEventListener('click', openOptions)
+$('connect').addEventListener('click', openOptions)
+
+async function start() {
+  const [status, [tab]] = await Promise.all([
+    send('status', {}),
+    chrome.tabs.query({ active: true, currentWindow: true }),
+  ])
+  if (!status.connected) {
+    $('disconnected').hidden = false
+    $('disconnected-text').textContent = t(
+      status.revoked ? 'error_unauthorized' : 'error_not_connected',
+    )
+    return
+  }
+  form.hidden = false
+  save.hidden = false
+  $('modes').hidden = false
+  renderImages()
+
+  pageUrl = webUrl(tab?.url)
+  pageTitle = tab?.title
+  $('page-title').textContent = tab?.title || tab?.url || ''
+  $('page-url').textContent = pageUrl ? new URL(pageUrl).host : t('page_not_web')
+  if (!pageUrl) save.title = t('page_not_web')
+  tabId = tab?.id
+  if (tab?.id !== undefined) {
+    void readTabSelection(tab.id).then((text) => {
+      if (!noteEdited) note.value = text
+    })
+    void readTabImages(tab.id).then((found) => {
+      images = found
+      renderImages()
+    })
+  } else {
+    images = []
+    renderImages()
+  }
+
+  selected = status.lastBoard ?? homeBoard(t('board_home'))
+  updateSelection()
+  try {
+    allBoards = await send('boards', {})
+    if (!allBoards.some((b) => b.id === selected?.id)) {
+      selected = allBoards[0] ?? homeBoard(t('board_home'))
+      updateSelection()
+    }
+  } catch (err) {
+    showError(err)
+  }
+  renderBoards()
+  search.focus()
+}
+
+void start().catch(showError)

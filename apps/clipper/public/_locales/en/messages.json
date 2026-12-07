@@ -1,0 +1,171 @@
+{
+  "ext_name": {
+    "message": "Notak Clipper",
+    "description": "Name of the extension."
+  },
+  "ext_description": {
+    "message": "Save images, text and links to a self-hosted Notak board.",
+    "description": "Extension description."
+  },
+  "action_title": {
+    "message": "Save to Notak"
+  },
+  "command_save_page": {
+    "message": "Save the page to the last board"
+  },
+  "menu_image": {
+    "message": "Save image to Notak"
+  },
+  "menu_selection": {
+    "message": "Save selection to Notak"
+  },
+  "menu_link": {
+    "message": "Save link to Notak"
+  },
+  "menu_page": {
+    "message": "Save page to Notak"
+  },
+  "menu_image_to": {
+    "message": "Save image to…"
+  },
+  "menu_selection_to": {
+    "message": "Save selection to…"
+  },
+  "menu_link_to": {
+    "message": "Save link to…"
+  },
+  "menu_page_to": {
+    "message": "Save page to…"
+  },
+  "toast_saved": {
+    "message": "Saved to $BOARD$",
+    "placeholders": {
+      "board": { "content": "$1", "example": "Moodboard" }
+    }
+  },
+  "toast_open_board": {
+    "message": "Open board"
+  },
+  "action_settings": { "message": "Settings" },
+  "action_connect": { "message": "Connect" },
+  "action_reconnect": { "message": "Reconnect" },
+  "action_disconnect": { "message": "Disconnect" },
+  "action_save_page": { "message": "Save page" },
+  "field_board": { "message": "Board" },
+  "field_note": { "message": "Note" },
+  "field_server": { "message": "Server address" },
+  "field_token": { "message": "Personal token" },
+  "board_home": { "message": "Home (Unsorted)" },
+  "board_search": { "message": "Filter boards…" },
+  "board_none_selected": { "message": "No board chosen" },
+  "boards_none": { "message": "No boards available." },
+  "boards_none_found": { "message": "No boards found." },
+  "section_recent": { "message": "Recent" },
+  "section_boards": { "message": "Boards" },
+  "page_not_web": { "message": "This page cannot be saved." },
+  "connect_intro": {
+    "message": "Connect the clipper to your Notak server with a personal token created in Settings."
+  },
+  "connect_server_help": {
+    "message": "Address of your Notak server, e.g. https://note.example.com."
+  },
+  "connect_token_help": {
+    "message": "Create a personal token (nk_…) in Notak Settings."
+  },
+  "connected_to": { "message": "Connected to" },
+  "help_title": { "message": "How to use it" },
+  "help_shortcut": { "message": "Save the page to the last board used:" },
+  "help_shortcut_unset": { "message": "no shortcut" },
+  "help_shortcut_change": { "message": "Change" },
+  "help_menus": {
+    "message": "Right-click an image, selected text, a link or the page, then choose a recent board."
+  },
+  "error_not_connected": { "message": "The clipper is not connected to a server." },
+  "error_unauthorized": { "message": "Token was revoked or is invalid: paste a new token." },
+  "error_forbidden": { "message": "You cannot add cards to this board." },
+  "error_not_found": { "message": "The board no longer exists." },
+  "error_too_large": { "message": "The file is too large for this server." },
+  "error_unsupported_media": { "message": "This file type is not accepted by the server." },
+  "error_offline": { "message": "The server does not answer: check the connection." },
+  "error_rate_limited": { "message": "Too many requests: try again in a minute." },
+  "error_rate_limited_seconds": {
+    "message": "Too many requests: try again in $SECONDS$ s.",
+    "placeholders": {
+      "seconds": { "content": "$1", "example": "30" }
+    }
+  },
+  "error_invalid_server": { "message": "Enter a valid Notak server address (https://…)." },
+  "error_permission_denied": { "message": "Without permission to contact the server the clipper cannot work." },
+  "error_bad_request": { "message": "This content cannot be saved." },
+  "error_server": { "message": "Something went wrong on the server: try again." },
+  "error_clip_unconfirmed": { "message": "Check the board before trying again." },
+  "mode_label": { "message": "What to save" },
+  "mode_page": { "message": "Page" },
+  "mode_images": { "message": "Images" },
+  "mode_images_count": {
+    "message": "Images · $COUNT$",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "images_select_all": { "message": "Select all" },
+  "images_select_none": { "message": "None" },
+  "images_selected_one": {
+    "message": "$COUNT$ selected",
+    "placeholders": { "count": { "content": "$1", "example": "1" } }
+  },
+  "images_selected_other": {
+    "message": "$COUNT$ selected",
+    "placeholders": { "count": { "content": "$1", "example": "3" } }
+  },
+  "images_none": {
+    "message": "No image large enough on this page. Scroll to load more, then reopen the clipper."
+  },
+  "images_untitled": { "message": "Image" },
+  "action_save_images_one": {
+    "message": "Save $COUNT$ image",
+    "placeholders": { "count": { "content": "$1", "example": "1" } }
+  },
+  "action_save_images_other": {
+    "message": "Save $COUNT$ images",
+    "placeholders": { "count": { "content": "$1", "example": "3" } }
+  },
+  "images_saved_one": {
+    "message": "$COUNT$ image saved to $BOARD$",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" },
+      "board": { "content": "$2", "example": "Moodboard" }
+    }
+  },
+  "images_saved_other": {
+    "message": "$COUNT$ images saved to $BOARD$",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" },
+      "board": { "content": "$2", "example": "Moodboard" }
+    }
+  },
+  "images_saved_partial_one": {
+    "message": "$COUNT$ of $TOTAL$ saved to $BOARD$",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" },
+      "total": { "content": "$2", "example": "3" },
+      "board": { "content": "$3", "example": "Moodboard" }
+    }
+  },
+  "images_saved_partial_other": {
+    "message": "$COUNT$ of $TOTAL$ saved to $BOARD$",
+    "placeholders": {
+      "count": { "content": "$1", "example": "2" },
+      "total": { "content": "$2", "example": "3" },
+      "board": { "content": "$3", "example": "Moodboard" }
+    }
+  },
+  "images_failed_one": {
+    "message": "$COUNT$ image couldn’t be read: it stays selected, you can retry.",
+    "placeholders": { "count": { "content": "$1", "example": "1" } }
+  },
+  "images_failed_other": {
+    "message": "$COUNT$ images couldn’t be read: they stay selected, you can retry.",
+    "placeholders": { "count": { "content": "$1", "example": "3" } }
+  }
+}

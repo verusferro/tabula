@@ -1,0 +1,64 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* Ported from github.com/inkadra/inkadra packages/ui/src/tokens.css (follows system colour scheme). */
+
+:root {
+  color-scheme: dark;
+  --ink-shadow-menu: 0 8px 30px #0003;
+  --ink-focus-ring: 0 0 0 1px var(--ink-surface-1), 0 0 0 3px var(--ink-accent-primary);
+  --ink-bg-rail: #0E0E10;
+  --ink-bg-app: #141416;
+  --ink-bg-panel: #121214;
+  --ink-surface-1: #1C1C1F;
+  --ink-surface-2: #26262A;
+  --ink-surface-3: #2A2A2E;
+  --ink-surface-float: #1F1F23;
+  --ink-border-muted: #232327;
+  --ink-border-default: #2A2A2E;
+  --ink-border-strong: #34343A;
+  --ink-text-primary: #EDEDED;
+  --ink-text-secondary: #9A9A9A;
+  --ink-text-muted: #929298;
+  --ink-text-icon: #C8C8CC;
+  --ink-accent-primary: #3B7CF6;
+  --ink-accent-button: #2563EB;
+  --ink-accent-button-hover: #2F6AE0;
+  --ink-accent-button-active: #2F6AE0;
+  --ink-on-accent: #FFFFFF;
+  --ink-accent-soft-bg: #1E2A44;
+  --ink-accent-soft-fg: #9DB8F2;
+  --ink-status-warn: #F2B08A;
+  --ink-danger-bg: #2A1A1B;
+  --ink-danger-border: #3A2326;
+  --ink-danger-fg: #F2A9AC;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ink-bg-rail: #EFEFEC;
+    --ink-bg-app: #EFEFEC;
+    --ink-bg-panel: #FAFAF8;
+    --ink-surface-1: #FFFFFF;
+    --ink-surface-2: #F6F6F4;
+    --ink-surface-3: #E4E4E0;
+    --ink-surface-float: #FFFFFF;
+    --ink-border-muted: #E8E8E4;
+    --ink-border-default: #E4E4E0;
+    --ink-border-strong: #D9D9D5;
+    --ink-text-primary: #161616;
+    --ink-text-secondary: #5E5E5A;
+    --ink-text-muted: #6C6C68;
+    --ink-text-icon: #383836;
+    --ink-accent-primary: #2464D5;
+    --ink-accent-button: #2563EB;
+    --ink-accent-button-hover: #2F6AE0;
+    --ink-accent-button-active: #1D4FC4;
+    --ink-on-accent: #FFFFFF;
+    --ink-accent-soft-bg: #E6EDFB;
+    --ink-accent-soft-fg: #2F5AAE;
+    --ink-status-warn: #A5521F;
+    --ink-danger-bg: #FBEAEA;
+    --ink-danger-border: #F2CFD0;
+    --ink-danger-fg: #A1262B;
+  }
+}

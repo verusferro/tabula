@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notak Clipper</title>
+    <link rel="stylesheet" href="./src/clipper.css" />
+  </head>
+  <body class="popup">
+    <header class="bar">
+      <img src="/icons/icon-32.png" width="20" height="20" alt="" />
+      <span class="bar__title">Notak</span>
+      <fieldset id="modes" class="modes" hidden>
+        <legend class="sr-only" data-i18n="mode_label">What to save</legend>
+        <label class="modes__option"><input type="radio" name="mode" value="page" checked /><span data-i18n="mode_page">Page</span></label>
+        <label class="modes__option"><input type="radio" name="mode" value="images" /><span id="mode-images">Images</span></label>
+      </fieldset>
+      <button type="button" id="open-options" class="icon-btn" data-i18n-aria-label="action_settings" data-i18n-title="action_settings" aria-label="Settings" title="Settings">⚙</button>
+    </header>
+
+    <section id="disconnected" class="panel" hidden>
+      <p id="disconnected-text"></p>
+      <button type="button" id="connect" class="btn btn--primary" data-i18n="action_connect">Connect</button>
+    </section>
+
+    <form id="clip-form" class="panel" hidden>
+      <div id="page" class="page">
+        <p id="page-title" class="page__title"></p>
+        <p id="page-url" class="page__url ink-muted"></p>
+      </div>
+
+      <div id="images" class="field" hidden>
+        <div class="field__row">
+          <span id="images-count" class="ink-label" aria-live="polite"></span>
+          <span class="images__bulk">
+            <button type="button" id="images-all" class="link" data-i18n="images_select_all">Select all</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" id="images-none" class="link" data-i18n="images_select_none">None</button>
+          </span>
+        </div>
+        <ul id="images-grid" class="images" data-i18n-aria-label="mode_images"></ul>
+        <p id="images-empty" class="images__empty ink-muted" data-i18n="images_none" hidden></p>
+      </div>
+
+      <div class="field">
+        <div class="field__row">
+          <label class="ink-label" for="board-search" data-i18n="field_board">Board</label>
+          <span id="selected-board" class="selected"></span>
+        </div>
+        <input id="board-search" type="search" autocomplete="off" data-i18n-placeholder="board_search" />
+        <ul id="board-list" class="boards" data-i18n-aria-label="field_board" aria-label="Board"></ul>
+      </div>
+
+      <div id="note-field" class="field">
+        <label class="ink-label" for="note" data-i18n="field_note">Note</label>
+        <textarea id="note" rows="2" maxlength="2000"></textarea>
+      </div>
+    </form>
+
+    <div class="actions">
+      <button id="save" type="submit" form="clip-form" class="btn btn--primary btn--block" data-i18n="action_save_page" disabled hidden>Save page</button>
+      <div id="result" class="result" role="status" hidden></div>
+    </div>
+    <script type="module" src="./src/popup.ts"></script>
+  </body>
+</html>
