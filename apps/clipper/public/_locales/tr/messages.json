@@ -1,0 +1,171 @@
+{
+  "ext_name": {
+    "message": "Notak Clipper",
+    "description": "Uzantının adı."
+  },
+  "ext_description": {
+    "message": "Görselleri, metinleri ve bağlantıları kendi barındırdığınız Notak panosuna kaydedin.",
+    "description": "Uzantı açıklaması."
+  },
+  "action_title": {
+    "message": "Notak’a kaydet"
+  },
+  "command_save_page": {
+    "message": "Sayfayı son panoya kaydet"
+  },
+  "menu_image": {
+    "message": "Görseli Notak’a kaydet"
+  },
+  "menu_selection": {
+    "message": "Seçimi Notak’a kaydet"
+  },
+  "menu_link": {
+    "message": "Bağlantıyı Notak’a kaydet"
+  },
+  "menu_page": {
+    "message": "Sayfayı Notak’a kaydet"
+  },
+  "menu_image_to": {
+    "message": "Görseli şuraya kaydet…"
+  },
+  "menu_selection_to": {
+    "message": "Seçimi şuraya kaydet…"
+  },
+  "menu_link_to": {
+    "message": "Bağlantıyı şuraya kaydet…"
+  },
+  "menu_page_to": {
+    "message": "Sayfayı şuraya kaydet…"
+  },
+  "toast_saved": {
+    "message": "$BOARD$ panosuna kaydedildi",
+    "placeholders": {
+      "board": { "content": "$1", "example": "İlham panosu" }
+    }
+  },
+  "toast_open_board": {
+    "message": "Panoyu aç"
+  },
+  "action_settings": { "message": "Ayarlar" },
+  "action_connect": { "message": "Bağlan" },
+  "action_reconnect": { "message": "Yeniden bağlan" },
+  "action_disconnect": { "message": "Bağlantıyı kes" },
+  "action_save_page": { "message": "Sayfayı kaydet" },
+  "field_board": { "message": "Pano" },
+  "field_note": { "message": "Not" },
+  "field_server": { "message": "Sunucu adresi" },
+  "field_token": { "message": "Kişisel belirteç" },
+  "board_home": { "message": "Ana pano (Sıralanmamış)" },
+  "board_search": { "message": "Panoları filtrele…" },
+  "board_none_selected": { "message": "Pano seçilmedi" },
+  "boards_none": { "message": "Kullanılabilir pano yok." },
+  "boards_none_found": { "message": "Pano bulunamadı." },
+  "section_recent": { "message": "Son kullanılanlar" },
+  "section_boards": { "message": "Panolar" },
+  "page_not_web": { "message": "Bu sayfa kaydedilemez." },
+  "connect_intro": {
+    "message": "Ayarlar’da oluşturduğunuz kişisel belirteç ile uzantıyı Notak sunucunuza bağlayın."
+  },
+  "connect_server_help": {
+    "message": "Notak sunucunuzun adresi, örn. https://note.example.com."
+  },
+  "connect_token_help": {
+    "message": "Notak Ayarlar bölümünden kişisel bir belirteç (nk_…) oluşturun."
+  },
+  "connected_to": { "message": "Bağlı sunucu" },
+  "help_title": { "message": "Nasıl kullanılır" },
+  "help_shortcut": { "message": "Sayfayı son kullanılan panoya kaydedin:" },
+  "help_shortcut_unset": { "message": "kısayol yok" },
+  "help_shortcut_change": { "message": "Değiştir" },
+  "help_menus": {
+    "message": "Bir görsele, seçili metne, bağlantıya veya sayfaya sağ tıklayın ve son kullanılan bir panoyu seçin."
+  },
+  "error_not_connected": { "message": "Uzantı bir sunucuya bağlı değil." },
+  "error_unauthorized": { "message": "Belirteç geçersiz veya iptal edilmiş: yeni bir belirteç yapıştırın." },
+  "error_forbidden": { "message": "Bu panoya kart ekleyemezsiniz." },
+  "error_not_found": { "message": "Pano artık mevcut değil." },
+  "error_too_large": { "message": "Dosya bu sunucu için fazla büyük." },
+  "error_unsupported_media": { "message": "Bu dosya türü sunucu tarafından kabul edilmiyor." },
+  "error_offline": { "message": "Sunucu yanıt vermiyor: bağlantınızı kontrol edin." },
+  "error_rate_limited": { "message": "Çok fazla istek: bir dakika sonra tekrar deneyin." },
+  "error_rate_limited_seconds": {
+    "message": "Çok fazla istek: $SECONDS$ sn sonra tekrar deneyin.",
+    "placeholders": {
+      "seconds": { "content": "$1", "example": "30" }
+    }
+  },
+  "error_invalid_server": { "message": "Geçerli bir Notak sunucu adresi girin (https://…)." },
+  "error_permission_denied": { "message": "Sunucuyla iletişim izni olmadan uzantı çalışamaz." },
+  "error_bad_request": { "message": "Bu içerik kaydedilemez." },
+  "error_server": { "message": "Sunucuda bir hata oluştu: tekrar deneyin." },
+  "error_clip_unconfirmed": { "message": "Tekrar denemeden önce panoyu kontrol edin." },
+  "mode_label": { "message": "Ne kaydedilsin" },
+  "mode_page": { "message": "Sayfa" },
+  "mode_images": { "message": "Görseller" },
+  "mode_images_count": {
+    "message": "Görseller · $COUNT$",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "images_select_all": { "message": "Tümünü seç" },
+  "images_select_none": { "message": "Hiçbiri" },
+  "images_selected_one": {
+    "message": "$COUNT$ seçili",
+    "placeholders": { "count": { "content": "$1", "example": "1" } }
+  },
+  "images_selected_other": {
+    "message": "$COUNT$ seçili",
+    "placeholders": { "count": { "content": "$1", "example": "3" } }
+  },
+  "images_none": {
+    "message": "Bu sayfada yeterince büyük görsel yok. Daha fazlasını yüklemek için kaydırın ve uzantıyı yeniden açın."
+  },
+  "images_untitled": { "message": "Görsel" },
+  "action_save_images_one": {
+    "message": "$COUNT$ görsel kaydet",
+    "placeholders": { "count": { "content": "$1", "example": "1" } }
+  },
+  "action_save_images_other": {
+    "message": "$COUNT$ görsel kaydet",
+    "placeholders": { "count": { "content": "$1", "example": "3" } }
+  },
+  "images_saved_one": {
+    "message": "$COUNT$ görsel $BOARD$ panosuna kaydedildi",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" },
+      "board": { "content": "$2", "example": "İlham panosu" }
+    }
+  },
+  "images_saved_other": {
+    "message": "$COUNT$ görsel $BOARD$ panosuna kaydedildi",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" },
+      "board": { "content": "$2", "example": "İlham panosu" }
+    }
+  },
+  "images_saved_partial_one": {
+    "message": "$TOTAL$ görselden $COUNT$ tanesi $BOARD$ panosuna kaydedildi",
+    "placeholders": {
+      "count": { "content": "$1", "example": "1" },
+      "total": { "content": "$2", "example": "3" },
+      "board": { "content": "$3", "example": "İlham panosu" }
+    }
+  },
+  "images_saved_partial_other": {
+    "message": "$TOTAL$ görselden $COUNT$ tanesi $BOARD$ panosuna kaydedildi",
+    "placeholders": {
+      "count": { "content": "$1", "example": "2" },
+      "total": { "content": "$2", "example": "3" },
+      "board": { "content": "$3", "example": "İlham panosu" }
+    }
+  },
+  "images_failed_one": {
+    "message": "$COUNT$ görsel okunamadı: seçili kaldı, tekrar deneyebilirsiniz.",
+    "placeholders": { "count": { "content": "$1", "example": "1" } }
+  },
+  "images_failed_other": {
+    "message": "$COUNT$ görsel okunamadı: seçili kaldılar, tekrar deneyebilirsiniz.",
+    "placeholders": { "count": { "content": "$1", "example": "3" } }
+  }
+}
