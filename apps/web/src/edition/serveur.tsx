@@ -59,6 +59,7 @@ import { PagePublique } from '../PagePublique'
 import { ApercuInvitation, PageInvitation, jetonInvitation, useInvitation } from '../Invitation'
 import { Partage, PartageEnFenetre } from '../Partage'
 import { PlusEntete } from '../PlusEntete'
+import { Commentaires } from '../Commentaires'
 import { PlusTelephone } from '../PlusTelephone'
 import { estPageServeur, estServeurDansApp, signalerVie, signalerVieAuRetour } from '../bureau'
 import { lancerMisesAJour } from '../MiseAJour'
@@ -464,6 +465,7 @@ function Espace({ moi, instance, changerMoi, deconnexion }: ProprietesEcran) {
           <>
             <BullesDecouverte espace={espace} tableau={courant} compte={moi.id} />
             <Favori tableau={courant} accueil={moi.racine} />
+            <Commentaires espace={espace} tableau={courant} moi={moi.id} />
             <PlusEntete>
               <Activite tableau={courant} moi={moi.id} surNouveaux={recents.noter} />
               <Importer espace={espace} tableau={courant} ouvrir={ouvrir} fichiers={fichiers} />

@@ -58,6 +58,9 @@ const souscrire = (f: () => void) => {
   return () => void ecouteurs.delete(f)
 }
 
+/** Relit le composant quand un fil est marqué lu, ici ou ailleurs dans la page. */
+export const useLus = (): number => useSyncExternalStore(souscrire, () => version)
+
 /**
  * Les messages que je n'ai pas lus de ce fil. `vu` : le fil est sous mes yeux (choisi, ouvert) ; il est alors marqué
  * lu, mais ses messages restent signalés le temps de ce rendu, pour qu'on les repère.

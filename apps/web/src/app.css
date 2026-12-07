@@ -1173,6 +1173,22 @@ select:is(.champ, .partage-form select, .partage-niveau select) {
   padding: 8px;
 }
 
+/* Les commentaires du tableau (Commentaires.tsx) : le filtre sous la tête, le premier message sur deux lignes au plus. */
+.commentaires {
+  position: relative;
+}
+
+.commentaires-panneau .notak-seg {
+  margin: 0 8px 8px;
+}
+
+.commentaires-extrait {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 /*
  * La bulle de l'agent d'un outil rattaché (BulleAgent.tsx) : un bouton rond dans le coin bas droit de chaque vue, et
  * son panneau au-dessus d'elle. Elle passe devant la carte et le document ouverts en grand (1000), derrière les menus
