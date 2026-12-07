@@ -29,6 +29,7 @@ import { creerLimiteur } from './coeur/limiteur'
 import { type Magasin, enLectureSeule, sansCorbeille } from './coeur/magasin'
 import { aFiltrer, filtrerMagasin, garderLesGeneres, peutCommenter, peutSupprimerMessage, sansCaches } from './coeur/droitsElements'
 import { largeurDoubleClic, largeurMinDe, largeurTiree } from './coeur/largeur'
+import { resizeFromCorner } from './coeur/resize'
 import { type Cible, type Deplace, cleEntre, clesEntre, comparerOrdre, indexInsertion, pasDeDepot } from './coeur/ordre'
 import { cliquer, lasso } from './coeur/selection'
 import { type Paquet, TYPE_PAQUET, decalageDeCollage, deballer, empaqueter, texteDuPaquet } from './coeur/pressePapiers'
@@ -3020,25 +3021,47 @@ export function Toile({ magasin: source, services = {}, cameraInitiale, surCamer
       ])
     }
     if (g.type === 'redimensionner') {
-      // Un média garde ses proportions : on suit la plus grande des deux tractions, ramenée en largeur.
+      // Un média garde ses proportions par projection sur la diagonale (`resizeFromCorner`) ; Cmd libère le cadre.
       const el = magasin.lire().elements.find((x) => x.id === g.id)
-      const ratio = el && definition(el.contenu.type)?.proportion?.((g.avant ?? el).contenu as never)
-      const dx = ici.x - g.depart.x
-      const tire = ratio && !e.metaKey && !e.ctrlKey ? Math.max(dx, (ici.y - g.depart.y) * ratio) : dx
-      const max = el && definition(el.contenu.type)?.largeurMax?.(el.contenu as never)
+      const def = el && definition(el.contenu.type)
+      const ratio = el && def?.proportion?.((g.avant ?? el).contenu as never)
+      const max = el && def?.largeurMax?.(el.contenu as never)
+      const libre = g.avant && def?.cadrageLibre
+      const libreActif = !!(e.metaKey || e.ctrlKey)
+      const ratioActif = ratio && !libreActif ? ratio : undefined
+      const hDepart =
+        libre && g.avant
+          ? libre.hauteur(g.avant.contenu as never, g.largeurDepart)
+        : ratio
+          ? g.largeurDepart / ratio
+          : g.borne
+            ? g.borne.px / cam.PX_PAR_UG
+            : g.largeurDepart
+      const r = resizeFromCorner(
+        { x: el?.x ?? 0, y: el?.y ?? 0, w: g.largeurDepart, h: hDepart },
+        'se',
+        { x: ici.x - g.depart.x, y: ici.y - g.depart.y },
+        {
+          aspectRatio: ratioActif,
+          widthOnly: !ratioActif && !libre && !g.borne,
+          minWidth: g.min,
+          // Plancher de 4 UG (40 px) sans saut si la carte démarrait plus basse.
+          minHeight: ratioActif ? Math.min(4, hDepart) : 4,
+          maxWidth: max,
+          round: false,
+        },
+      )
       // La largeur suit le pointeur sans arrondi ; la grille la rattrape au relâchement (voir `animerFin`).
-      const vers = Math.max(g.min, Math.min(max ?? Infinity, g.largeurDepart + tire))
+      const vers = r.w
       const pas: Operation[] = [{ type: 'redimensionner', id: g.id, de: g.largeurDepart, vers }]
       // Cmd libère aussi la hauteur d'un média : le cadre se règle, l'image le recouvre (4 × 4 UG au moins).
-      const libre = g.avant && definition(g.avant.contenu.type)?.cadrageLibre
       if (g.avant && libre && el) {
-        const hauteur = libre.hauteur(g.avant.contenu as never, g.largeurDepart) + (ici.y - g.depart.y)
-        const apres = e.metaKey || e.ctrlKey ? (libre.avec(g.avant.contenu as never, vers, hauteur) as Contenu) : g.avant.contenu
+        const apres = libreActif ? (libre.avec(g.avant.contenu as never, vers, r.h) as Contenu) : g.avant.contenu
         if (!memes(el.contenu, apres)) pas.push({ type: 'contenu', id: g.id, avant: el.contenu, apres })
       }
       const n = g.borne && noeudDe(g.id)
       if (g.borne && n) {
-        const h = hauteurSuivie(g.borne.px + (ici.y - g.depart.y) * cam.PX_PAR_UG, hauteurNaturelle(n))
+        const h = hauteurSuivie(r.h * cam.PX_PAR_UG, hauteurNaturelle(n))
         pas.push({ type: 'borner', id: g.id, de: g.borne.de ?? null, vers: h })
       }
       return magasin.appliquerSeulement(pas)
@@ -3453,7 +3476,9 @@ export function Toile({ magasin: source, services = {}, cameraInitiale, surCamer
         if (borne && !memeHauteur(el.hauteur, borne.vers)) magasin.appliquerSeulement([{ type: 'borner', id: g.id, de: el.hauteur ?? null, vers: borne.vers ?? null }])
         return conclure()
       }
-      animerFin([{ id: g.id, x: el.x, y: el.y, largeur: largeurTiree(el.largeur, g.min), ligne: false, ...(borne ? { borne } : {}) }], conclure)
+      const ratio = definition(el.contenu.type)?.proportion?.(el.contenu as never)
+      const minLargeur = ratio ? Math.max(g.min, Math.ceil(Math.min(4, g.largeurDepart / ratio) * ratio)) : g.min
+      animerFin([{ id: g.id, x: el.x, y: el.y, largeur: largeurTiree(el.largeur, minLargeur), ligne: false, ...(borne ? { borne } : {}) }], conclure)
       return
     }
     const visee = cible.current
