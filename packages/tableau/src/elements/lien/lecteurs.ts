@@ -232,11 +232,19 @@ const googleDocs: Fabrique = (_u, hote, s) => {
   return lecteur('google-docs', 'riche', s[2], { proportions }, () => `https://docs.google.com/${s[0]}/d/${s[2]}/${fin}`)
 }
 
+/** Un modèle 3D : `sketchfab.com/3d-models/nom-<uid>` ou `sketchfab.com/models/<uid>`, l'uid sur 32 chiffres hexadécimaux. */
+const sketchfab: Fabrique = (_u, hote, s) => {
+  if (hote !== 'sketchfab.com' || (s[0] !== '3d-models' && s[0] !== 'models')) return null
+  const id = /([0-9a-f]{32})$/.exec(s[1] ?? '')?.[1]
+  if (!id) return null
+  return lecteur('sketchfab', 'riche', id, { proportions: 16 / 9 }, () => avec(`https://sketchfab.com/models/${id}/embed`, { autostart: '1', dnt: '1' }))
+}
+
 const FABRIQUES: Fabrique[] = [
   youtube, vimeo, loom, dailymotion, wistia, tiktok,
   spotify, soundcloud, appleMusic, deezer,
   googleMaps, openStreetMap,
-  figma, miro, codepen, googleDocs,
+  figma, miro, codepen, googleDocs, sketchfab,
 ]
 
 /** Le lecteur intégré d'une adresse, ou `null` si on ne sait pas la montrer en place. */

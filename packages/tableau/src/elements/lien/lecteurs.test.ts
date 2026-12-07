@@ -45,6 +45,8 @@ describe('les autres lecteurs', () => {
     ['https://miro.com/app/board/uXjVO1234=/', 'riche', 'miro.com/app/live-embed/uXjVO1234=/'],
     ['https://codepen.io/quelquun/pen/abcdEF', 'riche', 'codepen.io/quelquun/embed/abcdEF'],
     ['https://docs.google.com/presentation/d/1AbC_dEf/edit#slide=id.p', 'riche', 'presentation/d/1AbC_dEf/embed'],
+    ['https://sketchfab.com/3d-models/space-ship-0123456789abcdef0123456789abcdef', 'riche', 'sketchfab.com/models/0123456789abcdef0123456789abcdef/embed'],
+    ['https://sketchfab.com/models/0123456789abcdef0123456789abcdef', 'riche', 'sketchfab.com/models/0123456789abcdef0123456789abcdef/embed'],
   ]
   it.each(cas)('%s', (url, genre, morceau) => {
     const l = lecteurDe(url)
