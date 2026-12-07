@@ -637,6 +637,27 @@
   padding-top: 20px;
 }
 
+/* Le défilement reste natif en y ; le geste de retour prend en charge l'axe horizontal. */
+.notak-rgt-ecran,
+.notak-rgt-defile {
+  touch-action: pan-y pinch-zoom;
+}
+
+.notak-rgt-sous-page .notak-rgt-barre {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.notak-rgt-sous-page .notak-rgt-barre-titre {
+  text-align: center;
+  white-space: normal;
+}
+
+.notak-rgt-sous-page .notak-rg-retour {
+  gap: 4px;
+  padding-right: 0;
+  font-size: 15px;
+}
+
 @starting-style {
   .notak-rgt-sous-page {
     transform: translateX(100%);
