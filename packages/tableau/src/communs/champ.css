@@ -12,7 +12,7 @@
   margin: 0;
   padding: 0 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--notak-rayon-controle, var(--ink-radius-sm));
   outline: none;
   background: var(--notak-ctl-carte);
   box-shadow: inset 0 0 0 1px var(--notak-ctl-contour);
@@ -24,14 +24,14 @@
 .notak-champ-g {
   height: 40px;
   padding: 0 14px;
-  border-radius: 12px;
+  border-radius: var(--ink-radius-md);
   font-size: 14px;
 }
 
 .notak-champ-p {
   height: 30px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--ink-radius-sm);
   font-size: 12.5px;
 }
 
@@ -131,7 +131,7 @@ textarea.notak-champ {
 .notak-champ-recherche[data-pilule] .notak-champ {
   height: 40px;
   padding-left: 38px;
-  border-radius: 20px;
+  border-radius: var(--ink-radius-full);
   box-shadow: 0 0 0 1px rgb(27 37 54 / 0.07), 0 1px 2px rgb(27 37 54 / 0.08), 0 6px 16px -6px rgb(27 37 54 / 0.16);
 }
 
@@ -150,7 +150,7 @@ textarea.notak-champ {
   max-width: 100%;
   height: 30px;
   padding: 0 10px 0 12px;
-  border-radius: 15px;
+  border-radius: var(--ink-radius-full);
   background: var(--notak-ctl-fond);
   color: var(--notak-ctl-texte);
   font: 500 12.5px var(--notak-ctl-police);
@@ -187,7 +187,7 @@ textarea.notak-champ {
 .notak-choix[data-haut] {
   height: 36px;
   padding: 0 10px 0 12px;
-  border-radius: 10px;
+  border-radius: var(--notak-rayon-controle, var(--ink-radius-sm));
   background: var(--notak-ctl-carte);
   box-shadow: inset 0 0 0 1px var(--notak-ctl-contour);
   font-size: 13px;

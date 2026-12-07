@@ -46,7 +46,7 @@
   width: 36px;
   height: 30px;
   padding: 0;
-  border-radius: 4px;
+  border-radius: var(--ink-radius-xs);
 }
 
 .notak-cal .notak-cal-fleche:hover,
@@ -93,7 +93,7 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border-radius: 4px;
+  border-radius: var(--ink-radius-xs);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -123,7 +123,7 @@
   width: 100%;
   height: 36px;
   margin-top: 14px;
-  border-radius: 10px;
+  border-radius: var(--notak-rayon-controle, var(--ink-radius-sm));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--notak-texte) 16%, transparent);
   color: var(--notak-texte);
   font-size: 13px;
@@ -157,7 +157,7 @@
   height: 26px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--ink-radius-xs);
   background: none;
   color: inherit;
   font: inherit;
@@ -173,7 +173,7 @@
 .notak-heure .notak-heure-retirer {
   height: 26px;
   padding: 0 10px;
-  border-radius: 13px;
+  border-radius: var(--ink-radius-full);
   color: color-mix(in srgb, var(--notak-texte) 70%, transparent);
   font-size: 12.5px;
   white-space: nowrap;

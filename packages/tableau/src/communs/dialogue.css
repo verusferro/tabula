@@ -34,7 +34,7 @@
   max-height: calc(100vh - 32px);
   padding: 24px;
   overflow: auto;
-  border-radius: 18px;
+  border-radius: var(--ink-radius-xl);
   background: var(--notak-pop-fond);
   box-shadow: var(--notak-dialogue-ombre);
   color: var(--notak-pop-texte);

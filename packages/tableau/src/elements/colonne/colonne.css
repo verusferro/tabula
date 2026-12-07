@@ -19,7 +19,7 @@
 
 .notak-carte[data-type='colonne'] {
   min-height: 150px;
-  border-radius: 0;
+  border-radius: var(--notak-rayon-carte, var(--ink-radius-md));
 }
 
 .notak-carte[data-type='colonne'][data-edition] {
@@ -33,12 +33,14 @@
   flex-direction: column;
   box-sizing: border-box;
   min-height: 150px;
+  border-radius: inherit;
   background: var(--notak-colonne);
   box-shadow: var(--notak-ombre);
 }
 
-/* Dans une colonne, les éléments n'ont pas d'ombre : un liseré les sépare. */
+/* Dans une colonne, les éléments n'ont pas d'ombre : un liseré les sépare et leur arrondi s'emboîte dans la colonne. */
 .notak-colonne-corps > .notak-carte:not([data-sans-fond]) {
+  --notak-rayon-carte: var(--ink-radius-sm);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
 }
 

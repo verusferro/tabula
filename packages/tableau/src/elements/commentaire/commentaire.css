@@ -49,6 +49,7 @@
   right: 0;
   left: 0;
   height: 5px;
+  border-radius: var(--notak-rayon-carte, var(--ink-radius-md)) var(--notak-rayon-carte, var(--ink-radius-md)) 0 0;
   background: var(--bande);
 }
 

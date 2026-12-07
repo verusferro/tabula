@@ -1,3 +1,5 @@
+@import './communs/inkadra-tokens.css';
+
 .notak-toile:lang(en),
 :root:lang(en) {
   /* Les textes que le CSS écrit lui-même (notes et listes vides) ; le français est dans les règles qui les emploient. */
@@ -28,9 +30,11 @@
   /* Le texte d'attente d'une note vide. */
   --notak-attente: #d1d3d6;
   /*
-   * Les rayons (`--notak-rayon-carte`, `-controle`, `-panneau`) et la police (`--notak-police`) ne sont déclarés que
-   * par un habillage (habillage/variables.ts) : chaque règle qui les lit garde sa valeur d'origine en repli.
+   * Rayons par défaut tirés des jetons Inkadra (surchargés par un habillage via `:root[data-habillage]`).
    */
+  --notak-rayon-carte: var(--ink-radius-md);
+  --notak-rayon-controle: var(--ink-radius-sm);
+  --notak-rayon-panneau: var(--ink-radius-lg);
 
   position: relative;
   /* `clip` et non `hidden` : un champ hors de l'écran qui prend le focus ferait défiler la toile, barres comprises. */

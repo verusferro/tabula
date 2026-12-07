@@ -146,7 +146,7 @@ html[data-theme='sombre'] body {
   height: 32px;
   padding: 0 14px;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--ink-radius-full);
   background: var(--app-survol);
   color: var(--texte);
   font: inherit;
@@ -225,7 +225,7 @@ html[data-theme='sombre'] body {
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--ink-radius-full);
   background: transparent;
   color: var(--app-pale);
   cursor: pointer;
@@ -252,7 +252,7 @@ html[data-theme='sombre'] body {
   height: 36px;
   padding: 0 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--notak-rayon-controle, var(--ink-radius-sm));
   outline: none;
   background-color: var(--app-champ);
   box-shadow: inset 0 0 0 1px var(--app-filet);
@@ -315,7 +315,7 @@ select:is(.champ, .partage-form select, .partage-niveau select) {
   max-height: calc(100dvh - 72px - var(--notak-zone-haut, 0px) - var(--notak-zone-bas, 0px));
   overflow-y: auto;
   padding: 6px;
-  border-radius: 16px;
+  border-radius: var(--notak-rayon-panneau, var(--ink-radius-lg));
   background: var(--carte);
   box-shadow: var(--app-ombre-menu);
   color: var(--texte);
@@ -366,7 +366,7 @@ select:is(.champ, .partage-form select, .partage-niveau select) {
   min-height: 36px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--notak-rayon-controle, var(--ink-radius-sm));
   background: transparent;
   color: inherit;
   font: inherit;

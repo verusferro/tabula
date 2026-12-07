@@ -10,7 +10,7 @@
   box-sizing: border-box;
   max-width: 100%;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--ink-radius-md);
   background: var(--notak-ctl-fond);
   font-family: var(--notak-ctl-police);
 }
@@ -32,7 +32,7 @@
   padding: 0 10px;
   overflow: hidden;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ink-radius-sm);
   background: transparent;
   color: var(--notak-ctl-texte-2);
   font: 500 12.5px var(--notak-ctl-police);

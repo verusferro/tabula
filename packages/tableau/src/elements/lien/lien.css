@@ -2,7 +2,7 @@
   position: relative;
   box-sizing: border-box;
   overflow: hidden;
-  border-radius: 0;
+  border-radius: var(--notak-rayon-carte, var(--ink-radius-md));
   background: var(--notak-carte);
   box-shadow: var(--notak-ombre);
   color: var(--notak-texte);

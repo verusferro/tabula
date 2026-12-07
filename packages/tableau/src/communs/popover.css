@@ -5,7 +5,7 @@
  */
 :where(.notak-pop) {
   box-sizing: border-box;
-  border-radius: 14px;
+  border-radius: var(--notak-rayon-panneau, var(--ink-radius-lg));
   background: var(--notak-pop-fond);
   box-shadow: var(--notak-pop-ombre);
   color: var(--notak-pop-texte);

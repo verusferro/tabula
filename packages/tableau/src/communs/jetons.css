@@ -1,3 +1,5 @@
+@import './inkadra-tokens.css';
+
 /*
  * Les jetons des composants communs (communs/*.css), avec leur version sombre. Les mêmes valeurs servent la toile, le
  * document et la carte mentale ; une surcouche les recopie (elements/surcouche.tsx).
@@ -6,6 +8,10 @@
 .notak-espace,
 .notak-toile,
 .notak-export-pages {
+  /* Rayons par défaut tirés des jetons Inkadra (surchargés par :root[data-habillage] si un habillage est actif). */
+  --notak-rayon-carte: var(--ink-radius-md);
+  --notak-rayon-controle: var(--ink-radius-sm);
+  --notak-rayon-panneau: var(--ink-radius-lg);
   /* La case à cocher (relevé de Milanote, docs/ecarts/releves/taches.md § 13). */
   --notak-case-bord: #323b4a;
   --notak-case-fond: #fff;
@@ -79,8 +85,8 @@
   --notak-ctl-poignee: #fff;
   --notak-ctl-rouge: #a31d13;
   --notak-ctl-anneau: var(--notak-accent, #2f6feb);
-  --notak-ctl-duree: 150ms;
-  --notak-ctl-sortie: ease-out;
+  --notak-ctl-duree: var(--ink-dur-fast);
+  --notak-ctl-sortie: var(--ink-ease-out);
   --notak-ctl-police: var(--notak-police, Inter, system-ui, sans-serif);
 }
 
