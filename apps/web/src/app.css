@@ -8214,11 +8214,17 @@ button.biblio-arbre-chevron:hover {
 }
 
 /* Animations dédiées pour chaque bouton de la barre du haut (Export, Favori, Commentaires, •••, Bug, Cloche, Compte, Réglages). */
-@keyframes ico-export-plonge {
+@keyframes ico-export-fleche {
   0% { transform: translateY(0); }
-  45% { transform: translateY(3px) scale(0.95); }
-  75% { transform: translateY(-1.5px) scale(1.05); }
+  45% { transform: translateY(2.5px); }
+  75% { transform: translateY(-1px); }
   100% { transform: translateY(0); }
+}
+
+@keyframes ico-commentaire-ligne {
+  0% { transform: scaleX(1); }
+  40% { transform: scaleX(0.35); }
+  100% { transform: scaleX(1); }
 }
 
 @keyframes ico-bug-fremit {
@@ -8238,12 +8244,8 @@ button.biblio-arbre-chevron:hover {
   100% { transform: rotate(0deg); }
 }
 
-.notak-ilot .export > .bouton svg {
-  transition: transform 240ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
-}
-
-.notak-ilot .export > .bouton:hover svg {
-  animation: ico-export-plonge 460ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+.notak-ilot .export .bouton:hover svg :is(path:nth-of-type(2), path:nth-of-type(3)) {
+  animation: ico-export-fleche 440ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 
 .notak-ilot .bouton-etoile svg {
@@ -8255,24 +8257,33 @@ button.biblio-arbre-chevron:hover {
   color: #e6a817;
 }
 
-.notak-ilot .commentaires .bouton-cloche svg {
-  transition: transform 260ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+.notak-ilot .commentaires .bouton-cloche svg :is(path:nth-of-type(1), path:nth-of-type(2)) {
+  transform-box: fill-box;
+  transform-origin: left center;
 }
 
-.notak-ilot .commentaires .bouton-cloche:hover svg {
-  transform: translateY(-2px) rotate(-8deg) scale(1.12);
+.notak-ilot .commentaires .bouton-cloche:hover svg path:nth-of-type(1) {
+  animation: ico-commentaire-ligne 420ms var(--notak-ressort-doux, cubic-bezier(0.22, 1.18, 0.36, 1));
 }
 
-.notak-ilot .plus-entete > .bouton svg {
-  transition: transform 280ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+.notak-ilot .commentaires .bouton-cloche:hover svg path:nth-of-type(2) {
+  animation: ico-commentaire-ligne 420ms var(--notak-ressort-doux, cubic-bezier(0.22, 1.18, 0.36, 1)) 90ms;
 }
 
-.notak-ilot .plus-entete > .bouton:hover svg {
-  transform: scale(1.16);
+.notak-ilot .plus-entete .bouton svg {
+  transition: transform 320ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 
-.notak-ilot .plus-entete > .bouton[aria-expanded='true'] svg {
+.notak-ilot .plus-entete .bouton:hover svg {
+  transform: scale(1.14);
+}
+
+.notak-ilot .plus-entete .bouton[aria-expanded='true'] svg {
   transform: rotate(90deg);
+}
+
+.notak-ilot .plus-entete .bouton[aria-expanded='true']:hover svg {
+  transform: rotate(90deg) scale(1.1);
 }
 
 .notak-ilot .bouton-signaler svg {
@@ -8343,10 +8354,10 @@ button.biblio-arbre-chevron:hover {
   .biblio-nav-ligne,
   .biblio-nav-ligne svg,
   .biblio-dossier-ligne,
-  .notak-ilot .export > .bouton:hover svg,
+  .notak-ilot .export .bouton:hover svg :is(path:nth-of-type(2), path:nth-of-type(3)),
   .notak-ilot .bouton-etoile svg,
-  .notak-ilot .commentaires .bouton-cloche svg,
-  .notak-ilot .plus-entete > .bouton svg,
+  .notak-ilot .commentaires .bouton-cloche:hover svg :is(path:nth-of-type(1), path:nth-of-type(2)),
+  .notak-ilot .plus-entete .bouton svg,
   .notak-ilot .bouton-signaler:hover svg,
   .notak-ilot .cloche .bouton-cloche:hover svg,
   .notak-ilot .compte-bouton,
