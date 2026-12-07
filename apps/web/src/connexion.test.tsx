@@ -12,7 +12,7 @@ let hote: HTMLElement
 /** Ce que le serveur répond, adresse par adresse ; `/api/connexion/moyens` répond toujours. */
 let reponses: Record<string, () => Response>
 /** Ce que `/api/connexion/moyens` propose : aucun fournisseur, par défaut. */
-let moyens: { fournisseurs: string[]; courriel: boolean; motDePasse: boolean; sso: string | null }
+let moyens: { fournisseurs: string[]; courriel: boolean; motDePasse: boolean; sso: string | null; ssoDeclare?: boolean }
 const appels: string[] = []
 
 beforeEach(() => {
@@ -176,6 +176,13 @@ describe('l’écran de connexion dans un navigateur', () => {
     await monter()
     expect(hote.querySelector('.connexion-navigateur')).toBeNull()
     expect(hote.textContent).not.toContain('Se connecter dans le navigateur')
+  })
+
+  it('sans SSO déclaré ni fournisseur, ne propose ni « SSO de mon entreprise » ni le « ou » qui l’annonce', async () => {
+    moyens = { fournisseurs: [], courriel: true, motDePasse: true, sso: null, ssoDeclare: false }
+    await monter()
+    expect(hote.textContent).not.toMatch(/SSO de mon entreprise/)
+    expect(hote.querySelector('.connexion-fournisseurs')).toBeNull()
   })
 })
 

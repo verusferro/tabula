@@ -92,6 +92,7 @@ export function EcranConnexion({
   const [courriel, setCourriel] = useState(false)
   const [motsDePasse, setMotsDePasse] = useState(true)
   const [sso, setSso] = useState<string | null>(null)
+  const [ssoDeclare, setSsoDeclare] = useState(false)
   /** Ce que le serveur propose n'est pas encore connu : rien qui ressemble à un identifiant ne s'affiche d'ici là, pour
    * ne pas faire courir les gestionnaires de mots de passe (Bitwarden & cie) après un formulaire fantôme. */
   const [moyensLus, setMoyensLus] = useState(false)
@@ -106,6 +107,7 @@ export function EcranConnexion({
       setFournisseurs(m.fournisseurs)
       setCourriel(m.courriel)
       setSso(m.sso ?? null)
+      setSsoDeclare(m.ssoDeclare !== false)
       // Le mot de passe est fermé : l'écran d'entrée s'ouvre sur le SSO, sa seule porte. (`=== false` : un serveur
       // d'avant ne disait rien, et proposait ses mots de passe.)
       if (m.motDePasse === false) setMode('sso')
@@ -335,7 +337,7 @@ export function EcranConnexion({
               </small>
             </div>
           )}
-          {moyensLus && (mode === 'connexion' || (!motsDePasse && fournisseurs.length > 0)) && (
+          {moyensLus && ((mode === 'connexion' && (fournisseurs.length > 0 || ssoDeclare)) || (!motsDePasse && fournisseurs.length > 0)) && (
             <div className="connexion-fournisseurs">
               <span className="connexion-ou">{t('connexion.ou')}</span>
               {fournisseurs.map((f) => (
@@ -343,7 +345,7 @@ export function EcranConnexion({
                   {t('connexion.avec', { fournisseur: NOMS_FOURNISSEURS[f] })}
                 </button>
               ))}
-              {mode === 'connexion' && (
+              {mode === 'connexion' && ssoDeclare && (
                 <button type="button" className="bouton" disabled={envoi} onClick={() => passerA('sso')}>
                   {t('connexion.sso')}
                 </button>

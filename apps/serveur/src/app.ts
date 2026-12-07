@@ -558,7 +558,7 @@ export function creerApp(ctx: Contexte): Hono {
   // Ce que l'écran de connexion peut proposer : les fournisseurs configurés, si le mot de passe se propose,
   // l'unique fournisseur SSO déclaré (relu à chaque appel : un espace peut le déclarer pendant que le serveur tourne),
   // et si les courriels partent.
-  app.get('/api/connexion/moyens', (c) => c.json({ ...ctx.moyens, sso: base.fournisseurSsoUnique() }))
+  app.get('/api/connexion/moyens', (c) => c.json({ ...ctx.moyens, sso: base.fournisseurSsoUnique(), ssoDeclare: base.ssoDeclare() }))
 
   app.get('/api/moi', async (c) => {
     const u = await utilisateurCourant(c)

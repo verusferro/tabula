@@ -265,6 +265,8 @@ export interface Base {
   emetteurSso(fournisseur: string): string | null
   /** L'identifiant de l'unique fournisseur SSO déclaré sur le serveur, s'il n'y en a qu'un : l'écran d'entrée peut alors y aller sans demander d'adresse (elle ne sert qu'à le départir de plusieurs). */
   fournisseurSsoUnique(): string | null
+  /** Au moins un espace a déclaré un fournisseur SSO : sans lui, l'écran d'entrée ne propose pas « SSO de mon entreprise ». */
+  ssoDeclare(): boolean
   /**
    * La demande de connexion d'une app de bureau qui porte ce code (table `deviceCode` de Better Auth) : le compte qui
    * l'a prise en main (`null` tant que personne), son expiration (ms) et où elle en est.
@@ -714,6 +716,7 @@ export function ouvrirBase(chemin: string, cle: Cle | null = null): Base {
       const lignes = tous('SELECT providerId FROM ssoProvider')
       return lignes.length === 1 ? (lignes[0]!.providerId as string) : null
     },
+    ssoDeclare: () => un('SELECT 1 AS oui FROM ssoProvider LIMIT 1') !== null,
     demandeAppareil(code) {
       const l = un('SELECT userId, expiresAt, status FROM deviceCode WHERE userCode = ?', code)
       if (!l) return null

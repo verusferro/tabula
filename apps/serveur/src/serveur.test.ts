@@ -186,7 +186,7 @@ describe('serveur de bout en bout', () => {
   })
 
   it('l’écran de connexion sait ce qu’il peut proposer', async () => {
-    expect(await lire(await appeler('/api/connexion/moyens'))).toEqual({ fournisseurs: [], courriel: false, motDePasse: true, sso: null })
+    expect(await lire(await appeler('/api/connexion/moyens'))).toEqual({ fournisseurs: [], courriel: false, motDePasse: true, sso: null, ssoDeclare: false })
   })
 
   it('les mots de passe fermés : le serveur refuse leurs routes, et dit l’unique fournisseur SSO', async () => {
@@ -198,14 +198,17 @@ describe('serveur de bout en bout', () => {
       courriel: boolean
       motDePasse: boolean
       sso: string | null
+      ssoDeclare: boolean
     }
-    expect(await moyensDe()).toEqual({ fournisseurs: [], courriel: false, motDePasse: false, sso: null })
+    expect(await moyensDe()).toEqual({ fournisseurs: [], courriel: false, motDePasse: false, sso: null, ssoDeclare: false })
     // Un fournisseur SSO déclaré pendant que le serveur tourne (par un admin d'espace) : l'écran le lit à chaque appel.
     const db = new DatabaseSync(join(dossierFermé, 'notak.db'))
     db.prepare("INSERT INTO utilisateurs (id, email, nom, couleur, racine) VALUES ('u1', 'ana@exemple.fr', 'Ana', '#123456', 'r1')").run()
     db.prepare("INSERT INTO ssoProvider (id, issuer, userId, providerId, domain) VALUES ('s1', 'https://idp.exemple.fr', 'u1', 'asym', 'asym.me')").run()
+    expect(await moyensDe()).toMatchObject({ sso: 'asym', ssoDeclare: true })
+    db.prepare("INSERT INTO ssoProvider (id, issuer, userId, providerId, domain) VALUES ('s2', 'https://idp2.exemple.fr', 'u1', 'autre', 'autre.me')").run()
     db.close()
-    expect((await moyensDe()).sso).toBe('asym')
+    expect(await moyensDe()).toMatchObject({ sso: null, ssoDeclare: true })
     const routes = ['/sign-in/email', '/sign-up/email', '/request-password-reset', '/forget-password', '/reset-password', '/change-password']
     // Les autres portes d'un mot de passe ou d'un courriel de compte, et des écritures qui ne doivent pas les rouvrir.
     routes.push('/set-password', '/verify-password', '/send-verification-email', '/change-email', '/Request-Password-Reset', '/request-password-reset/', '/reset-password/jeton')

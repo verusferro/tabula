@@ -228,11 +228,21 @@ export async function sInscrire(email: string, motDePasse: string, nom: string):
 
 export type Fournisseur = 'google' | 'microsoft' | 'github'
 
-/** Ce que l'écran de connexion peut proposer : le mot de passe, les fournisseurs configurés, l'unique fournisseur SSO déclaré. */
-export async function moyensConnexion(): Promise<{ fournisseurs: Fournisseur[]; courriel: boolean; motDePasse: boolean; sso: string | null }> {
+/**
+ * Ce que l'écran de connexion peut proposer : le mot de passe, les fournisseurs configurés, l'unique fournisseur SSO
+ * déclaré, et s'il en existe au moins un (`ssoDeclare`, absent d'un serveur d'avant : on suppose que oui).
+ */
+export interface MoyensConnexion {
+  fournisseurs: Fournisseur[]
+  courriel: boolean
+  motDePasse: boolean
+  sso: string | null
+  ssoDeclare?: boolean
+}
+export async function moyensConnexion(): Promise<MoyensConnexion> {
   const r = await appeler('/api/connexion/moyens')
-  if (!r.ok) return { fournisseurs: [], courriel: false, motDePasse: true, sso: null }
-  return (await r.json()) as { fournisseurs: Fournisseur[]; courriel: boolean; motDePasse: boolean; sso: string | null }
+  if (!r.ok) return { fournisseurs: [], courriel: false, motDePasse: true, sso: null, ssoDeclare: false }
+  return (await r.json()) as MoyensConnexion
 }
 
 /** Part se connecter chez le fournisseur ; on revient sur la page courante une fois connecté. */
