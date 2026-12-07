@@ -238,6 +238,48 @@ describe('POST /api/arrivee : ce qui arrive', () => {
   })
 })
 
+describe('arrivée sur une toile choisie (le clipper)', () => {
+  let eve: Compte
+  let jeton: string
+  const nonTriesDe = (tableau: string) => lireEtat(m.base.document(nomDuDocument(tableau))!).elements.filter((e) => e.nonTrie !== undefined)
+  beforeAll(async () => {
+    eve = await m.compte('Eve')
+    jeton = (await creerJeton(eve, 'clipper')).jeton
+    m.tableau(eve, 'eve-boss', 'Boss')
+    m.tableau(ana, 'ana-lue', 'Lue seulement')
+    m.base.definirAcces({ tableau: 'ana-lue', utilisateur: eve.utilisateur.id, role: 'lecture' })
+    m.tableau(ana, 'ana-ecrite', 'Art')
+    m.base.definirAcces({ tableau: 'ana-ecrite', utilisateur: eve.utilisateur.id, role: 'edition' })
+  })
+
+  it('liste les toiles que le jeton peut écrire, sans l’accueil ni ce qu’il ne fait que lire', async () => {
+    const r = await fetchApp('/api/arrivee/tableaux', jeton, { methode: 'GET' })
+    expect(r.status).toBe(200)
+    expect(r.headers.get('access-control-allow-origin')).toBe('*')
+    const ids = ((await r.json()) as { id: string; titre: string }[]).map((t) => t.id)
+    expect(ids).toEqual(['ana-ecrite', 'eve-boss'])
+  })
+
+  it('la liste demande le jeton', async () => {
+    expect((await fetchApp('/api/arrivee/tableaux', null, { methode: 'GET' })).status).toBe(401)
+  })
+
+  it('pose dans les non triés de la toile choisie, pas dans l’accueil', async () => {
+    const r = await fetchApp('/api/arrivee', jeton, { json: { texte: 'concept du boss', tableau: 'ana-ecrite' } })
+    expect(r.status).toBe(201)
+    expect(nonTriesDe('ana-ecrite')).toHaveLength(1)
+    expect(nonTries(eve)).toHaveLength(0)
+  })
+
+  it('refuse une toile seulement lue, ou inconnue, sans rien poser', async () => {
+    for (const tableau of ['ana-lue', 'nulle-part']) {
+      const r = await fetchApp('/api/arrivee', jeton, { json: { texte: 'non', tableau } })
+      expect(r.status).toBe(403)
+    }
+    expect(nonTriesDe('ana-lue')).toHaveLength(0)
+  })
+})
+
 describe('POST /api/arrivee : le débit', () => {
   it('rend 429 avec le temps d’attente quand la limite est atteinte', async () => {
     const base = ouvrirBase(':memory:')

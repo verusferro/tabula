@@ -2350,11 +2350,43 @@ export function creerApp(ctx: Contexte): Hono {
   // Un favori sur une autre page appelle cette route d'une autre origine : le jeton est dans un en-tête, jamais dans
   // un cookie, donc n'importe quelle origine peut la demander sans rien risquer.
   const ouverte = { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'retry-after' }
-  app.options('/api/arrivee', (c) =>
-    c.body(null, 204, { ...ouverte, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'authorization, content-type', 'access-control-max-age': '86400' }),
-  )
+  for (const [chemin, methode] of [['/api/arrivee', 'POST'], ['/api/arrivee/tableaux', 'GET']] as const) {
+    app.options(chemin, (c) =>
+      c.body(null, 204, { ...ouverte, 'access-control-allow-methods': methode, 'access-control-allow-headers': 'authorization, content-type', 'access-control-max-age': '86400' }),
+    )
+  }
 
-  /** Pose les éléments dans les non triés de l'accueil : le document en direct s'il est ouvert (ceux qui l'ont devant eux le voient arriver), sinon l'état enregistré. */
+  /** Le compte d'un jeton d'arrivée, ou la réponse d'erreur (débit atteint, jeton absent ou révoqué). */
+  const porteurArrivee = (c: Context): Utilisateur | Response => {
+    const refus = limiter(c, 'arrivee', ctx.limiteurArrivee)
+    if (refus) {
+      for (const [k, v] of Object.entries(ouverte)) refus.headers.set(k, v)
+      return refus
+    }
+    const porteur = /^Bearer +(\S+)$/i.exec(c.req.header('authorization') ?? '')?.[1]
+    const u = porteur ? base.utilisateurDuJetonArrivee(empreinteDe(porteur), ctx.maintenant()) : null
+    return u ?? c.json({ erreur: 'jeton absent ou révoqué', code: 'jeton_invalide' }, 401, { ...ouverte, 'www-authenticate': 'Bearer' })
+  }
+  /** Une toile où ce compte peut poser ce qui arrive : il l'écrit, et aucun mot de passe ne la ferme encore. */
+  const toileDArrivee = async (u: Utilisateur, id: string) => {
+    const role = await roleSur(u.id, id)
+    return auMoins(role, 'edition') && verrouPar(base, u.id, id) === null
+  }
+
+  // La liste des toiles où poser, pour le choix d'une extension de navigateur (le clipper) : le même jeton, rien de plus.
+  app.get('/api/arrivee/tableaux', async (c) => {
+    const u = porteurArrivee(c)
+    if (u instanceof Response) return u
+    const ids = (await lisibles(u.id)).filter((id) => id !== u.racine)
+    const ecrites = (await Promise.all(ids.map(async (id) => ((await toileDArrivee(u, id)) ? [id] : [])))).flat()
+    const toiles = ecrites.flatMap((id) => {
+      const t = base.tableau(id)
+      return t ? [{ id, titre: t.titre, parent: t.parent }] : []
+    })
+    toiles.sort((a, b) => a.titre.localeCompare(b.titre))
+    return c.json(toiles, 200, ouverte)
+  })
+
   /**
    * Change le document d'un tableau, qu'il soit ouvert ou non : par une connexion directe de la synchro, qui
    * l'enregistre et le diffuse à ceux qui y sont ; sans synchro (les essais), en relisant et réécrivant l'état.
@@ -2385,19 +2417,14 @@ export function creerApp(ctx: Contexte): Hono {
       doc.destroy()
     }
   }
-  const poserDansLAccueil = (u: Utilisateur, elements: readonly ElementArrive[]) => modifierDocument(u.racine, u, (doc) => poserDansNonTries(doc, elements))
+  const poserDansLesNonTries = (u: Utilisateur, tableau: string, elements: readonly ElementArrive[]) =>
+    modifierDocument(tableau, u, (doc) => poserDansNonTries(doc, elements))
 
   app.post('/api/arrivee', async (c) => {
-    const repondre = (donnees: object, statut: 200 | 201 | 400 | 401 | 413 | 415 | 429, entetes: Record<string, string> = {}) =>
+    const repondre = (donnees: object, statut: 200 | 201 | 400 | 401 | 403 | 413 | 415 | 429, entetes: Record<string, string> = {}) =>
       c.json(donnees, statut, { ...ouverte, ...entetes })
-    const refus = limiter(c, 'arrivee', ctx.limiteurArrivee)
-    if (refus) {
-      for (const [k, v] of Object.entries(ouverte)) refus.headers.set(k, v)
-      return refus
-    }
-    const porteur = /^Bearer +(\S+)$/i.exec(c.req.header('authorization') ?? '')?.[1]
-    const u = porteur ? base.utilisateurDuJetonArrivee(empreinteDe(porteur), ctx.maintenant()) : null
-    if (!u) return repondre({ erreur: 'jeton absent ou révoqué', code: 'jeton_invalide' }, 401, { 'www-authenticate': 'Bearer' })
+    const u = porteurArrivee(c)
+    if (u instanceof Response) return u
 
     const multipart = /^multipart\/form-data/i.test(c.req.header('content-type') ?? '')
     const octets = await lireBorne(c.req.raw.body, multipart ? FICHIER_MAX + ARRIVEE_TEXTE_MAX : ARRIVEE_TEXTE_MAX)
@@ -2422,6 +2449,9 @@ export function creerApp(ctx: Contexte): Hono {
       return repondre({ erreur: 'corps invalide', code: 'corps_invalide' }, 400)
     }
     const champ = (nom: string) => texte(champs[nom]).slice(0, ARRIVEE_CHAMP_MAX)
+    // `tableau` : la toile où poser ; sans lui, l'accueil.
+    const tableau = champ('tableau') || u.racine
+    if (tableau !== u.racine && !(await toileDArrivee(u, tableau))) return repondre({ erreur: 'toile introuvable ou fermée à l’écriture', code: 'tableau_interdit' }, 403)
     const maintenant = ctx.maintenant()
     const elements = elementsDeTexte({ titre: champ('titre'), texte: champ('texte'), adresse: champ('url') }, maintenant)
 
@@ -2442,7 +2472,7 @@ export function creerApp(ctx: Contexte): Hono {
     }
     if (elements.length === 0) return repondre({ erreur: 'rien à poser : ni texte, ni adresse, ni image', code: 'rien_a_poser' }, 400)
 
-    await poserDansLAccueil(u, elements)
+    await poserDansLesNonTries(u, tableau, elements)
     return repondre({ ajoutes: elements.length }, 201)
   })
 
