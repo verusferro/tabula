@@ -13,6 +13,7 @@ import type { Role } from './droits.ts'
 import { indexerDocument } from './indexation.ts'
 import type { ChangementDeCartes } from './rattachements.ts'
 import { verrouPar } from './verrou.ts'
+import { enregistrerVersionAuto } from './versions.ts'
 
 const PREFIXE = 'tableau:'
 
@@ -69,8 +70,10 @@ export function creerHocuspocus(
           if (id && typeof titre === 'string') base.changerTitre(id, titre.slice(0, 200))
           // La recherche dans tous les tableaux suit ce qui vient d'être enregistré.
           if (id && base.tableau(id)) {
+            const acteur = (lastContext as { utilisateur?: Acteur } | undefined)?.utilisateur
             const changement = indexerDocument(base, id, document)
-            surCartes?.(changement, (lastContext as { utilisateur?: Acteur } | undefined)?.utilisateur)
+            surCartes?.(changement, acteur)
+            enregistrerVersionAuto(base, id, state, acteur, maintenant())
           }
         },
       }),

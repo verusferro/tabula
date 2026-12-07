@@ -61,6 +61,7 @@ import { decouvrirOidc } from './sso.ts'
 import { routesAgent } from './fram.ts'
 import { lireBorne } from './lireBorne.ts'
 import { TAILLE_MORCEAU, creerDepotLots, fichierLotMaxDe, validerDepotFichier } from './lots.ts'
+import { NOM_VERSION_MAX, empreinteEtat, remplacerDocumentYjs } from './versions.ts'
 import { estFormatExport, exporterTexte, langueExport } from './exporter.ts'
 import { ErreurBanque, chercherImages } from './images.ts'
 import { indexerDocument, requeteIndex } from './indexation.ts'
@@ -1425,6 +1426,90 @@ export function creerApp(ctx: Contexte): Hono {
     const caches = tous.some((e) => e.typeElement === 'tableau') ? await cachesPour(g.u.id, lireLe(g.id)) : new Set<string>()
     const evenements = tous.filter((e) => !caches.has(e.element))
     return c.json({ evenements, groupes: regrouper(evenements), dernier: tous[0]?.id ?? apres }, 200, { 'cache-control': 'no-store' })
+  })
+
+  // ---- Versions d'un tableau (instantanés nommés + automatiques, restauration en direct via Yjs) ----
+
+  /** Lit l'état Yjs actuel d'un tableau (en direct via Hocuspocus si ouvert, sinon depuis la base). */
+  const etatActuelDuTableau = async (tableau: string): Promise<Uint8Array> => {
+    const nom = nomDuDocument(tableau)
+    const h = ctx.synchro?.()
+    if (h) {
+      const connexion = await h.openDirectConnection(nom, {})
+      try {
+        return Y.encodeStateAsUpdate(connexion.document!)
+      } finally {
+        await connexion.disconnect()
+      }
+    }
+    const existant = base.document(nom)
+    if (existant) return existant
+    const vide = new Y.Doc()
+    try {
+      return Y.encodeStateAsUpdate(vide)
+    } finally {
+      vide.destroy()
+    }
+  }
+
+  app.get('/api/tableaux/:id/versions', async (c) => {
+    const g = await garde(c, 'lecture')
+    if (g instanceof Response) return g
+    const versions = base.versions(g.id).map((v) => ({
+      id: v.id,
+      nom: v.nom,
+      auteurNom: v.auteurNom,
+      cree: v.cree,
+    }))
+    return c.json(versions, 200, { 'cache-control': 'no-store' })
+  })
+
+  app.post('/api/tableaux/:id/versions', async (c) => {
+    const g = await garde(c, 'edition')
+    if (g instanceof Response) return g
+    const nom = texte((await corps(c))?.nom).trim()
+    if (!nom || nom.length > NOM_VERSION_MAX)
+      return c.json({ erreur: `nom de 1 à ${NOM_VERSION_MAX} caractères`, code: 'nom_version_invalide' }, 400)
+    const etat = await etatActuelDuTableau(g.id)
+    const v = {
+      id: randomUUID(),
+      tableau: g.id,
+      nom,
+      auteur: g.u.id,
+      auteurNom: g.u.nom,
+      cree: ctx.maintenant(),
+      empreinte: empreinteEtat(etat),
+      etat,
+    }
+    base.creerVersion(v)
+    return c.json({ id: v.id, nom: v.nom, auteurNom: v.auteurNom, cree: v.cree }, 201)
+  })
+
+  app.delete('/api/tableaux/:id/versions/:vid', async (c) => {
+    const g = await garde(c, 'edition')
+    if (g instanceof Response) return g
+    return base.supprimerVersion(g.id, c.req.param('vid')) ? c.body(null, 204) : c.json({ erreur: 'introuvable', code: 'introuvable' }, 404)
+  })
+
+  app.post('/api/tableaux/:id/versions/:vid/restaurer', async (c) => {
+    const g = await garde(c, 'edition')
+    if (g instanceof Response) return g
+    const cible = base.versionEtat(g.id, c.req.param('vid'))
+    if (!cible) return c.json({ erreur: 'introuvable', code: 'introuvable' }, 404)
+    // Instantané de secours avant restauration, pour pouvoir revenir en arrière.
+    const avant = await etatActuelDuTableau(g.id)
+    base.creerVersion({
+      id: randomUUID(),
+      tableau: g.id,
+      nom: 'Avant restauration',
+      auteur: g.u.id,
+      auteurNom: g.u.nom,
+      cree: ctx.maintenant(),
+      empreinte: empreinteEtat(avant),
+      etat: avant,
+    })
+    await modifierDocument(g.id, g.u, (doc) => remplacerDocumentYjs(doc, cible.etat))
+    return c.json({ restaure: cible.meta.id }, 200)
   })
 
   /**

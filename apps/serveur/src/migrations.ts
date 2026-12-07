@@ -611,6 +611,23 @@ CREATE INDEX envois_a_faire ON envois(prochain) WHERE livre IS NULL AND prochain
       db.exec('DELETE FROM recherche_etat;')
     },
   },
+  {
+    version: 21,
+    nom: 'historique des versions d’un tableau',
+    appliquer(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS versions (
+  id TEXT PRIMARY KEY,
+  tableau TEXT NOT NULL REFERENCES tableaux(id) ON DELETE CASCADE,
+  nom TEXT,
+  auteur TEXT,
+  auteur_nom TEXT,
+  cree INTEGER NOT NULL,
+  empreinte TEXT NOT NULL,
+  etat BLOB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS versions_tableau_cree ON versions(tableau, cree DESC);`)
+    },
+  },
 ]
 
 /**

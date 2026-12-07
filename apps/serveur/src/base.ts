@@ -217,6 +217,15 @@ export interface LigneNotification extends Omit<NouvelleNotification, 'auteur' |
   lu: boolean
 }
 
+export interface VersionTableau {
+  id: string
+  tableau: string
+  nom: string | null
+  auteur: string | null
+  auteurNom: string | null
+  cree: number
+}
+
 export interface Base {
   /** La base elle-même, pour Better Auth (`auth.ts`), qui y écrit ses tables par son propre SQL. */
   readonly db: DatabaseSync
@@ -341,6 +350,13 @@ export interface Base {
 
   document(nom: string): Uint8Array | null
   enregistrerDocument(nom: string, etat: Uint8Array): void
+
+  versions(tableau: string): VersionTableau[]
+  versionEtat(tableau: string, id: string): { meta: VersionTableau; etat: Uint8Array } | null
+  derniereVersion(tableau: string): { cree: number; empreinte: string } | null
+  creerVersion(v: VersionTableau & { empreinte: string; etat: Uint8Array }): void
+  supprimerVersion(tableau: string, id: string): boolean
+  purgerVersionsAuto(tableau: string, garder: number): void
 
   creerFichier(f: Fichier): void
   fichier(id: string): Fichier | null
@@ -872,6 +888,58 @@ export function ouvrirBase(chemin: string, cle: Cle | null = null): Base {
         'INSERT INTO documents (nom,etat) VALUES (?,?) ON CONFLICT(nom) DO UPDATE SET etat = excluded.etat',
         nom,
         pourLeDisque(cle, etat),
+      ),
+
+    versions: (tableau) =>
+      tous('SELECT id, tableau, nom, auteur, auteur_nom, cree FROM versions WHERE tableau = ? ORDER BY cree DESC, id DESC', tableau).map((l) => ({
+        id: l.id as string,
+        tableau: l.tableau as string,
+        nom: (l.nom as string | null) ?? null,
+        auteur: (l.auteur as string | null) ?? null,
+        auteurNom: (l.auteur_nom as string | null) ?? null,
+        cree: Number(l.cree),
+      })),
+    versionEtat(tableau, id) {
+      const l = un('SELECT id, tableau, nom, auteur, auteur_nom, cree, etat FROM versions WHERE tableau = ? AND id = ?', tableau, id)
+      if (!l) return null
+      return {
+        meta: {
+          id: l.id as string,
+          tableau: l.tableau as string,
+          nom: (l.nom as string | null) ?? null,
+          auteur: (l.auteur as string | null) ?? null,
+          auteurNom: (l.auteur_nom as string | null) ?? null,
+          cree: Number(l.cree),
+        },
+        etat: duDisque(cle, l.etat as Uint8Array),
+      }
+    },
+    derniereVersion(tableau) {
+      const l = un('SELECT cree, empreinte FROM versions WHERE tableau = ? ORDER BY cree DESC, id DESC LIMIT 1', tableau)
+      return l ? { cree: Number(l.cree), empreinte: l.empreinte as string } : null
+    },
+    creerVersion: (v) =>
+      void executer(
+        'INSERT INTO versions (id, tableau, nom, auteur, auteur_nom, cree, empreinte, etat) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        v.id,
+        v.tableau,
+        v.nom,
+        v.auteur,
+        v.auteurNom,
+        v.cree,
+        v.empreinte,
+        pourLeDisque(cle, v.etat),
+      ),
+    supprimerVersion: (tableau, id) =>
+      Number(executer('DELETE FROM versions WHERE tableau = ? AND id = ?', tableau, id).changes) > 0,
+    purgerVersionsAuto: (tableau, garder) =>
+      void executer(
+        `DELETE FROM versions WHERE tableau = ? AND nom IS NULL AND id NOT IN (
+          SELECT id FROM versions WHERE tableau = ? AND nom IS NULL ORDER BY cree DESC, id DESC LIMIT ?
+        )`,
+        tableau,
+        tableau,
+        garder,
       ),
 
     creerFichier: (f) => void executer('INSERT INTO fichiers (id,type,taille,auteur) VALUES (?,?,?,?)', f.id, f.type, f.taille, f.auteur),

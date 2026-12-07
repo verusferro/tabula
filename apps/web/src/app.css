@@ -7616,3 +7616,82 @@ button.biblio-arbre-chevron:hover {
     animation: none;
   }
 }
+
+/* — Historique des versions d'un tableau (Versions.tsx) — */
+.versions-panneau {
+  width: min(380px, calc(100vw - 32px));
+  padding: 10px 12px 12px;
+}
+
+.versions-form {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.versions-form .champ {
+  flex: 1;
+  height: 32px;
+  font-size: 13px;
+}
+
+.versions-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.versions-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--notak-rayon-controle, var(--ink-radius-sm));
+}
+
+.versions-item:hover {
+  background: var(--app-survol);
+}
+
+.versions-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.versions-info strong,
+.versions-info small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.versions-info strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.versions-info small {
+  color: var(--app-pale);
+  font-size: 12px;
+}
+
+.versions-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.versions-actions .bouton {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+}

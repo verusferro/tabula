@@ -38,6 +38,7 @@ import { PagePartage, PageRapide } from '../Arrivees'
 import { PageEnvoyer } from '../Envoyer'
 import { PageEspaces } from '../Espaces'
 import { Activite } from '../Activite'
+import { Versions } from '../Versions'
 import { BulleAgent } from '../BulleAgent'
 import { Cloche, elementDuFilDemande } from '../Cloche'
 import { PageBibliotheque } from '../Bibliotheque'
@@ -468,6 +469,7 @@ function Espace({ moi, instance, changerMoi, deconnexion }: ProprietesEcran) {
             <Commentaires espace={espace} tableau={courant} moi={moi.id} />
             <PlusEntete>
               <Activite tableau={courant} moi={moi.id} surNouveaux={recents.noter} />
+              <Versions tableau={courant} />
               <Importer espace={espace} tableau={courant} ouvrir={ouvrir} fichiers={fichiers} />
             </PlusEntete>
             <VerrouTableau tableau={courant} accueil={moi.racine} ouvrir={ouvrir} />
