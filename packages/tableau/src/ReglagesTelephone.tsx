@@ -22,11 +22,11 @@ const Chevron = () => (
 
 function BoutonRetour({ titre, revenir, ref }: { titre: string; revenir(): void; ref: Ref<HTMLButtonElement> }) {
   return (
-    <button ref={ref} type="button" className="notak-rgt-lien notak-rg-retour" onClick={revenir}>
+    <button ref={ref} type="button" className="notak-rgt-lien notak-rg-retour" aria-label={titre} onClick={revenir}>
       <svg width="13" height="21" viewBox="0 0 13 21" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M10.5 2L2.5 10.5l8 8.5" />
       </svg>
-      {titre}
+      <span>{titre}</span>
     </button>
   )
 }
