@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Icone } from '@notak/tableau'
+import { quand } from './Activite'
+import { t } from './langue'
 import { usePanneau } from './panneaux'
 
 export interface EntreeVersion {
@@ -9,15 +11,10 @@ export interface EntreeVersion {
   cree: number
 }
 
-function formaterDate(ms: number): string {
-  try {
-    return new Intl.DateTimeFormat(undefined, {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    }).format(new Date(ms))
-  } catch {
-    return new Date(ms).toLocaleString()
-  }
+function libelleVersion(nom: string | null): string {
+  if (nom === null) return t('versions.auto')
+  if (nom === 'Avant restauration') return t('versions.avantRestauration')
+  return nom
 }
 
 /**
@@ -42,7 +39,7 @@ export function Versions({ tableau }: { tableau: string }) {
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       setListe((await r.json()) as EntreeVersion[])
     } catch {
-      setErreur('Impossible de charger les versions.')
+      setErreur(t('versions.erreurCharger'))
     } finally {
       setChargement(false)
     }
@@ -70,7 +67,7 @@ export function Versions({ tableau }: { tableau: string }) {
       setNom('')
       await charger()
     } catch {
-      setErreur('Impossible d’enregistrer cette version.')
+      setErreur(t('versions.erreurCreer'))
     } finally {
       setEnCours(false)
     }
@@ -89,7 +86,7 @@ export function Versions({ tableau }: { tableau: string }) {
       setConfirmerId(null)
       await charger()
     } catch {
-      setErreur('Impossible de restaurer cette version.')
+      setErreur(t('versions.erreurRestaurer'))
     } finally {
       setEnCours(false)
     }
@@ -107,7 +104,7 @@ export function Versions({ tableau }: { tableau: string }) {
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       setListe((prev) => prev.filter((v) => v.id !== vid))
     } catch {
-      setErreur('Impossible de supprimer cette version.')
+      setErreur(t('versions.erreurSupprimer'))
     } finally {
       setEnCours(false)
     }
@@ -120,19 +117,19 @@ export function Versions({ tableau }: { tableau: string }) {
       <button type="button" ref={bouton} className="app-menu-ligne" aria-expanded={ouvert} onClick={basculer}>
         <Icone nom="horloge" taille={18} trait={1.5} />
         <span className="app-menu-texte">
-          <span>Versions</span>
+          <span>{t('versions.titre')}</span>
         </span>
       </button>
       <div className="app-panneau versions-panneau" ref={panneau} hidden={!ouvert}>
         <div className="app-panneau-tete">
-          <span>Versions</span>
+          <span>{t('versions.titre')}</span>
           <button
             type="button"
             className="bouton"
             aria-pressed={seulementNommees}
             onClick={() => setSeulementNommees((v) => !v)}
           >
-            {seulementNommees ? 'Toutes' : 'Nommées'}
+            {seulementNommees ? t('versions.toutes') : t('versions.nommees')}
           </button>
         </div>
 
@@ -141,13 +138,13 @@ export function Versions({ tableau }: { tableau: string }) {
             className="champ"
             type="text"
             maxLength={120}
-            placeholder="Nommer cette version…"
+            placeholder={t('versions.placeholder')}
             value={nom}
             onChange={(e) => setNom(e.target.value)}
             disabled={enCours}
           />
           <button type="submit" className="bouton bouton-plein" disabled={enCours || !nom.trim()}>
-            Enregistrer
+            {t('versions.enregistrer')}
           </button>
         </form>
 
@@ -158,17 +155,17 @@ export function Versions({ tableau }: { tableau: string }) {
         )}
 
         {chargement && liste.length === 0 ? (
-          <p className="app-menu-note">Chargement…</p>
+          <p className="app-menu-note">{t('versions.chargement')}</p>
         ) : visibles.length === 0 ? (
-          <p className="app-menu-note">Aucune version enregistrée.</p>
+          <p className="app-menu-note">{t('versions.vide')}</p>
         ) : (
           <ul className="versions-liste">
             {visibles.map((v) => (
               <li key={v.id} className="versions-item">
                 <div className="versions-info">
-                  <strong>{v.nom ?? 'Instantané automatique'}</strong>
+                  <strong>{libelleVersion(v.nom)}</strong>
                   <small>
-                    {formaterDate(v.cree)}
+                    {quand(v.cree)}
                     {v.auteurNom ? ` · ${v.auteurNom}` : ''}
                   </small>
                 </div>
@@ -176,22 +173,22 @@ export function Versions({ tableau }: { tableau: string }) {
                   {confirmerId === v.id ? (
                     <>
                       <button type="button" className="bouton bouton-plein" disabled={enCours} onClick={() => void restaurer(v.id)}>
-                        Confirmer
+                        {t('versions.confirmer')}
                       </button>
                       <button type="button" className="bouton" disabled={enCours} onClick={() => setConfirmerId(null)}>
-                        Annuler
+                        {t('versions.annuler')}
                       </button>
                     </>
                   ) : (
                     <>
                       <button type="button" className="bouton" disabled={enCours} onClick={() => setConfirmerId(v.id)}>
-                        Restaurer
+                        {t('versions.restaurer')}
                       </button>
                       <button
                         type="button"
                         className="app-icone-bouton"
-                        aria-label="Supprimer cette version"
-                        title="Supprimer"
+                        aria-label={t('versions.supprimerAria')}
+                        title={t('versions.supprimer')}
                         disabled={enCours}
                         onClick={() => void supprimer(v.id)}
                       >

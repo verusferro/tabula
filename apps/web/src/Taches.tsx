@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { t } from './langue'
 
 export interface TacheTransverse {
   tableauId: string
@@ -44,7 +45,7 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       setTaches((await r.json()) as TacheTransverse[])
     } catch {
-      setErreur('Impossible de charger les tâches.')
+      setErreur(t('taches.erreurCharger'))
     } finally {
       setChargement(false)
     }
@@ -54,7 +55,7 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
     void charger()
   }, [charger])
 
-  const cle = (t: TacheTransverse) => `${t.tableauId}:${t.elementId}:${t.indice}`
+  const cle = (item: TacheTransverse) => `${item.tableauId}:${item.elementId}:${item.indice}`
 
   const basculerFaite = async (tache: TacheTransverse) => {
     if (!tache.peutEditer) return
@@ -75,14 +76,14 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
         }),
       })
       if (r.status === 409) {
-        setErreur('Cette tâche a été modifiée ailleurs : la liste a été rechargée.')
+        setErreur(t('taches.erreurConflit'))
         await charger()
         return
       }
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
     } catch {
       setTaches((prev) => prev.map((x) => (cle(x) === cle(tache) ? { ...x, faite: tache.faite } : x)))
-      setErreur('Impossible de mettre à jour cette tâche.')
+      setErreur(t('taches.erreurMaj'))
     }
   }
 
@@ -104,7 +105,7 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
     } catch {
       setTaches((prev) => prev.map((x) => (cle(x) === cle(tache) ? { ...x, etoile: tache.etoile } : x)))
-      setErreur('Impossible de mettre à jour l’étoile.')
+      setErreur(t('taches.erreurEtoile'))
     }
   }
 
@@ -113,31 +114,31 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
     let et = 0
     let ouv = 0
     let fin = 0
-    for (const t of taches) {
-      if (t.faite) {
+    for (const item of taches) {
+      if (item.faite) {
         fin++
         continue
       }
       ouv++
-      if (t.etoile) et++
-      if (t.echeance && t.echeance <= aujourdhui) auj++
+      if (item.etoile) et++
+      if (item.echeance && item.echeance <= aujourdhui) auj++
     }
     return { aujourdhui: auj, etoiles: et, toutes: ouv, terminees: fin }
   }, [taches, aujourdhui])
 
   const visibles = useMemo(() => {
     const q = filtre.trim().toLocaleLowerCase()
-    return taches.filter((t) => {
-      if (onglet === 'aujourdhui' && (t.faite || !t.echeance || t.echeance > aujourdhui)) return false
-      if (onglet === 'etoiles' && (t.faite || !t.etoile)) return false
-      if (onglet === 'toutes' && t.faite) return false
-      if (onglet === 'terminees' && !t.faite) return false
+    return taches.filter((item) => {
+      if (onglet === 'aujourdhui' && (item.faite || !item.echeance || item.echeance > aujourdhui)) return false
+      if (onglet === 'etoiles' && (item.faite || !item.etoile)) return false
+      if (onglet === 'toutes' && item.faite) return false
+      if (onglet === 'terminees' && !item.faite) return false
       if (!q) return true
       return (
-        t.texte.toLocaleLowerCase().includes(q) ||
-        t.tableauTitre.toLocaleLowerCase().includes(q) ||
-        t.carteTitre.toLocaleLowerCase().includes(q) ||
-        (t.assigne?.toLocaleLowerCase().includes(q) ?? false)
+        item.texte.toLocaleLowerCase().includes(q) ||
+        item.tableauTitre.toLocaleLowerCase().includes(q) ||
+        item.carteTitre.toLocaleLowerCase().includes(q) ||
+        (item.assigne?.toLocaleLowerCase().includes(q) ?? false)
       )
     })
   }, [taches, onglet, filtre, aujourdhui])
@@ -145,9 +146,9 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
   return (
     <main className="app-page taches-page">
       <header className="taches-page-tete">
-        <h1>Tâches</h1>
+        <h1>{t('taches.titre')}</h1>
         <button type="button" className="bouton" onClick={() => void charger()} disabled={chargement}>
-          Actualiser
+          {t('taches.actualiser')}
         </button>
       </header>
 
@@ -155,10 +156,10 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
         <div className="taches-page-onglets" role="tablist">
           {(
             [
-              ['aujourdhui', 'Aujourd’hui'],
-              ['etoiles', 'Étoilées'],
-              ['toutes', 'Toutes'],
-              ['terminees', 'Terminées'],
+              ['aujourdhui', t('taches.onglet.aujourdhui')],
+              ['etoiles', t('taches.onglet.etoiles')],
+              ['toutes', t('taches.onglet.toutes')],
+              ['terminees', t('taches.onglet.terminees')],
             ] as const
           ).map(([id, libelle]) => (
             <button
@@ -177,7 +178,7 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
         <input
           className="champ taches-page-recherche"
           type="search"
-          placeholder="Filtrer par texte, tableau ou personne…"
+          placeholder={t('taches.filtrer')}
           value={filtre}
           onChange={(e) => setFiltre(e.target.value)}
         />
@@ -190,9 +191,9 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
       )}
 
       {chargement && taches.length === 0 ? (
-        <p className="app-menu-note">Chargement des tâches…</p>
+        <p className="app-menu-note">{t('taches.chargement')}</p>
       ) : visibles.length === 0 ? (
-        <p className="app-menu-note">Aucune tâche dans cette vue.</p>
+        <p className="app-menu-note">{t('taches.vide')}</p>
       ) : (
         <ul className="taches-page-liste">
           {visibles.map((tache) => {
@@ -214,7 +215,7 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
                       className="bouton-lien"
                       onClick={() => ouvrirTableau(tache.tableauId)}
                     >
-                      {tache.tableauTitre || 'Tableau'}
+                      {tache.tableauTitre || t('taches.tableauDefaut')}
                       {tache.carteTitre ? ` · ${tache.carteTitre}` : ''}
                     </button>
                     {tache.echeance && (
@@ -228,7 +229,7 @@ export function PageTaches({ ouvrirTableau }: { ouvrirTableau: (id: string) => v
                 <button
                   type="button"
                   className={tache.etoile ? 'app-icone-bouton taches-page-etoile est-active' : 'app-icone-bouton taches-page-etoile'}
-                  aria-label={tache.etoile ? 'Retirer l’étoile' : 'Ajouter une étoile'}
+                  aria-label={tache.etoile ? t('taches.retirerEtoile') : t('taches.ajouterEtoile')}
                   aria-pressed={tache.etoile}
                   onClick={() => void basculerEtoile(tache)}
                 >

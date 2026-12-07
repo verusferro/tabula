@@ -476,7 +476,7 @@ function Espace({ moi, instance, changerMoi, deconnexion }: ProprietesEcran) {
               <button type="button" className="app-menu-ligne" onClick={() => allerA('/taches')}>
                 <Icone nom="tache" taille={18} trait={1.5} />
                 <span className="app-menu-texte">
-                  <span>Tâches</span>
+                  <span>{t('taches.titre')}</span>
                 </span>
               </button>
               <Importer espace={espace} tableau={courant} ouvrir={ouvrir} fichiers={fichiers} />
