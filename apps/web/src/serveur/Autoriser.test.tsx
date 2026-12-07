@@ -69,8 +69,8 @@ describe('la page où l’on autorise l’app de bureau', () => {
   it('montre le code à comparer, d’où et quand l’app l’a demandé, et ouvre le code avant de lire la demande', async () => {
     await monter()
     // La même page sert l'app de bureau et celle de l'iPhone : elle ne dit pas « de bureau ».
-    expect(hote.querySelector('h1')?.textContent).toBe('Autoriser l’app Notak ?')
-    expect(hote.textContent).toContain('Une app Notak demande à se connecter au compte Ana (ana@exemple.fr) sur ce serveur.')
+    expect(hote.querySelector('h1')?.textContent).toBe('Autoriser l’app Tabula ?')
+    expect(hote.textContent).toContain('Une app Tabula demande à se connecter au compte Ana (ana@exemple.fr) sur ce serveur.')
     expect(hote.querySelector('.autoriser-code')?.textContent).toBe('ABCD 2345')
     expect(hote.textContent).toContain('203.0.113.9')
     expect(hote.textContent).toContain('il y a 2 minutes')
@@ -133,7 +133,7 @@ describe('la page où l’on autorise l’app de bureau', () => {
     await monter()
     await act(async () => bouton(/^Autoriser$/).click())
     expect(appels.at(-1)).toEqual({ cle: 'POST /api/auth/device/approve', corps: { userCode: CODE } })
-    expect(hote.querySelector('[role=status]')?.textContent).toContain('C’est fait : revenez dans l’app Notak.')
+    expect(hote.querySelector('[role=status]')?.textContent).toContain('C’est fait : revenez dans l’app Tabula.')
     expect(hote.textContent).toContain('Vous pouvez fermer cet onglet.')
     expect(hote.querySelector('button')).toBeNull()
     // Sur un ordinateur, rien ne ramène nulle part : l'app de bureau a vu l'accord d'elle-même.
@@ -153,7 +153,7 @@ describe('la page où l’on autorise l’app de bureau', () => {
       await act(async () => bouton(/^Autoriser$/).click())
       const lien = retour()!
       expect(lien.closest('[role=status]')).not.toBeNull()
-      expect(lien.textContent).toBe('Revenir dans Notak')
+      expect(lien.textContent).toBe('Revenir dans Tabula')
       expect(lien.className).toContain('bouton-plein')
       await act(async () => racine.render(<></>))
     }
@@ -240,7 +240,7 @@ describe('la page où l’on autorise l’app de bureau', () => {
     await monter()
     expect(alertes()).toEqual(['Cette demande a été ouverte avec un autre compte : connectez-vous avec le compte qui l’a ouverte, ou relancez la connexion dans l’app.'])
     expect(hote.querySelector('h2')?.textContent).toBe('Cette demande ne peut pas être traitée')
-    expect(hote.textContent).toContain('Relancez la connexion dans l’app Notak')
+    expect(hote.textContent).toContain('Relancez la connexion dans l’app Tabula')
     expect(appels.map((a) => a.cle)).not.toContain(lire(`/api/bureau/demande?user_code=${CODE}`))
   })
 

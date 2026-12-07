@@ -85,7 +85,7 @@ export function PagePartage({ espace, fichiers }: { espace: EspaceDistant; fichi
     <main className="arrivee" data-tauri-drag-region>
       <div className="arrivee-carte" role="status">
         <Marque />
-        <h1>Notak</h1>
+        <h1>Tabula</h1>
         <p>
           {etat.type === 'cours' && t('arrivee.cours')}
           {etat.type === 'annule' && t('arrivee.annule')}
@@ -125,7 +125,7 @@ function ConfirmationArrivee({ arrivee, ajouter, annuler }: { arrivee: Arrivee; 
         }}
       >
         <Marque />
-        <h1>Notak</h1>
+        <h1>Tabula</h1>
         <h2 id="arrivee-question" ref={titre} tabIndex={-1} className="arrivee-question">
           {t('arrivee.confirmer.titre')}
         </h2>

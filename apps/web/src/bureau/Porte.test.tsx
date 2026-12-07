@@ -113,7 +113,7 @@ describe('la connexion au serveur retenu, au lancement', () => {
     }
     const surLocal = vi.fn()
     await act(async () => racine.render(<Porte acces={retenu()} recherche="" surLocal={surLocal} />))
-    expect(document.body.textContent).toContain('au prochain lancement, Notak s’ouvrira encore sur notak.exemple.fr')
+    expect(document.body.textContent).toContain('au prochain lancement, Tabula s’ouvrira encore sur notak.exemple.fr')
     await act(async () => bouton('Toiles de cet ordinateur')!.click())
     expect(surLocal).toHaveBeenCalledOnce()
     expect(commandes()).toEqual(['joindre_serveur'])
@@ -135,7 +135,7 @@ describe('la connexion au serveur retenu, au lancement', () => {
 describe('l’écran d’accès demandé (?acces)', () => {
   it('ne se connecte jamais de lui-même, même avec un serveur à ouvrir', async () => {
     await act(async () => racine.render(<Porte acces={retenu()} recherche="?acces" surLocal={() => {}} />))
-    expect(document.querySelector('h1')?.textContent).toBe('Se connecter à un serveur Notak')
+    expect(document.querySelector('h1')?.textContent).toBe('Se connecter à un serveur Tabula')
     expect(invoke).not.toHaveBeenCalled()
     expect(alerte()).toBeNull()
   })
@@ -200,7 +200,7 @@ describe('passer la porte', () => {
     // L'écran d'accès demandé, lui, s'affiche toujours.
     history.replaceState(null, '', '/?acces')
     await act(async () => passerLaPorte(monter))
-    expect(hote.querySelector('h1')?.textContent).toBe('Se connecter à un serveur Notak')
+    expect(hote.querySelector('h1')?.textContent).toBe('Se connecter à un serveur Tabula')
   })
 
   it('« pour cette fois » à la porte vaut aussi pour la séance', async () => {
@@ -250,7 +250,7 @@ describe('passer la porte', () => {
     coque.acces = () => acces({ serveur: SERVEUR })
     const monter = vi.fn(() => expect(hote.childElementCount).toBe(0))
     await act(async () => passerLaPorte(monter))
-    expect(hote.querySelector('h1')?.textContent).toBe('Se connecter à un serveur Notak')
+    expect(hote.querySelector('h1')?.textContent).toBe('Se connecter à un serveur Tabula')
     expect(monter).not.toHaveBeenCalled()
     await act(async () => bouton('Toiles de cet ordinateur')!.click())
     expect(monter).toHaveBeenCalledOnce()

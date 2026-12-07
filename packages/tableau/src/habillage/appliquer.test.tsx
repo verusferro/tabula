@@ -49,9 +49,9 @@ async function importer(contenu: string) {
 describe('le choix du thème', () => {
   it('importe un thème, le choisit et le pose sur la page', async () => {
     monter()
-    expect(choix()).toEqual(['Notak ✓'])
+    expect(choix()).toEqual(['Tabula ✓'])
     await importer(JSON.stringify(nuit))
-    expect(choix()).toEqual(['Notak', 'Nuit ✓'])
+    expect(choix()).toEqual(['Tabula', 'Nuit ✓'])
     expect(document.documentElement.dataset.habillage).toBe('nuit')
     expect(document.head.querySelector('style[data-notak-habillage]')?.textContent).toContain('--notak-rayon-panneau: 16px;')
     expect(localStorage.getItem('notak:habillages')).toContain('"id":"nuit"')
@@ -61,7 +61,7 @@ describe('le choix du thème', () => {
     monter()
     await importer(JSON.stringify({ ...nuit, couleurs: { clair: { fond: '#fff;}*{display:none' } } }))
     expect(hote.querySelector('[role="alert"]')?.textContent).toBe('Valeur refusée dans le thème : couleurs.clair.fond.')
-    expect(choix()).toEqual(['Notak ✓'])
+    expect(choix()).toEqual(['Tabula ✓'])
     expect(document.documentElement.dataset.habillage).toBeUndefined()
   })
 
@@ -70,14 +70,14 @@ describe('le choix du thème', () => {
     await importer(JSON.stringify(nuit))
     const retirer = [...hote.querySelectorAll('button')].find((b) => b.textContent === 'Retirer « Nuit »')!
     act(() => retirer.click())
-    expect(choix()).toEqual(['Notak ✓'])
+    expect(choix()).toEqual(['Tabula ✓'])
     expect(document.documentElement.dataset.habillage).toBeUndefined()
     expect(document.head.querySelector('style[data-notak-habillage]')).toBeNull()
   })
 
   it('un thème imposé par le serveur ne se change pas', () => {
     monter({ fournis: [lireHabillage({ ...nuit, id: 'crm', nom: 'Comptoir' })], impose: 'crm' })
-    expect(choix()).toEqual(['Notak', 'Comptoir ✓'])
+    expect(choix()).toEqual(['Tabula', 'Comptoir ✓'])
     expect([...hote.querySelectorAll<HTMLButtonElement>('[aria-label="Thème"] button')].every((b) => b.disabled)).toBe(true)
     expect(hote.textContent).toContain('Ce serveur impose le thème « Comptoir ».')
     expect(hote.querySelector('input[type="file"]')).toBeNull()

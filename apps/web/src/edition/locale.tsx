@@ -56,7 +56,7 @@ function Application() {
     return (
       <main className="connexion" data-tauri-drag-region>
         <div className="connexion-carte">
-          <h1>Notak</h1>
+          <h1>Tabula</h1>
           <p className="connexion-erreur">{t('local.indisponible')}</p>
         </div>
       </main>
@@ -170,7 +170,7 @@ function Espace({ el }: { el: EspaceLocal }) {
       try {
         dire(t('local.copieEnCours'))
         const octets = await fabriquerCopie(el)
-        const r = await rangerCopie(octets, nomDeCopie(index.entree(index.racine())?.titre || 'Notak'), nouveau)
+        const r = await rangerCopie(octets, nomDeCopie(index.entree(index.racine())?.titre || 'Tabula'), nouveau)
         if (r.ou === 'annule') return setMessage(null)
         index.noterCopie(Date.now())
         // Le navigateur garde mieux ce qu'on lui demande de garder.

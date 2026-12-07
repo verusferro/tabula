@@ -58,7 +58,7 @@ describe('la rubrique « App de bureau » des réglages', () => {
     act(() => lien.click())
     expect(hote.querySelector('h2')?.textContent).toBe('App de bureau')
     expect(hote.querySelector('.notak-rg-ligne .contenu-bureau')).not.toBeNull()
-    expect(hote.querySelector('.notak-rg-libelle')?.textContent).toBe('Où s’ouvre Notak')
+    expect(hote.querySelector('.notak-rg-libelle')?.textContent).toBe('Où s’ouvre Tabula')
   })
 
   it('la recherche la trouve par les mots de sa ligne', () => {

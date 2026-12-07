@@ -26,7 +26,7 @@ describe('l’accueil et le guide de l’app', () => {
   it('le guide : une toile rangée dans l’accueil, faite du modèle des gestes ; resté tel quel, l’espace reste intact', async () => {
     const el = await neuf()
     const id = await poserLeGuide(el)
-    expect(el.index.entree(id)).toMatchObject({ titre: 'Découvrir Notak', parent: el.index.racine() })
+    expect(el.index.entree(id)).toMatchObject({ titre: 'Découvrir Tabula', parent: el.index.racine() })
     expect(await el.reseau.avec(id, (doc) => doc.getMap('elements').size)).toBeGreaterThan(5)
     expect(await guideIntact(el, id)).toBe(true)
     expect(await espaceIntact(el)).toBe(true)

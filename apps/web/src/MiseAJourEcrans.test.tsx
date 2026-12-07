@@ -70,7 +70,7 @@ describe('le bandeau d’une mise à jour qui n’a pas pu s’installer', () =>
     await installationRatee()
     const alerte = hote.querySelector('.bandeau')!
     expect(alerte.getAttribute('role')).toBe('alert')
-    expect(alerte.textContent).toContain('Notak 0.2.0 n’a pas pu s’installer. Réessayez ; sinon, elle se posera quand vous quitterez Notak.')
+    expect(alerte.textContent).toContain('Tabula 0.2.0 n’a pas pu s’installer. Réessayez ; sinon, elle se posera quand vous quitterez Tabula.')
     expect([...alerte.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Fermer', 'Réessayer'])
   })
 
@@ -88,7 +88,7 @@ describe('le bandeau d’une mise à jour qui n’a pas pu s’installer', () =>
     await act(async () => bouton(/Réessayer/)!.click())
     expect(invoke.mock.calls.filter((c) => c[0] === 'preparer_mise_a_jour')).toHaveLength(avant + 1)
     expect(hote.querySelector('.bandeau')?.getAttribute('role')).toBe('status')
-    expect(hote.textContent).toContain('Notak 0.2.0 est prête')
+    expect(hote.textContent).toContain('Tabula 0.2.0 est prête')
   })
 
   it('« Fermer » le tait', async () => {
@@ -105,7 +105,7 @@ describe('la section « Mises à jour » : le résultat d’une recherche s’an
     await act(async () => racine.render(<m.SectionMiseAJour />))
     const statut = hote.querySelector('[role=status]')!
     // La version qui tourne, lue dans les réglages de la coque avant toute recherche.
-    expect(statut.textContent).toBe('Notak 0.1.0')
+    expect(statut.textContent).toBe('Tabula 0.1.0')
 
     await act(async () => void m.chercherMiseAJour(true))
     // La même région, un autre texte : c'est ce qu'un lecteur d'écran annonce.
@@ -213,7 +213,7 @@ describe('un échec se dit en mots, d’après son code', () => {
     await act(async () => bouton(/Redémarrer maintenant/)!.click())
     await act(async () => void (await vi.advanceTimersByTimeAsync(500)))
     const alerte = hote.querySelector('[role=alert]')!
-    expect(alerte.textContent).toContain('Notak 0.2.0 n’a pas pu s’installer.')
+    expect(alerte.textContent).toContain('Tabula 0.2.0 n’a pas pu s’installer.')
     expect(alerte.textContent).toContain('dossier Applications')
     expect(alerte.textContent).not.toContain('quand vous quitterez')
   })

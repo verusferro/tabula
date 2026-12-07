@@ -117,12 +117,12 @@ describe('l’édition serveur : la bibliothèque', () => {
     routes['/api/instance/mise-a-jour'] = () => json({ actuelle: '1.0.0', active: true, nouvelle: { version: '1.1.0', notes: 'Mieux.', adresse: 'https://exemple.fr/v110' } })
     await demarrer()
     expect(racine().textContent).not.toContain('Se connecter')
-    expect(racine().querySelector('.bandeau-admin')?.textContent).toContain('Notak 1.1.0 est disponible (ce serveur : 1.0.0).')
+    expect(racine().querySelector('.bandeau-admin')?.textContent).toContain('Tabula 1.1.0 est disponible (ce serveur : 1.0.0).')
 
     // La version web qui arrive sous la page ouverte : le même bandeau que sur une toile.
     const { signalerNouvelleVersion } = await import('../pwa')
     await act(async () => signalerNouvelleVersion())
-    expect(racine().textContent).toContain('Une nouvelle version de Notak est arrivée')
+    expect(racine().textContent).toContain('Une nouvelle version de Tabula est arrivée')
     expect([...racine().querySelectorAll('button')].some((b) => b.textContent === 'Recharger')).toBe(true)
   })
 
@@ -223,7 +223,7 @@ describe('l’édition serveur : une copie ouverte pendant la connexion ou quand
     routes['/api/moi'] = nonConnecte
     const invoke = dansLApp(coque([FICHIER]))
     await demarrer()
-    expect(bandeau()?.textContent).toContain('Une copie Notak attend : connectez-vous pour l’importer sur localhost:3000, ou ouvrez-la sur cet ordinateur.')
+    expect(bandeau()?.textContent).toContain('Une copie Tabula attend : connectez-vous pour l’importer sur localhost:3000, ou ouvrez-la sur cet ordinateur.')
     await act(async () => bandeau()!.querySelector('button')!.click())
     expect(invoke).toHaveBeenLastCalledWith('revenir_ici', { ecran: 'local' }, undefined)
   })
@@ -232,7 +232,7 @@ describe('l’édition serveur : une copie ouverte pendant la connexion ou quand
     routes['/api/moi'] = () => new Response('', { status: 503 })
     dansLApp(coque([FICHIER, { ...FICHIER, id: 'f2', nom: 'Autre.notak' }]))
     await demarrer()
-    expect(bandeau()?.textContent).toContain('2 copies Notak attendent : connectez-vous pour les importer sur localhost:3000, ou ouvrez-les sur cet ordinateur.')
+    expect(bandeau()?.textContent).toContain('2 copies Tabula attendent : connectez-vous pour les importer sur localhost:3000, ou ouvrez-les sur cet ordinateur.')
   })
 
   it('les toiles de cet ordinateur confiées au serveur attendent aussi, sans bouton : elles sont pour lui', async () => {
@@ -335,11 +335,11 @@ describe('l’édition serveur : dans l’app de bureau', () => {
   it('un serveur mis à jour sous la fenêtre se voit à sa version, quand la fenêtre reprend la main', async () => {
     dansLApp()
     await demarrer()
-    expect(racine().textContent).not.toContain('Une nouvelle version de Notak est arrivée')
+    expect(racine().textContent).not.toContain('Une nouvelle version de Tabula est arrivée')
     version = '1.0.1'
     await act(async () => void window.dispatchEvent(new Event('focus')))
     await attendre(10)
-    expect(racine().textContent).toContain('Une nouvelle version de Notak est arrivée')
+    expect(racine().textContent).toContain('Une nouvelle version de Tabula est arrivée')
   })
 
   it('ou quand la synchronisation se rétablit', async () => {
@@ -351,7 +351,7 @@ describe('l’édition serveur : dans l’app de bureau', () => {
     await act(async () => void m.options.at(-1)!.surConnexion?.())
     vi.useRealTimers()
     await attendre(10)
-    expect(racine().textContent).toContain('Une nouvelle version de Notak est arrivée')
+    expect(racine().textContent).toContain('Une nouvelle version de Tabula est arrivée')
   })
 
   it('dans un navigateur, la page ne demande pas la version : le service worker s’en charge', async () => {
@@ -360,7 +360,7 @@ describe('l’édition serveur : dans l’app de bureau', () => {
     await act(async () => void window.dispatchEvent(new Event('focus')))
     await attendre(10)
     expect(appels).not.toContain('/api/sante')
-    expect(racine().textContent).not.toContain('Une nouvelle version de Notak est arrivée')
+    expect(racine().textContent).not.toContain('Une nouvelle version de Tabula est arrivée')
   })
 })
 
@@ -369,7 +369,7 @@ describe('l’édition serveur : la page où l’on autorise l’app de bureau',
     routes['/api/moi'] = nonConnecte
     history.replaceState(null, '', '/bureau/autoriser?user_code=ABCD2345')
     await demarrer()
-    expect(racine().querySelector('.connexion-notice')?.textContent).toBe('Connectez-vous pour autoriser l’app Notak.')
+    expect(racine().querySelector('.connexion-notice')?.textContent).toBe('Connectez-vous pour autoriser l’app Tabula.')
     expect(location.pathname + location.search).toBe('/bureau/autoriser?user_code=ABCD2345')
   })
 
@@ -378,7 +378,7 @@ describe('l’édition serveur : la page où l’on autorise l’app de bureau',
     routes['/api/bureau/demande?user_code=ABCD2345'] = () => json({ ip: '203.0.113.9', quand: Date.now(), ipActuelle: '203.0.113.9' })
     history.replaceState(null, '', '/bureau/autoriser?user_code=ABCD2345')
     await demarrer()
-    expect(racine().querySelector('h1')?.textContent).toBe('Autoriser l’app Notak ?')
+    expect(racine().querySelector('h1')?.textContent).toBe('Autoriser l’app Tabula ?')
     expect(racine().querySelector('.autoriser-code')?.textContent).toBe('ABCD 2345')
   })
 })

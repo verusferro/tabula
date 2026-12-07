@@ -22,7 +22,7 @@ afterAll(() => rmSync(dossier, { recursive: true, force: true }))
 
 describe('l’instance que décrit l’environnement', () => {
   it('sans rien : Notak, inscriptions ouvertes, pas de thème', () => {
-    expect(instanceDe({}, join(dossier, 'vide'), () => {})).toEqual({ nom: 'Notak', inscriptions: 'ouvertes', habillages: [] })
+    expect(instanceDe({}, join(dossier, 'vide'), () => {})).toEqual({ nom: 'Tabula', inscriptions: 'ouvertes', habillages: [] })
   })
 
   it('lit le nom, les inscriptions et les thèmes du dossier ; un fichier refusé est signalé, sans arrêter', () => {
@@ -133,7 +133,7 @@ describe('ce que le serveur dit de lui-même, et à ses admins', () => {
   })
 
   it('/api/instance dit sa version', async () => {
-    expect(await (await lire('/api/instance')).json()).toMatchObject({ nom: 'Notak', version: VERSION_NOTAK })
+    expect(await (await lire('/api/instance')).json()).toMatchObject({ nom: 'Tabula', version: VERSION_NOTAK })
   })
 
   it('/api/moi dit qui est admin du serveur, d’après NOTAK_ADMINS', async () => {

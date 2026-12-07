@@ -159,7 +159,7 @@ export interface Instance {
   version?: string
 }
 
-const INSTANCE_ORIGINE: Instance = { nom: 'Notak', inscriptions: 'ouvertes', habillages: [] }
+const INSTANCE_ORIGINE: Instance = { nom: 'Tabula', inscriptions: 'ouvertes', habillages: [] }
 
 /**
  * L'instance du serveur. Un serveur qui ne la dit pas (d'avant `/api/instance`) ou injoignable est celui d'origine :

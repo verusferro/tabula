@@ -90,10 +90,10 @@ describe('en anglais', () => {
     expect(texte).toContain(`\`Bearer ${JETON}\``)
     expect(texte).not.toMatch(/Touchez|Ajoutez/)
     const image = etapesRaccourciImage(ORIGINE, JETON)
-    expect(image[0]).toContain('Send image to Notak')
+    expect(image[0]).toContain('Send image to Tabula')
     expect(image.join('\n')).toContain('Convert Image')
     expect(new Set(image).size).toBe(image.length)
-    expect(favori(ORIGINE, JETON)).toContain('Sent to Notak')
+    expect(favori(ORIGINE, JETON)).toContain('Sent to Tabula')
   })
 })
 

@@ -1,29 +1,29 @@
 {
   "ext_name": {
-    "message": "Notak Clipper",
+    "message": "Tabula Clipper",
     "description": "Name of the extension."
   },
   "ext_description": {
-    "message": "Save images, text and links to a self-hosted Notak board.",
+    "message": "Save images, text and links to a self-hosted Tabula board.",
     "description": "Extension description."
   },
   "action_title": {
-    "message": "Save to Notak"
+    "message": "Save to Tabula"
   },
   "command_save_page": {
     "message": "Save the page to the last board"
   },
   "menu_image": {
-    "message": "Save image to Notak"
+    "message": "Save image to Tabula"
   },
   "menu_selection": {
-    "message": "Save selection to Notak"
+    "message": "Save selection to Tabula"
   },
   "menu_link": {
-    "message": "Save link to Notak"
+    "message": "Save link to Tabula"
   },
   "menu_page": {
-    "message": "Save page to Notak"
+    "message": "Save page to Tabula"
   },
   "menu_image_to": {
     "message": "Save image to…"
@@ -64,13 +64,13 @@
   "section_boards": { "message": "Boards" },
   "page_not_web": { "message": "This page cannot be saved." },
   "connect_intro": {
-    "message": "Connect the clipper to your Notak server with a personal token created in Settings."
+    "message": "Connect the clipper to your Tabula server with a personal token created in Settings."
   },
   "connect_server_help": {
-    "message": "Address of your Notak server, e.g. https://note.example.com."
+    "message": "Address of your Tabula server, e.g. https://note.example.com."
   },
   "connect_token_help": {
-    "message": "Create a personal token (nk_…) in Notak Settings."
+    "message": "Create a personal token (nk_…) in Tabula Settings."
   },
   "connected_to": { "message": "Connected to" },
   "help_title": { "message": "How to use it" },
@@ -94,7 +94,7 @@
       "seconds": { "content": "$1", "example": "30" }
     }
   },
-  "error_invalid_server": { "message": "Enter a valid Notak server address (https://…)." },
+  "error_invalid_server": { "message": "Enter a valid Tabula server address (https://…)." },
   "error_permission_denied": { "message": "Without permission to contact the server the clipper cannot work." },
   "error_bad_request": { "message": "This content cannot be saved." },
   "error_server": { "message": "Something went wrong on the server: try again." },

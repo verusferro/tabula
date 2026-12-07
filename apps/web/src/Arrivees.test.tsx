@@ -80,7 +80,7 @@ describe('la page de partage, quand le contenu arrive par l’adresse', () => {
       ajouter.click()
     })
     expect(m.deposer).toHaveBeenCalledExactlyOnceWith(espace, arrivee, fichiers)
-    expect(hote.querySelector('[role="status"]')?.textContent).toContain('Notak')
+    expect(hote.querySelector('[role="status"]')?.textContent).toContain('Tabula')
     expect(hote.querySelector('dl')).toBeNull()
     expect(bouton('Ajouter à mes toiles')).toBeUndefined()
   })
@@ -93,7 +93,7 @@ describe('la page de partage, quand le contenu arrive par l’adresse', () => {
     expect(m.deposer).not.toHaveBeenCalled()
     expect(hote.querySelector('[role="status"]')?.textContent).toContain('Rien n’a été ajouté.')
     const lien = hote.querySelector<HTMLAnchorElement>('a[href="/"]')
-    expect(lien?.textContent).toBe('Ouvrir Notak')
+    expect(lien?.textContent).toBe('Ouvrir Tabula')
     expect(document.activeElement).toBe(lien)
   })
 

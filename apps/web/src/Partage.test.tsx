@@ -253,7 +253,7 @@ describe('l’accès général', () => {
     await act(async () => choix()!.click())
     expect(faux.reglerApercuLien).toHaveBeenLastCalledWith('t', false)
     expect(choix()!.checked).toBe(false)
-    expect(boite.querySelector('.partage-apercu')!.textContent).toContain('lien visiteur compris, dit seulement « Une toile Notak »')
+    expect(boite.querySelector('.partage-apercu')!.textContent).toContain('lien visiteur compris, dit seulement « Une toile Tabula »')
     act(() => racine.render(<></>))
 
     // Refusé par le serveur : la case revient où elle était, et l'erreur se dit.

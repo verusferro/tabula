@@ -48,7 +48,7 @@ describe('le compte et le serveur, dans l’app d’un iPhone', () => {
     expect(tete()).toEqual(['Pas de compte', 'Vos toiles sont sur cet appareil'])
     expect(hote.querySelector('.compte-serveur-phrase')!.textContent).toContain('en ligne')
     expect(hote.querySelector('.compte-serveur-rond')!.hasAttribute('data-initiale')).toBe(false)
-    act(() => bouton(/^Se connecter à un serveur Notak/)!.click())
+    act(() => bouton(/^Se connecter à un serveur Tabula/)!.click())
     const champ = hote.querySelector<HTMLInputElement>('.compte-serveur-formulaire input[name="adresse"]')!
     // Le clavier d'une adresse, sans majuscule ni correction.
     expect(champ.inputMode).toBe('url')
@@ -65,7 +65,7 @@ describe('le compte et le serveur, dans l’app d’un iPhone', () => {
   it('avec un serveur retenu : son adresse et son initiale ; « Ouvrir » y emmène, et pendant qu’on part, rien d’autre', async () => {
     poserCoque({ acces: () => acces({ ouvrir: 'serveur', serveur: SERVEUR }), joindre_serveur: () => new Promise(() => {}) })
     await monter()
-    expect(tete()).toEqual(['notak.exemple.fr', 'Serveur Notak'])
+    expect(tete()).toEqual(['notak.exemple.fr', 'Serveur Tabula'])
     expect(hote.querySelector('.compte-serveur-rond')!.textContent).toBe('N')
     act(() => bouton(/^Ouvrir les toiles du serveur/)!.click())
     await attendre()

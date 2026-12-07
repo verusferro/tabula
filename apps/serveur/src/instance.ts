@@ -21,7 +21,7 @@ export interface Instance {
   adresse?: string
 }
 
-export const INSTANCE_PAR_DEFAUT: Instance = { nom: 'Notak', inscriptions: 'ouvertes', habillages: [] }
+export const INSTANCE_PAR_DEFAUT: Instance = { nom: 'Tabula', inscriptions: 'ouvertes', habillages: [] }
 
 /**
  * Les habillages d'un dossier : chaque `.json` y est relu par la même liste blanche que dans le navigateur. Un fichier

@@ -52,7 +52,7 @@ describe('les textes de l’édition serveur (app et navigateur)', () => {
 
   it('se traduisent avec leurs valeurs', () => {
     definirLangue('en')
-    expect(t('serveur.maj.disponible', { version: '1.2.0', actuelle: '1.0.0' })).toBe('Notak 1.2.0 is available (this server: 1.0.0).')
+    expect(t('serveur.maj.disponible', { version: '1.2.0', actuelle: '1.0.0' })).toBe('Tabula 1.2.0 is available (this server: 1.0.0).')
     expect(textesEn['serveur.code.titre']).toBe('Finish signing in using your browser')
     expect(textesFr['serveur.code.titre']).toBe('Terminez la connexion dans votre navigateur')
   })

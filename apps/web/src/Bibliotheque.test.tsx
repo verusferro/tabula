@@ -362,7 +362,7 @@ describe('la page', () => {
       async (genre) => (crees.push(genre), { tableau: 'neuve', element: null }),
     )
     const premiers = hote.querySelector('.biblio-premiers')!
-    expect(premiers.querySelector('h2')!.textContent).toBe('Bienvenue dans Notak')
+    expect(premiers.querySelector('h2')!.textContent).toBe('Bienvenue dans Tabula')
     const choix = [...premiers.querySelectorAll<HTMLButtonElement>('.biblio-premiers-choix')]
     expect(choix.map((b) => b.querySelector('.biblio-premiers-libelle > span')!.textContent)).toEqual(['Toile', 'Page', 'Carte mentale'])
     await act(async () => choix[2]!.click())
@@ -372,7 +372,7 @@ describe('la page', () => {
 
   it('le premier écran propose le guide quand on peut le poser, et attend iCloud quand il le faut', async () => {
     await act(async () => racine.render(<PageBibliotheque charger={async () => []} decouvrir={async () => 'guide'} />))
-    const decouvrir = [...hote.querySelectorAll<HTMLButtonElement>('.biblio-premiers-choix')].find((b) => b.textContent?.startsWith('Découvrir Notak'))!
+    const decouvrir = [...hote.querySelectorAll<HTMLButtonElement>('.biblio-premiers-choix')].find((b) => b.textContent?.startsWith('Découvrir Tabula'))!
     await act(async () => decouvrir.click())
     expect(location.pathname).toBe('/t/guide')
     await act(async () => racine.render(<PageBibliotheque charger={async () => []} attente />))

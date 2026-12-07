@@ -49,13 +49,13 @@ const monter = (p: Partial<Parameters<typeof FormulaireAcces>[0]> = {}) => {
 describe('« Se connecter à un serveur Notak »', () => {
   it('attend une adresse, avec le curseur dans le champ et de quoi s’aider', () => {
     monter()
-    expect(document.querySelector('h1')?.textContent).toBe('Se connecter à un serveur Notak')
+    expect(document.querySelector('h1')?.textContent).toBe('Se connecter à un serveur Tabula')
     expect(champ().type).toBe('url')
     expect(champ().getAttribute('inputmode')).toBe('url')
     expect(champ().getAttribute('autocomplete')).toBe('url')
     expect(champ().placeholder).toBe('https://notak.exemple.fr')
     expect(document.activeElement).toBe(champ())
-    expect(document.body.textContent).toContain('L’adresse de votre serveur Notak, celle que vous ouvrez dans le navigateur.')
+    expect(document.body.textContent).toContain('L’adresse de votre serveur Tabula, celle que vous ouvrez dans le navigateur.')
     expect(champ().getAttribute('aria-describedby')).toBeTruthy()
     const guide = [...document.querySelectorAll('a')].find((a) => a.href.includes('AUTO-HEBERGER'))!
     expect(guide.href).toBe('https://github.com/Anonym0os/notak/blob/main/docs/AUTO-HEBERGER.md')
@@ -66,7 +66,7 @@ describe('« Se connecter à un serveur Notak »', () => {
   it('dit une fois, simplement, où vivent les toiles de l’ordinateur et celles du serveur, copie hors ligne comprise', () => {
     monter()
     expect(document.body.textContent).toContain('Vos toiles de cet ordinateur restent sur cet ordinateur.')
-    expect(document.body.textContent).toContain('Notak garde ici une copie de celles que vous y ouvrez, pour travailler hors ligne.')
+    expect(document.body.textContent).toContain('Tabula garde ici une copie de celles que vous y ouvrez, pour travailler hors ligne.')
   })
 
   it('« Se connecter » envoie l’adresse tapée à la coque, en la retenant, et le dit pendant qu’elle travaille', async () => {
@@ -272,7 +272,7 @@ describe('les toiles de cet ordinateur', () => {
   it('quand un serveur s’ouvre d’office : un coup d’œil, pour cette fois ; rien ne change aux réglages', async () => {
     const surLocal = monter({ acces: acces({ ouvrir: 'serveur', serveur: SERVEUR }) })
     expect(document.body.textContent).toContain(
-      'Pour cette fois : au prochain lancement, Notak s’ouvrira encore sur notak.exemple.fr. Cela se change dans les réglages de l’app.',
+      'Pour cette fois : au prochain lancement, Tabula s’ouvrira encore sur notak.exemple.fr. Cela se change dans les réglages de l’app.',
     )
     expect(document.body.textContent).not.toContain('désormais')
     await act(async () => bouton('Toiles de cet ordinateur')!.click())
@@ -283,7 +283,7 @@ describe('les toiles de cet ordinateur', () => {
   it('dans la fenêtre, on est déjà sur les toiles d’ici : pas de bouton pour y aller ; la croix la ferme', async () => {
     const surFermer = vi.fn()
     monter({ mode: 'dialogue', surFermer, acces: acces({ ouvrir: 'serveur', serveur: SERVEUR }) })
-    expect(document.querySelector('h2')?.textContent).toBe('Se connecter à un serveur Notak')
+    expect(document.querySelector('h2')?.textContent).toBe('Se connecter à un serveur Tabula')
     expect(bouton('Toiles de cet ordinateur')).toBeUndefined()
     await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Fermer"]')!.click())
     expect(surFermer).toHaveBeenCalledOnce()
@@ -297,7 +297,7 @@ describe('oublier le serveur retenu', () => {
     monter({ acces: retenu() })
     await act(async () => bouton('Oublier ce serveur')!.click())
     expect(document.querySelector('[role="group"]')?.textContent).toContain(
-      'Oublier notak.exemple.fr ? La session ouverte sur ce serveur sera fermée sur cet ordinateur. Les copies de ses toiles que Notak garde pour travailler hors ligne restent sur cet ordinateur. Vos toiles de cet ordinateur ne sont pas touchées.',
+      'Oublier notak.exemple.fr ? La session ouverte sur ce serveur sera fermée sur cet ordinateur. Les copies de ses toiles que Tabula garde pour travailler hors ligne restent sur cet ordinateur. Vos toiles de cet ordinateur ne sont pas touchées.',
     )
     expect(document.activeElement).toBe(bouton('Annuler'))
     await act(async () => bouton('Annuler')!.click())
@@ -369,7 +369,7 @@ describe('la fenêtre ouverte depuis l’édition locale', () => {
     await ouvrir()
     const d = document.querySelector('dialog')!
     expect(d.open).toBe(true)
-    expect(d.getAttribute('aria-label')).toBe('Se connecter à un serveur Notak')
+    expect(d.getAttribute('aria-label')).toBe('Se connecter à un serveur Tabula')
     expect(document.activeElement).toBe(champ())
     expect(champ().value).toBe(SERVEUR)
     expect(document.body.textContent).toContain('Serveur mémorisé : notak.exemple.fr.')

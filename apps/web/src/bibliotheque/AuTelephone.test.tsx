@@ -385,7 +385,7 @@ describe('dans l’app, sur les toiles de l’appareil', () => {
       await avecUneToile()
       await montrer()
       const carte = await vi.waitFor(() => hote.querySelector('.biblio-bienvenue')!)
-      expect(carte.querySelector('h2')!.textContent).toBe('Bienvenue dans Notak')
+      expect(carte.querySelector('h2')!.textContent).toBe('Bienvenue dans Tabula')
       expect(carte.querySelectorAll('li')).toHaveLength(3)
       expect(carte.textContent).toContain('touchez-en une pour l’ouvrir')
       act(() => carte.querySelector<HTMLButtonElement>('.biblio-bienvenue-fermer')!.click())

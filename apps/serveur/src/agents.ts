@@ -145,7 +145,7 @@ export function creerPorte(d: DependancesPorte) {
     const droits = await d.droitsSur(u, tableau)
     if (!droits) throw introuvable
     if (d.verrouille(u, tableau)) {
-      throw new ErreurPorte(423, 'verrouille', 'Ce tableau est protégé par un mot de passe que la personne n’a pas encore saisi : elle doit l’ouvrir elle-même dans Notak.')
+      throw new ErreurPorte(423, 'verrouille', 'Ce tableau est protégé par un mot de passe que la personne n’a pas encore saisi : elle doit l’ouvrir elle-même dans Tabula.')
     }
     if (ecrire && !permis(droits, null, 'ecriture')) {
       throw new ErreurPorte(
@@ -285,7 +285,7 @@ export function creerPorte(d: DependancesPorte) {
       const f = a.fiche as { cle: string; titre?: string }
       const etat = await d.fiche(u, f.cle)
       if (etat.etat === 'present') parent = etat.tableau!
-      else if (etat.etat === 'corbeille') throw new ErreurPorte(422, 'impossible', `Le dossier de la fiche ${f.cle} est à la corbeille : la personne doit le remettre dans Notak (ou depuis la fiche).`)
+      else if (etat.etat === 'corbeille') throw new ErreurPorte(422, 'impossible', `Le dossier de la fiche ${f.cle} est à la corbeille : la personne doit le remettre dans Tabula (ou depuis la fiche).`)
       else if (etat.etat === 'inaccessible') throw new ErreurPorte(403, 'lecture_seule', `Le dossier de la fiche ${f.cle} existe, mais la personne n’y a pas accès.`)
       else if (!f.titre?.trim()) throw new ErreurPorte(404, 'tableau_introuvable', `La fiche ${f.cle} n’a pas encore de dossier : redemande avec fiche.titre (le nom de la fiche) pour le créer.`)
       else {

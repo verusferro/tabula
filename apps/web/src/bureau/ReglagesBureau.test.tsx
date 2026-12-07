@@ -57,10 +57,10 @@ describe('les réglages de l’app de bureau, sur la page des toiles d’ici', (
   it('sans serveur mémorisé : où Notak s’ouvre, et de quoi se connecter', async () => {
     await monter()
     expect(hote.querySelector('h3')?.textContent).toBe('Serveur')
-    expect(hote.textContent).toContain('Notak s’ouvre sur les toiles de cet ordinateur.')
+    expect(hote.textContent).toContain('Tabula s’ouvre sur les toiles de cet ordinateur.')
     // Un seul lieu possible : pas de choix à faire.
     expect(choix()).toEqual([])
-    expect(bouton('Se connecter à un serveur Notak…')).toBeTruthy()
+    expect(bouton('Se connecter à un serveur Tabula…')).toBeTruthy()
     expect([...hote.querySelectorAll('button')].some((b) => b.textContent?.startsWith('Revenir sur'))).toBe(false)
     expect(bouton('Changer de serveur…')).toBeUndefined()
   })
@@ -72,7 +72,7 @@ describe('les réglages de l’app de bureau, sur la page des toiles d’ici', (
       coque.acces = () => acces({ serveur: SERVEUR, ouvrir })
     }
     await monter()
-    expect(hote.querySelector('legend')?.textContent).toBe('Au démarrage, Notak s’ouvre :')
+    expect(hote.querySelector('legend')?.textContent).toBe('Au démarrage, Tabula s’ouvre :')
     expect(choix().map((c) => [c.parentElement!.textContent, c.checked, c.disabled])).toEqual([
       ['sur cet ordinateur', true, false],
       ['sur notak.exemple.fr', false, false],
@@ -101,7 +101,7 @@ describe('les réglages de l’app de bureau, sur la page des toiles d’ici', (
     // Pris : un second geste ne part pas, ni la fenêtre d'accès (qui relirait les réglages en s'ouvrant).
     const lectures = appelsDe('acces').length
     await act(async () => revenir.click())
-    await act(async () => bouton('Se connecter à un serveur Notak…')!.click())
+    await act(async () => bouton('Se connecter à un serveur Tabula…')!.click())
     expect(appelsDe('joindre_serveur')).toHaveLength(1)
     expect(appelsDe('acces')).toHaveLength(lectures)
   })
@@ -122,7 +122,7 @@ describe('les réglages de l’app de bureau, sur la page des toiles d’ici', (
   it('« Se connecter à un serveur… » ouvre la fenêtre d’accès', async () => {
     await act(async () => racine.render(<><ReglagesBureau /><DialogueAcces /></>))
     expect(document.querySelector('dialog')).toBeNull()
-    await act(async () => bouton('Se connecter à un serveur Notak…')!.click())
+    await act(async () => bouton('Se connecter à un serveur Tabula…')!.click())
     expect(document.querySelector<HTMLDialogElement>('dialog')?.open).toBe(true)
   })
 
@@ -152,13 +152,13 @@ describe('les réglages de l’app de bureau, sur la page d’un serveur', () =>
   it('dit la version du serveur à côté de celle de l’app : l’une se met à jour seule, l’autre non', async () => {
     await monter()
     expect(fetch).toHaveBeenCalledWith('/api/sante', expect.objectContaining({ cache: 'no-store' }))
-    expect(hote.textContent).toContain('Ce serveur : Notak 1.4.0. Cette app : Notak 0.3.0.')
+    expect(hote.textContent).toContain('Ce serveur : Tabula 1.4.0. Cette app : Tabula 0.3.0.')
   })
 
   it('un serveur qui ne dit pas sa version : rien d’inventé', async () => {
     sante = async () => new Response('non', { status: 500 })
     await monter()
-    expect(hote.textContent).not.toContain('Ce serveur : Notak')
+    expect(hote.textContent).not.toContain('Ce serveur : Tabula')
   })
 
   it('dit sur quel serveur on est et où Notak s’ouvre, sans le changer d’ici ; propose d’en changer ou de rentrer', async () => {
@@ -172,7 +172,7 @@ describe('les réglages de l’app de bureau, sur la page d’un serveur', () =>
     expect(document.getElementById(groupe.getAttribute('aria-describedby')!)?.textContent).toBe('Ce choix se règle depuis les toiles de cet ordinateur.')
     expect(bouton('Changer de serveur…')).toBeTruthy()
     expect(bouton('Toiles de cet ordinateur')).toBeTruthy()
-    expect(bouton('Se connecter à un serveur Notak…')).toBeUndefined()
+    expect(bouton('Se connecter à un serveur Tabula…')).toBeUndefined()
   })
 
   it('« Changer de serveur… » ramène à l’écran d’accès, en le disant ; un seul geste à la fois', async () => {

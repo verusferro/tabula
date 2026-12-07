@@ -1,8 +1,8 @@
 {
-  "name": "Notak",
-  "short_name": "Notak",
-  "description": "Des toiles libres pour poser vos idées : notes, images, liens, listes.",
-  "lang": "fr",
+  "name": "Tabula",
+  "short_name": "Tabula",
+  "description": "Visual boards for game design docs and creative planning: notes, images, links, lists.",
+  "lang": "en",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -17,9 +17,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Note rapide",
-      "short_name": "Note rapide",
-      "description": "Jeter une idée dans les non triés",
+      "name": "Quick note",
+      "short_name": "Quick note",
+      "description": "Drop an idea into Unsorted",
       "url": "/rapide",
       "icons": [{ "src": "/icones/eclat/192.png", "sizes": "192x192", "type": "image/png" }]
     }

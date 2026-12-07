@@ -51,8 +51,8 @@ describe('« Travailler à plusieurs », dans « Où sont mes toiles ? » de l�
     await monter()
     expect(document.querySelector('h3')?.textContent).toBe('Travailler à plusieurs, en temps réel')
     expect(document.body.textContent).toContain('Vos toiles de cet ordinateur restent ici ; celles du serveur restent sur le serveur.')
-    expect(bouton('Se connecter à un serveur Notak…')).toBeTruthy()
-    expect([...document.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Se connecter à un serveur Notak…'])
+    expect(bouton('Se connecter à un serveur Tabula…')).toBeTruthy()
+    expect([...document.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Se connecter à un serveur Tabula…'])
     const guide = [...document.querySelectorAll('a')].find((a) => a.href.includes('AUTO-HEBERGER'))!
     expect(guide.target).toBe('_blank')
     expect(guide.rel).toContain('noopener')
@@ -60,7 +60,7 @@ describe('« Travailler à plusieurs », dans « Où sont mes toiles ? » de l�
 
   it('« Se connecter… » referme le panneau et ouvre la fenêtre d’accès', async () => {
     const fermer = await monter()
-    await act(async () => bouton('Se connecter à un serveur Notak…')!.click())
+    await act(async () => bouton('Se connecter à un serveur Tabula…')!.click())
     expect(fermer).toHaveBeenCalledOnce()
     expect(document.querySelector<HTMLDialogElement>('dialog')?.open).toBe(true)
   })
@@ -136,7 +136,7 @@ describe('« Travailler à plusieurs », dans « Où sont mes toiles ? » de l�
       await monter()
       await act(async () => bouton('Copier mes toiles sur notak.exemple.fr')!.click())
       await act(async () => void vi.advanceTimersByTimeAsync(400))
-      expect(document.querySelector('[role="alert"]')?.textContent).toBe('Trop de fichiers attendent déjà d’être ouverts dans Notak. Redémarrez l’app, puis réessayez.')
+      expect(document.querySelector('[role="alert"]')?.textContent).toBe('Trop de fichiers attendent déjà d’être ouverts dans Tabula. Redémarrez l’app, puis réessayez.')
       expect(appelsDe('joindre_serveur')).toHaveLength(0)
     })
 

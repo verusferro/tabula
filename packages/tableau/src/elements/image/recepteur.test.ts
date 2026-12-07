@@ -95,7 +95,7 @@ describe('recevoirImages', () => {
     const photoHeic = fichier(heic(), 'IMG_0009.HEIC', 'image/heic')
     const ops = (await recevoirImages(recus(photoHeic, bonne, illisible), { x: 0, y: 0 }, ctx))!
     expect(crees(ops).map((e) => e.contenu.largeurOrigine)).toEqual([800])
-    expect(avis.annonces).toEqual(['2 images n’ont pas été prises. « IMG_0009.HEIC » est une photo HEIC, que ce navigateur ne sait pas lire : posez-la depuis Safari ou l’app Notak, qui la convertissent, ou enregistrez-la en JPEG.'])
+    expect(avis.annonces).toEqual(['2 images n’ont pas été prises. « IMG_0009.HEIC » est une photo HEIC, que ce navigateur ne sait pas lire : posez-la depuis Safari ou l’app Tabula, qui la convertissent, ou enregistrez-la en JPEG.'])
     await vi.waitFor(() => expect(envoyes).toEqual(['bonne.jpg']))
   })
 

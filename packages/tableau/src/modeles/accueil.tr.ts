@@ -4,10 +4,10 @@ import type { ModeleTableau } from './construire'
 export const ACCUEIL_TR: ModeleTableau = {
   id: 'accueil',
   titre: 'Ana pano',
-  resume: 'Notak’ın hareketleri, doğrudan tuval üzerinde anlatılır.',
+  resume: 'Tabula’nın hareketleri, doğrudan tuval üzerinde anlatılır.',
   couleur: 'bleu',
   elements: [
-    { genre: 'titre', texte: 'Notak’a hoş geldiniz', x: 44, y: 0 },
+    { genre: 'titre', texte: 'Tabula’ya hoş geldiniz', x: 44, y: 0 },
     {
       genre: 'note',
       texte:

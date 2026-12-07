@@ -76,7 +76,7 @@ function Contenu({ jeton }: { jeton: string }) {
   useEffect(() => {
     if (titre === null) return
     const avant = document.title
-    document.title = `${titre || t('commun.sansTitre')} · Notak`
+    document.title = `${titre || t('commun.sansTitre')} · Tabula`
     return () => {
       document.title = avant
     }
@@ -99,7 +99,7 @@ function Contenu({ jeton }: { jeton: string }) {
       <main className="connexion" data-tauri-drag-region>
         <div className="connexion-carte">
           <Marque />
-          <h1>Notak</h1>
+          <h1>Tabula</h1>
           <p className="connexion-aide">{message}</p>
         </div>
       </main>
@@ -197,7 +197,7 @@ function Lecture({ jeton, initial, relire }: { jeton: string; initial: TableauPu
           }}
         />
         <a className="notak-ilot public-ouvrir" href="/">
-          Notak
+          Tabula
         </a>
       </header>
       {refus && (
@@ -304,7 +304,7 @@ function MotDePasseRequis({ jeton, surOuverture }: { jeton: string; surOuverture
     <main className="connexion" data-tauri-drag-region>
       <form className="connexion-carte" onSubmit={valider} noValidate>
         <Marque />
-        <h1>Notak</h1>
+        <h1>Tabula</h1>
         <p className="connexion-aide">{t('publique.protege')}</p>
         <label>
           {t('connexion.mdp')}

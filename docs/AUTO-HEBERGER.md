@@ -487,7 +487,7 @@ docker compose up -d
 
 L'outil dit combien de documents et de fichiers il a chiffrés. « 0 document(s) et 0 fichier(s) » sur un serveur qui a
 des tableaux veut dire qu'il n'a pas ouvert le bon dossier. Ce qui reste en clair et le refus de démarrer sur une clé
-fausse sont décrits dans le [README](../README.fr.md), section « Le chiffrement au repos ».
+fausse sont décrits dans le [README de Notak](https://github.com/Anonym0os/notak/blob/main/README.fr.md), section « Le chiffrement au repos ».
 
 ## Sauvegarder
 
@@ -623,7 +623,7 @@ L'app de bureau (Mac, Windows, Linux) s'ouvre sur les toiles de l'ordinateur, sa
 connecter au vôtre : elle ouvre alors ses pages dans sa fenêtre, avec les comptes, le partage et le travail à plusieurs
 en direct, comme dans un navigateur. Elle se télécharge sur la
 [page des versions](https://github.com/Anonym0os/notak/releases/latest) ; le fichier à prendre pour chaque système, et
-ce que demande le premier lancement : [README](../README.fr.md#installer-lapp-de-bureau), « Installer l'app de bureau ».
+ce que demande le premier lancement : [README de Notak](https://github.com/Anonym0os/notak/blob/main/README.fr.md#installer-lapp-de-bureau), « Installer l'app de bureau ».
 
 - **L'écran « Se connecter à un serveur Notak »** demande l'adresse du serveur, celle de `NOTAK_ORIGINE`. On y arrive
   par le bandeau du premier lancement (« Vous avez un serveur Notak ? »), par « Se connecter à un serveur Notak… »

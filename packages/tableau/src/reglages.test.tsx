@@ -72,8 +72,8 @@ describe('les rubriques', () => {
     expect(lien('Apparence')?.getAttribute('aria-current')).toBe('page')
     const rubriques = [...hote.querySelectorAll('.notak-rg-lien > span:first-of-type')].map((s) => s.textContent)
     expect(rubriques).toEqual(['Général', 'Apparence', 'Toile', 'Raccourcis clavier'])
-    expect([...hote.querySelectorAll('.notak-rg-groupe')].map((g) => g.textContent)).toEqual(['Notak'])
-    expect(hote.textContent).toContain(`Notak ${VERSION_NOTAK}`)
+    expect([...hote.querySelectorAll('.notak-rg-groupe')].map((g) => g.textContent)).toEqual(['Tabula'])
+    expect(hote.textContent).toContain(`Tabula ${VERSION_NOTAK}`)
   })
 
   it('une rubrique sans ligne n’existe pas ; lui donner une ligne suffit à la montrer', () => {

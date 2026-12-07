@@ -102,7 +102,7 @@ export function PageInvitation({ jeton, moi }: { jeton: string; moi: Moi }) {
       <main className="connexion" data-tauri-drag-region>
         <div className="connexion-carte">
           <Marque />
-          <h1>Notak</h1>
+          <h1>Tabula</h1>
           <ApercuInvitation invitation={invitation} />
           {invitation && !plusRien && (
             <>

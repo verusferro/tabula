@@ -109,11 +109,11 @@ describe('les copies remises à l’app depuis le système', () => {
     expect(d.open).toBe(true)
     expect(d.getAttribute('aria-labelledby')).toBe('ouverts-titre')
     expect(d.querySelector('h2')?.textContent).toBe('« Plan.notak »')
-    expect(d.textContent).toContain('Copie Notak de 2 ko')
+    expect(d.textContent).toContain('Copie Tabula de 2 ko')
     expect(d.textContent).toContain('localhost:3000')
     expect([...d.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Importer sur localhost:3000', 'Ouvrir sur cet ordinateur', 'Plus tard'])
     // Ouvrir sur cet ordinateur est un coup d'œil : le démarrage de Notak ne change pas, et la note ne promet pas le contraire.
-    expect(d.textContent).toContain('Pour cette fois seulement : le démarrage de Notak ne change pas.')
+    expect(d.textContent).toContain('Pour cette fois seulement : le démarrage de Tabula ne change pas.')
     expect(d.textContent).not.toContain('désormais')
     // Rien n'a encore été lu : la copie reste en file tant qu'on n'a pas choisi.
     expect(m.lireFichierOuvert).not.toHaveBeenCalled()
@@ -185,11 +185,11 @@ describe('les copies remises à l’app depuis le système', () => {
 
   it('un fichier qui n’en est pas un, venu d’une version plus récente, abîmé, trop lourd, ou illisible : chacun ses mots', async () => {
     const cas: [unknown, string][] = [
-      [new ErreurNotak('pas un fichier Notak'), 'Ce fichier n’est pas un fichier Notak.'],
-      [new ErreurNotak('fichier Notak d’une version plus récente'), 'Ce fichier vient d’une version plus récente de Notak'],
+      [new ErreurNotak('pas un fichier Notak'), 'Ce fichier n’est pas un fichier Tabula.'],
+      [new ErreurNotak('fichier Tabula d’une version plus récente'), 'Ce fichier vient d’une version plus récente de Tabula'],
       // Une copie valide mais endommagée, ou démesurée une fois dépliée, n'est pas « pas un fichier Notak » : on dit quoi faire.
-      [new ErreurNotak('fichier Notak abîmé'), 'Cette copie est abîmée : elle ne peut pas s’ouvrir. Essayez une autre sauvegarde.'],
-      [new ErreurNotak('fichier Notak trop gros une fois décompressé'), 'Cette copie est trop volumineuse pour s’ouvrir. Refaites-en une plus légère.'],
+      [new ErreurNotak('fichier Tabula abîmé'), 'Cette copie est abîmée : elle ne peut pas s’ouvrir. Essayez une autre sauvegarde.'],
+      [new ErreurNotak('fichier Tabula trop gros une fois décompressé'), 'Cette copie est trop volumineuse pour s’ouvrir. Refaites-en une plus légère.'],
       [{ code: 'illisible' }, 'Cette copie n’a pas pu être lue.'],
       [{ code: 'introuvable' }, 'Cette copie n’a pas pu être lue.'],
       [new Error('disque plein'), 'Import impossible'],

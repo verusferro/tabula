@@ -313,7 +313,7 @@ describe("l'application web servie par le serveur", () => {
   beforeAll(async () => {
     racine = mkdtempSync(join(tmpdir(), 'notak-web-'))
     mkdirSync(join(racine, 'assets'))
-    writeFileSync(join(racine, 'index.html'), '<!doctype html><title>Notak</title>')
+    writeFileSync(join(racine, 'index.html'), '<!doctype html><title>Tabula</title>')
     writeFileSync(join(racine, 'assets', 'app.js'), 'console.log(1)')
     writeFileSync(join(racine, 'sw.js'), 'self.addEventListener("fetch", () => {})')
     web = await demarrer({ port: 0, dossier: join(racine, 'donnees'), dossierWeb: racine, secret: SECRET, openfga: openfgaEssai() })
@@ -329,7 +329,7 @@ describe("l'application web servie par le serveur", () => {
     for (const chemin of ['/', '/t/abcdefgh', '/p/abcdefghijklmnopqrstuv']) {
       const r = await fetch(adresse + chemin)
       expect(r.status).toBe(200)
-      expect(await r.text()).toContain('<title>Notak</title>')
+      expect(await r.text()).toContain('<title>Tabula</title>')
     }
     const api = await fetch(`${adresse}/api/inexistant`)
     expect(api.status).toBe(404)
@@ -364,7 +364,7 @@ describe("l'application web servie par le serveur", () => {
     expect(r.status).toBe(404)
     expect(r.headers.get('content-type')).not.toContain('text/html')
     expect(r.headers.get('cache-control')).toBe('no-store')
-    expect(await r.text()).not.toContain('<title>Notak</title>')
+    expect(await r.text()).not.toContain('<title>Tabula</title>')
   })
 
   it('un partage reçu sans service worker revient à l’accueil au lieu d’une erreur', async () => {

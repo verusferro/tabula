@@ -1,29 +1,29 @@
 {
   "ext_name": {
-    "message": "Notak Clipper",
+    "message": "Tabula Clipper",
     "description": "Uzantının adı."
   },
   "ext_description": {
-    "message": "Görselleri, metinleri ve bağlantıları kendi barındırdığınız Notak panosuna kaydedin.",
+    "message": "Görselleri, metinleri ve bağlantıları kendi barındırdığınız Tabula panosuna kaydedin.",
     "description": "Uzantı açıklaması."
   },
   "action_title": {
-    "message": "Notak’a kaydet"
+    "message": "Tabula’ya kaydet"
   },
   "command_save_page": {
     "message": "Sayfayı son panoya kaydet"
   },
   "menu_image": {
-    "message": "Görseli Notak’a kaydet"
+    "message": "Görseli Tabula’ya kaydet"
   },
   "menu_selection": {
-    "message": "Seçimi Notak’a kaydet"
+    "message": "Seçimi Tabula’ya kaydet"
   },
   "menu_link": {
-    "message": "Bağlantıyı Notak’a kaydet"
+    "message": "Bağlantıyı Tabula’ya kaydet"
   },
   "menu_page": {
-    "message": "Sayfayı Notak’a kaydet"
+    "message": "Sayfayı Tabula’ya kaydet"
   },
   "menu_image_to": {
     "message": "Görseli şuraya kaydet…"
@@ -64,13 +64,13 @@
   "section_boards": { "message": "Panolar" },
   "page_not_web": { "message": "Bu sayfa kaydedilemez." },
   "connect_intro": {
-    "message": "Ayarlar’da oluşturduğunuz kişisel belirteç ile uzantıyı Notak sunucunuza bağlayın."
+    "message": "Ayarlar’da oluşturduğunuz kişisel belirteç ile uzantıyı Tabula sunucunuza bağlayın."
   },
   "connect_server_help": {
-    "message": "Notak sunucunuzun adresi, örn. https://note.example.com."
+    "message": "Tabula sunucunuzun adresi, örn. https://note.example.com."
   },
   "connect_token_help": {
-    "message": "Notak Ayarlar bölümünden kişisel bir belirteç (nk_…) oluşturun."
+    "message": "Tabula Ayarlar bölümünden kişisel bir belirteç (nk_…) oluşturun."
   },
   "connected_to": { "message": "Bağlı sunucu" },
   "help_title": { "message": "Nasıl kullanılır" },
@@ -94,7 +94,7 @@
       "seconds": { "content": "$1", "example": "30" }
     }
   },
-  "error_invalid_server": { "message": "Geçerli bir Notak sunucu adresi girin (https://…)." },
+  "error_invalid_server": { "message": "Geçerli bir Tabula sunucu adresi girin (https://…)." },
   "error_permission_denied": { "message": "Sunucuyla iletişim izni olmadan uzantı çalışamaz." },
   "error_bad_request": { "message": "Bu içerik kaydedilemez." },
   "error_server": { "message": "Sunucuda bir hata oluştu: tekrar deneyin." },

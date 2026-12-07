@@ -134,7 +134,7 @@ describe('la page /relier', () => {
     routes[`GET ${CHEMIN}`] = () => json({ etat: 'corbeille', tableau: 'd42', titre: 'Dupont SARL', source: 'Mon CRM', dossier: 'Clients' })
     await monter()
     expect(titre()).toBe('Ce dossier est à la corbeille')
-    expect(hote.textContent).toContain('« Dupont SARL » a été mis à la corbeille de Notak.')
+    expect(hote.textContent).toContain('« Dupont SARL » a été mis à la corbeille de Tabula.')
     expect(bouton(/Créer/)).toBeUndefined()
     routes[`POST ${CHEMIN}/remettre`] = () => json({ etat: 'present', tableau: 'd42', titre: 'Dupont SARL', source: 'Mon CRM', dossier: 'Clients' })
     await act(async () => bouton(/Le remettre/)!.click())
@@ -152,7 +152,7 @@ describe('la page /relier', () => {
   it('un outil que le serveur ne connaît pas, ou une adresse incomplète', async () => {
     routes[`GET ${CHEMIN}`] = () => json({ erreur: 'source inconnue', code: 'source_inconnue' }, 404)
     await monter()
-    expect(hote.querySelector('[role=alert]')?.textContent).toBe('Ce serveur Notak ne connaît pas l’outil d’où vient ce lien.')
+    expect(hote.querySelector('[role=alert]')?.textContent).toBe('Ce serveur Tabula ne connaît pas l’outil d’où vient ce lien.')
 
     act(() => racine.unmount())
     racine = createRoot(hote)

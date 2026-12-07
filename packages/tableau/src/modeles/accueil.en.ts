@@ -4,10 +4,10 @@ import type { ModeleTableau } from './construire'
 export const ACCUEIL_EN: ModeleTableau = {
   id: 'accueil',
   titre: 'Home',
-  resume: 'Notak’s gestures, explained right on the canvas.',
+  resume: 'Tabula’s gestures, explained right on the canvas.',
   couleur: 'bleu',
   elements: [
-    { genre: 'titre', texte: 'Welcome to Notak', x: 44, y: 0 },
+    { genre: 'titre', texte: 'Welcome to Tabula', x: 44, y: 0 },
     {
       genre: 'note',
       texte:

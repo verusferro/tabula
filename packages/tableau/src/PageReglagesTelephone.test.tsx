@@ -125,7 +125,7 @@ describe('les réglages sur un téléphone', () => {
       act(() => carte.click())
       expect(document.querySelector('.notak-rgt-rubrique .notak-rgt-barre-titre')!.textContent).toBe('Compte')
       expect(document.querySelector('.notak-rgt-rubrique .essai-serveur')).not.toBeNull()
-      expect([...document.querySelectorAll('.notak-rgt-rubrique .notak-rgt-entete')].map((h) => h.textContent)).toEqual(['Serveur Notak', 'Photo', 'Couleur du compte'])
+      expect([...document.querySelectorAll('.notak-rgt-rubrique .notak-rgt-entete')].map((h) => h.textContent)).toEqual(['Serveur Tabula', 'Photo', 'Couleur du compte'])
       const rubrique = document.querySelector<HTMLElement>('.notak-rgt-rubrique')!
       const motDePasse = rubrique.querySelector<HTMLButtonElement>('.essai-serveur button')!
       act(() => motDePasse.click())

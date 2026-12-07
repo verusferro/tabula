@@ -272,11 +272,11 @@ export function creerApercus(s: SourceApercus) {
   })
   const toileGenerique = (h: string): Apercu => ({
     titrePage: s.nom,
-    titre: 'Une toile Notak',
-    description: 'Ouvrez le lien pour la voir sur Notak. Son contenu est réservé aux personnes qui y ont accès.',
-    alt: 'Une toile Notak, dont le contenu est réservé aux personnes qui y ont accès.',
+    titre: 'Une toile Tabula',
+    description: 'Ouvrez le lien pour la voir sur Tabula. Son contenu est réservé aux personnes qui y ont accès.',
+    alt: 'Une toile Tabula, dont le contenu est réservé aux personnes qui y ont accès.',
     image: 'toile',
-    carte: { genre: 'toile', nom: s.nom, hote: h, titre: 'Une toile Notak', description: 'Ouvrez le lien pour la voir. Son contenu est réservé aux personnes qui y ont accès.', pastille: 'Accès réservé' },
+    carte: { genre: 'toile', nom: s.nom, hote: h, titre: 'Une toile Tabula', description: 'Ouvrez le lien pour la voir. Son contenu est réservé aux personnes qui y ont accès.', pastille: 'Accès réservé' },
     photos: [],
     secret: false,
     indexable: false,
@@ -285,22 +285,22 @@ export function creerApercus(s: SourceApercus) {
   // la même image et les mêmes mots : l'aperçu ne trahit pas lequel c'est.
   const lienGenerique = (h: string): Apercu => ({
     titrePage: s.nom,
-    titre: 'Une toile Notak',
-    description: 'Une toile partagée sur Notak. Ouvrez le lien pour la voir.',
-    alt: 'Une toile partagée sur Notak.',
+    titre: 'Une toile Tabula',
+    description: 'Une toile partagée sur Tabula. Ouvrez le lien pour la voir.',
+    alt: 'Une toile partagée sur Tabula.',
     image: 'lien',
-    carte: { genre: 'toile', nom: s.nom, hote: h, titre: 'Une toile Notak', description: 'Une toile partagée sur Notak. Ouvrez le lien pour la voir.', pastille: 'Lien de partage' },
+    carte: { genre: 'toile', nom: s.nom, hote: h, titre: 'Une toile Tabula', description: 'Une toile partagée sur Tabula. Ouvrez le lien pour la voir.', pastille: 'Lien de partage' },
     photos: [],
     secret: true,
     indexable: false,
   })
   const invitation = (h: string): Apercu => ({
     titrePage: `Invitation · ${s.nom}`,
-    titre: 'On vous invite sur une toile Notak',
+    titre: 'On vous invite sur une toile Tabula',
     description: 'Ouvrez le lien pour découvrir l’invitation et rejoindre la toile.',
-    alt: 'Une invitation à rejoindre une toile Notak.',
+    alt: 'Une invitation à rejoindre une toile Tabula.',
     image: 'invitation',
-    carte: { genre: 'invitation', nom: s.nom, hote: h, titre: 'On vous invite sur une toile', description: 'Ouvrez le lien pour découvrir l’invitation et rejoindre la toile sur Notak.', pastille: 'Invitation' },
+    carte: { genre: 'invitation', nom: s.nom, hote: h, titre: 'On vous invite sur une toile', description: 'Ouvrez le lien pour découvrir l’invitation et rejoindre la toile sur Tabula.', pastille: 'Invitation' },
     photos: [],
     secret: true,
     indexable: false,
@@ -320,10 +320,10 @@ export function creerApercus(s: SourceApercus) {
       return {
         titrePage: s.nom,
         titre: nomToile,
-        description: 'Une toile partagée sur Notak. Son contenu est réservé aux personnes qui y ont accès.',
-        alt: `« ${nomToile} », une toile Notak dont le contenu est réservé aux personnes qui y ont accès.`,
+        description: 'Une toile partagée sur Tabula. Son contenu est réservé aux personnes qui y ont accès.',
+        alt: `« ${nomToile} », une toile Tabula dont le contenu est réservé aux personnes qui y ont accès.`,
         image: chemin,
-        carte: { genre: 'toile', nom: s.nom, hote: h, titre: nomToile, description: 'Une toile partagée sur Notak, réservée aux personnes qui y ont accès.', pastille: 'Accès réservé' },
+        carte: { genre: 'toile', nom: s.nom, hote: h, titre: nomToile, description: 'Une toile partagée sur Tabula, réservée aux personnes qui y ont accès.', pastille: 'Accès réservé' },
         photos: [],
         secret: false,
         indexable: false,
@@ -333,14 +333,14 @@ export function creerApercus(s: SourceApercus) {
     const e = s.lire(tableau).elements.find((x) => x.id === element && x.corbeille === undefined)
     if (!e) return toileGenerique(h)
     const nom = nomDeLElement(e)
-    const dans = nomToile ? `Dans « ${nomToile} », une toile partagée sur Notak.` : 'Sur une toile partagée sur Notak.'
+    const dans = nomToile ? `Dans « ${nomToile} », une toile partagée sur Tabula.` : 'Sur une toile partagée sur Tabula.'
     return {
       titrePage: s.nom,
       titre: nom,
       description: `${dans} Son contenu est réservé aux personnes qui y ont accès.`,
-      alt: `« ${nom} »${nomToile ? `, dans la toile « ${nomToile} »` : ''}, sur Notak. Son contenu est réservé aux personnes qui y ont accès.`,
+      alt: `« ${nom} »${nomToile ? `, dans la toile « ${nomToile} »` : ''}, sur Tabula. Son contenu est réservé aux personnes qui y ont accès.`,
       image: chemin,
-      carte: { genre: 'toile', nom: s.nom, hote: h, titre: nom, description: nomToile ? `Dans « ${nomToile} »` : 'Sur une toile Notak', pastille: 'Accès réservé' },
+      carte: { genre: 'toile', nom: s.nom, hote: h, titre: nom, description: nomToile ? `Dans « ${nomToile} »` : 'Sur une toile Tabula', pastille: 'Accès réservé' },
       photos: [],
       secret: false,
       indexable: false,
@@ -363,7 +363,7 @@ export function creerApercus(s: SourceApercus) {
     const resume = resumesDuTableau({ titre: vue.titre, elements: vue.elements })[0]
     const boites = resume?.genre === 'toile' ? resume.boites : []
     const niveau = l.niveau === 'commentaire' ? 'Commentaires ouverts' : 'Lecture seule'
-    const description = extrait || (total ? `Une toile partagée sur Notak : ${phrase}.` : 'Une toile partagée sur Notak.')
+    const description = extrait || (total ? `Une toile partagée sur Tabula : ${phrase}.` : 'Une toile partagée sur Tabula.')
     return {
       titrePage: `${titre} · ${s.nom}`,
       titre,
@@ -375,7 +375,7 @@ export function creerApercus(s: SourceApercus) {
         nom: s.nom,
         hote: h,
         titre,
-        description: extrait || (total ? `Une toile partagée sur Notak : ${phrase}.` : 'Une toile partagée sur Notak, encore vide.'),
+        description: extrait || (total ? `Une toile partagée sur Tabula : ${phrase}.` : 'Une toile partagée sur Tabula, encore vide.'),
         pastille: total ? `${niveau} · ${pluriel(total, 'élément', 'éléments')}` : niveau,
         ...(vue.couleur ? { couleur: vue.couleur } : {}),
         boites,

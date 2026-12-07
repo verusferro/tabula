@@ -51,7 +51,7 @@ describe('le menu du compte', () => {
     expect(lignes()).toEqual([
       'BibliothèqueToiles, pages, cartes mentales⌥⌘O',
       'Espaces d’équipeMembres, rôles, SSO',
-      'Envoyer vers NotakiPhone, favori',
+      'Envoyer vers TabulaiPhone, favori',
       'AideRaccourcis clavier',
       'Se déconnecter',
     ])

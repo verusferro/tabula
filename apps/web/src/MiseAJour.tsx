@@ -328,7 +328,7 @@ export function SectionMiseAJour() {
   const auto = rechercheAuto()
   // Sur la page d'un serveur, la case dit ce qui vaut sans pouvoir le changer.
   const surServeur = estPageServeur()
-  const version = e.version ? `Notak ${e.version}` : 'Notak'
+  const version = e.version ? `Tabula ${e.version}` : 'Tabula'
   const ligne =
     e.phase === 'cherche'
       ? t('maj.cherche')

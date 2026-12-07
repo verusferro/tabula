@@ -76,9 +76,9 @@ describe('les balises de la page, selon son adresse', () => {
     expect(r.status).toBe(200)
     expect(r.headers.get('content-type')).toContain('text/html')
     expect(r.headers.get('x-robots-tag')).toBeNull()
-    expect(b.title).toBe('Notak')
-    expect(b['og:title']).toBe('Notak')
-    expect(b['og:site_name']).toBe('Notak')
+    expect(b.title).toBe('Tabula')
+    expect(b['og:title']).toBe('Tabula')
+    expect(b['og:site_name']).toBe('Tabula')
     expect(b['og:locale']).toBe('fr_FR')
     expect(b['og:type']).toBe('website')
     expect(b['og:url']).toBe(`${ORIGINE_ESSAI}/`)
@@ -98,7 +98,7 @@ describe('les balises de la page, selon son adresse', () => {
   it('une autre page de l’app reçoit aussi l’aperçu de Notak', async () => {
     const { r, b } = await page('/connexion')
     expect(r.status).toBe(200)
-    expect(b['og:title']).toBe('Notak')
+    expect(b['og:title']).toBe('Tabula')
   })
 
   it('une toile : son nom, jamais son contenu, et aucun moteur ne l’indexe', async () => {
@@ -106,11 +106,11 @@ describe('les balises de la page, selon son adresse', () => {
     expect(r.headers.get('x-robots-tag')).toBe('noindex')
     expect(r.headers.get('cache-control')).toBe('no-store')
     expect(b['og:title']).toBe('Carnet de voyage')
-    expect(b['og:description']).toBe('Une toile partagée sur Notak. Son contenu est réservé aux personnes qui y ont accès.')
+    expect(b['og:description']).toBe('Une toile partagée sur Tabula. Son contenu est réservé aux personnes qui y ont accès.')
     expect(b['og:image']).toMatch(/\/api\/apercu-lien\/t\/tableau-carnet\.png\?v=/)
     expect(b.robots).toBe('noindex')
     // L'onglet ne garde pas le nom d'une toile que l'app quitterait sans le changer.
-    expect(b.title).toBe('Notak')
+    expect(b.title).toBe('Tabula')
     for (const contenu of ['texte secret', 'Plan du séjour', 'Kyoto', 'Jour 1']) expect(html).not.toContain(contenu)
   })
 
@@ -128,7 +128,7 @@ describe('les balises de la page, selon son adresse', () => {
 
   it('une toile ou un élément qui n’existent pas, ou un élément jeté : l’aperçu générique, sans le nom de la toile', async () => {
     const generique = sansAdresse((await page('/t/tableau-inconnu')).b)
-    expect(generique['og:title']).toBe('Une toile Notak')
+    expect(generique['og:title']).toBe('Une toile Tabula')
     expect(generique['og:image']).toMatch(/\/api\/apercu-lien\/toile\.png\?v=/)
     for (const chemin of ['/t/tableau-carnet/e/inconnu', '/t/tableau-carnet/e/note-jetee', '/t/%E0%A4%A', '/t/tableau-carnet/e/%3Cb%3E']) {
       const { r, html, b } = await page(chemin)
@@ -141,7 +141,7 @@ describe('les balises de la page, selon son adresse', () => {
   it('une toile protégée par un mot de passe, et ce qu’elle contient, ne disent pas leur nom', async () => {
     for (const chemin of ['/t/tableau-coffre', '/t/tableau-fils']) {
       const { html, b } = await page(chemin)
-      expect(b['og:title'], chemin).toBe('Une toile Notak')
+      expect(b['og:title'], chemin).toBe('Une toile Tabula')
       expect(html, chemin).not.toMatch(/Coffre fort|Sous le coffre/)
     }
   })
@@ -152,7 +152,7 @@ describe('les balises de la page, selon son adresse', () => {
     expect(html).toContain('&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;')
     expect(b['og:title']).toBe('&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;')
     // Son image le dessine en tracés : aucun texte du titre n'entre dans le SVG.
-    const svg = svgDeLaCarte({ genre: 'toile', nom: 'Notak', hote: 'notak.essai', titre: PIEGE, description: PIEGE, pastille: PIEGE })
+    const svg = svgDeLaCarte({ genre: 'toile', nom: 'Tabula', hote: 'notak.essai', titre: PIEGE, description: PIEGE, pastille: PIEGE })
     expect(svg).not.toContain('script')
   })
 
@@ -160,7 +160,7 @@ describe('les balises de la page, selon son adresse', () => {
     const { r, b } = await page('/invitation')
     expect(r.headers.get('referrer-policy')).toBe('no-referrer')
     expect(r.headers.get('x-robots-tag')).toBe('noindex')
-    expect(b['og:title']).toBe('On vous invite sur une toile Notak')
+    expect(b['og:title']).toBe('On vous invite sur une toile Tabula')
     expect(b['og:image']).toMatch(/\/api\/apercu-lien\/invitation\.png\?v=/)
   })
 })
@@ -172,7 +172,7 @@ describe('le lien visiteur', () => {
     expect(r.headers.get('referrer-policy')).toBe('no-referrer')
     expect(r.headers.get('x-robots-tag')).toBe('noindex')
     expect(b.robots).toBe('noindex')
-    expect(b.title).toBe('Carnet de voyage · Notak')
+    expect(b.title).toBe('Carnet de voyage · Tabula')
     expect(b['og:title']).toBe('Carnet de voyage')
     expect(b['og:description']).toBe('Le texte secret de la première note, à ne pas montrer sur /t/')
     expect(b['og:url']).toBe(`${ORIGINE_ESSAI}/p/${jeton}`)
@@ -198,7 +198,7 @@ describe('le lien visiteur', () => {
       vus.push(sansAdresse(b))
     }
     for (const v of vus) expect(v).toEqual(vus[0])
-    expect(vus[0]!['og:title']).toBe('Une toile Notak')
+    expect(vus[0]!['og:title']).toBe('Une toile Tabula')
   })
 })
 
@@ -358,7 +358,7 @@ describe('ce que dit l’adresse', () => {
   })
 
   it('pose les balises à la place du titre, ou avant la fin de l’en-tête', () => {
-    expect(injecter('<head><title>Notak</title></head>', '<title>X</title>')).toBe('<head><title>X</title></head>')
+    expect(injecter('<head><title>Tabula</title></head>', '<title>X</title>')).toBe('<head><title>X</title></head>')
     expect(injecter('<head></head>', '<title>$&</title>')).toContain('<title>$&</title>')
   })
 })

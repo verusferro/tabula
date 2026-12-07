@@ -70,7 +70,7 @@ describe('le bandeau d’une nouvelle version du serveur', () => {
     // Un repère nommé, pas une région `status` : elle serait relue en entier à chaque copie et à chaque ouverture des notes.
     expect(bandeau.getAttribute('role')).toBeNull()
     expect(bandeau.getAttribute('aria-label')).toBe('Mise à jour du serveur')
-    expect(bandeau.textContent).toContain('Notak 1.2.0 est disponible (ce serveur : 1.0.0).')
+    expect(bandeau.textContent).toContain('Tabula 1.2.0 est disponible (ce serveur : 1.0.0).')
     const lien = hote.querySelector<HTMLAnchorElement>('a')!
     expect(lien.textContent).toBe('Nouveautés')
     expect(lien.href).toBe('https://github.com/Anonym0os/notak/releases/tag/v1.2.0')
@@ -83,7 +83,7 @@ describe('le bandeau d’une nouvelle version du serveur', () => {
     const commande = hote.querySelector('.bandeau-admin-commande')!
     expect(commande.querySelector('code')?.textContent).toBe(COMMANDE_MISE_A_JOUR)
     // Elle est dite pour ce qu'elle est : l'installation avec l'image publiée et son compose.yaml, pas toutes les installations.
-    expect(commande.textContent).toContain('Si vous avez installé Notak avec l’image publiée et le compose.yaml, lancez ceci sur le serveur, dans le dossier de Notak (celui du compose.yaml)')
+    expect(commande.textContent).toContain('Si vous avez installé Tabula avec l’image publiée et le compose.yaml, lancez ceci sur le serveur, dans le dossier de Tabula (celui du compose.yaml)')
     // Pas seulement une infobulle : elle n'existe ni au tactile, ni au lecteur d'écran.
     expect(bouton(/Copier la commande/).hasAttribute('title')).toBe(false)
   })
@@ -213,7 +213,7 @@ describe('le bandeau d’une nouvelle version du serveur', () => {
     oublierMiseAJourServeur()
     await demonter()
     await monter(moi(true))
-    expect(hote.textContent).toContain('Notak 1.3.0 est disponible')
+    expect(hote.textContent).toContain('Tabula 1.3.0 est disponible')
   })
 
   it('« Plus tard » tient sept jours : le bandeau revient ensuite, pour la même version', async () => {
@@ -234,7 +234,7 @@ describe('le bandeau d’une nouvelle version du serveur', () => {
     await demonter()
     oublierMiseAJourServeur()
     await monter(moi(true))
-    expect(hote.textContent).toContain('Notak 1.2.0 est disponible')
+    expect(hote.textContent).toContain('Tabula 1.2.0 est disponible')
   })
 
   it('un « plus tard » abîmé ou d’avant l’échéance n’éteint rien : le bandeau revient', () => {

@@ -126,7 +126,7 @@ describe('le dialogue d’export du tableau', () => {
     expect(local.notak).toHaveBeenLastCalledWith('T1', { sousTableaux: false, fichiers: true })
     const appels = vi.mocked(local.notak).mock.calls.length
     await exporter()
-    expect(choisir).toHaveBeenCalledWith({ nom: 'Voyage.notak', extension: 'notak', type: 'application/x-notak', description: 'Notak' })
+    expect(choisir).toHaveBeenCalledWith({ nom: 'Voyage.notak', extension: 'notak', type: 'application/x-notak', description: 'Tabula' })
     // Rien n'est refait à l'export : on écrit ce qu'on a vu.
     expect(local.notak).toHaveBeenCalledTimes(appels)
     expect(ecrits).toHaveLength(1)
