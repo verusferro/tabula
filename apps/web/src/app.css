@@ -4328,6 +4328,13 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
   color: var(--notak-fond, #fff);
 }
 
+/* Grille / liste : des icônes seules, centrées (le 9 / 11 du dessus est fait pour une icône suivie d'un libellé). */
+.biblio-affichage .biblio-tri-choix {
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+}
+
 .biblio-recherche-champ {
   display: flex;
   align-items: center;
