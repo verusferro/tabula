@@ -253,7 +253,9 @@
 }
 
 .notak-barre-outils {
-  --notak-vignette-trait: #c9cdd3;
+  --notak-vignette-carte: #f3f5f8;
+  --notak-vignette-bord: rgb(27 37 54 / 0.16);
+  --notak-vignette-trait: #9ba3b0;
   --notak-vignette-accent: #4f6cf0;
 
   /* Un îlot vertical, décollé du bord comme ceux de la barre du haut (ilots.css), sous elle et à 16 px du bord, à la
