@@ -66,14 +66,16 @@
   cursor: default;
 }
 
-/* « Partager » est le bouton principal de la barre : plein et sombre, à côté des pastilles des présents. */
+/* « Partager » est le bouton principal de la barre : pilule pêche-baie autonome en solo, ou dans l'îlot avec les présents. */
 .notak-ilot-partage {
   gap: 6px;
   padding-left: 6px;
 }
 
 .notak-ilot-partage:not(:has(.notak-av)) {
-  padding-left: 3px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 /* Personne d'autre là, et rien à partager (l'édition locale) : pas d'îlot vide. */
@@ -82,13 +84,47 @@
 }
 
 .notak-ilot-partage .partage > .bouton {
-  padding: 0 12px 0 10px;
-  background: var(--notak-ilot-plein, var(--notak-texte, #323b4a));
-  color: var(--notak-ilot-encre, var(--notak-carte, #fff));
+  padding: 0 14px 0 11px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #b84b36 0%, #b83553 100%);
+  box-shadow: 0 4px 14px -4px rgb(184 53 83 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  color: #fff;
+  font-weight: 600;
+  transition:
+    transform 240ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    box-shadow 220ms ease,
+    filter 160ms ease;
+}
+
+.notak-ilot-partage:not(:has(.notak-av)) .partage > .bouton {
+  height: 36px;
+  padding: 0 16px 0 13px;
+}
+
+.notak-ilot-partage .partage > .bouton svg {
+  transition: transform 280ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 
 .notak-ilot-partage .partage > .bouton:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--notak-ilot-plein, var(--notak-texte, #323b4a)) 88%, var(--notak-carte, #fff));
+  background: linear-gradient(135deg, #b84b36 0%, #b83553 100%);
+  filter: brightness(1.07);
+  box-shadow: 0 8px 20px -4px rgb(184 53 83 / 0.58), inset 0 1px 0 rgb(255 255 255 / 0.24);
+  transform: translateY(-1.5px) scale(1.03);
+}
+
+.notak-ilot-partage .partage > .bouton:hover:not(:disabled) svg {
+  transform: rotate(-12deg) scale(1.16);
+}
+
+.notak-ilot-partage .partage > .bouton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notak-ilot-partage .partage > .bouton,
+  .notak-ilot-partage .partage > .bouton svg {
+    transition: none;
+  }
 }
 
 .notak-ilot-partage .notak-pastilles:empty {
