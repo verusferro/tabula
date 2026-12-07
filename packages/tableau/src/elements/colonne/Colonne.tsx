@@ -67,7 +67,9 @@ function styleDuFond(fond: string | undefined): CSSProperties | undefined {
   const sombre = couleurTexteSur(fond) === TEXTE_CLAIR
   return {
     background: fond,
-    ...(sombre ? ({ '--notak-colonne-texte': '#fff', '--notak-colonne-compte': 'rgb(255 255 255 / 0.6)' } as CSSProperties) : {}),
+    ...(sombre
+      ? ({ '--notak-colonne-texte': '#fff', '--notak-colonne-compte': 'rgb(255 255 255 / 0.72)' } as CSSProperties)
+      : ({ '--notak-colonne-texte': '#323b4a', '--notak-colonne-compte': 'rgb(0 0 0 / 0.5)' } as CSSProperties)),
   }
 }
 

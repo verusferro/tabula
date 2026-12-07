@@ -5,14 +5,15 @@ import type { ReactNode } from 'react'
  * (une carte blanche et ses lignes, une colonne et son en-tête…). Dessins à nous, sur une grille de 56 × 42.
  */
 
-const CARTE = 'var(--notak-carte)'
+const CARTE = 'var(--notak-vignette-carte, var(--notak-carte))'
+const BORD = 'var(--notak-vignette-bord, none)'
 const TRAIT = 'var(--notak-vignette-trait)'
 const ACCENT = 'var(--notak-vignette-accent)'
 
 const Carte = ({ children, x = 4, y = 5, l = 48, h = 32 }: { children?: ReactNode; x?: number; y?: number; l?: number; h?: number }) => (
   <>
     <rect x={x} y={y + 1} width={l} height={h} rx="3" fill="rgb(0 0 0 / 0.08)" />
-    <rect x={x} y={y} width={l} height={h} rx="3" fill={CARTE} />
+    <rect x={x} y={y} width={l} height={h} rx="3" fill={CARTE} stroke={BORD} strokeWidth="1" />
     {children}
   </>
 )
@@ -87,7 +88,7 @@ const DESSINS: Record<string, ReactNode> = {
   ),
   commentaire: (
     <>
-      <path d="M8 6 h40 a3 3 0 0 1 3 3 v20 a3 3 0 0 1 -3 3 h-16 l-4 5 l-4 -5 h-16 a3 3 0 0 1 -3 -3 v-20 a3 3 0 0 1 3 -3 z" fill={CARTE} />
+      <path d="M8 6 h40 a3 3 0 0 1 3 3 v20 a3 3 0 0 1 -3 3 h-16 l-4 5 l-4 -5 h-16 a3 3 0 0 1 -3 -3 v-20 a3 3 0 0 1 3 -3 z" fill={CARTE} stroke={BORD} strokeWidth="1" />
       <Ligne x={13} y={13} l={30} c={ACCENT} e={2} />
       <Ligne x={13} y={19} l={30} c={ACCENT} e={2} />
       <Ligne x={13} y={25} l={18} c={ACCENT} e={2} />
@@ -128,7 +129,7 @@ const DESSINS: Record<string, ReactNode> = {
   ),
   document: (
     <>
-      <path d="M17 3 h16 l8 8 v28 h-24 z" fill={CARTE} />
+      <path d="M17 3 h16 l8 8 v28 h-24 z" fill={CARTE} stroke={BORD} strokeWidth="1" />
       <path d="M33 3 v8 h8" fill="rgb(0 0 0 / 0.07)" />
       <text x="22" y="25" fontSize="8" fontWeight="700" fontFamily="Georgia, serif" fill="var(--notak-texte)">
         T

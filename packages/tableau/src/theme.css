@@ -43,14 +43,20 @@
 
 /* Le chemin du fil, aussi dans le document et la carte ouverts en grand (leur surcouche porte le thème). */
 [data-theme='sombre'] .notak-fil-segment,
-.notak-espace[data-theme='sombre'] .notak-outil-libelle,
 .notak-espace[data-theme='sombre'] .notak-renvoi-info {
   color: rgb(255 255 255 / 0.62);
 }
 
+.notak-espace[data-theme='sombre'] .notak-outil-libelle {
+  color: rgb(255 255 255 / 0.78);
+}
+
 .notak-espace[data-theme='sombre'] .notak-barre-outils {
-  --notak-vignette-trait: #4a505a;
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --notak-vignette-carte: #3a404c;
+  --notak-vignette-bord: rgb(255 255 255 / 0.16);
+  --notak-vignette-trait: #c5ccd8;
+  --notak-vignette-accent: #6ea2ff;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
 }
 
 .notak-espace[data-theme='sombre'] .notak-tiroir {
@@ -111,24 +117,31 @@
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Les colonnes : un gris à peine plus clair que la toile, et leurs teintes assourdies. */
+/* Les colonnes : surface distincte de la toile, teintes franches mais lisibles, et texte clair à fort contraste. */
 .notak-espace[data-theme='sombre'] .notak-toile {
-  --notak-colonne: #24282e;
-  --notak-colonne-gris: #30353c;
-  --notak-colonne-cyan: #1f3a3f;
-  --notak-colonne-vert: #223a2b;
-  --notak-colonne-brun: #3a2f26;
-  --notak-colonne-jaune: #3d3720;
-  --notak-colonne-orange: #3f3020;
-  --notak-colonne-rouge: #402828;
-  --notak-colonne-rose: #40293a;
-  --notak-colonne-violet: #322a42;
-  --notak-colonne-bleu: #243250;
-  --notak-colonne-bleu_nuit: #252c3b;
+  --notak-colonne: #282d36;
+  --notak-colonne-gris: #3d4452;
+  --notak-colonne-cyan: #155e5c;
+  --notak-colonne-vert: #225e2c;
+  --notak-colonne-brun: #6e3b22;
+  --notak-colonne-jaune: #6b5312;
+  --notak-colonne-orange: #854414;
+  --notak-colonne-rouge: #7d242b;
+  --notak-colonne-rose: #7a2661;
+  --notak-colonne-violet: #522e85;
+  --notak-colonne-bleu: #1b4f82;
+  --notak-colonne-bleu_nuit: #293e82;
+  --notak-colonne-texte: #f3f5f8;
+  --notak-colonne-compte: rgb(255 255 255 / 0.72);
+  --notak-colonne-creux: rgb(255 255 255 / 0.06);
+}
+
+.notak-espace[data-theme='sombre'] .notak-colonne {
+  box-shadow: var(--notak-ombre), inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 
 .notak-espace[data-theme='sombre'] .notak-colonne-corps > .notak-carte:not([data-sans-fond]) {
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 
 /* Les boutons de l'application posés dans l'en-tête (Partager, le compte). */
