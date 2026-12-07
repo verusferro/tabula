@@ -2401,7 +2401,7 @@ button.agent-piece-ouvrir:focus-visible {
   background: var(--app-survol);
 }
 
-.plus-entete-menu :is(.activite-panneau, .app-menu, .partage-panneau) {
+.plus-entete-menu :is(.activite-panneau, .app-menu, .partage-panneau, .versions-panneau) {
   position: static;
   width: auto;
   max-height: 50vh;
