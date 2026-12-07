@@ -234,7 +234,7 @@
 .notak-puce[data-statut='futur'] { background: #edf8ee; color: #4eb85a; }
 .notak-puce[data-statut='aujourdhui'] { background: #fff3e9; color: #ff8d22; }
 .notak-puce[data-statut='retard'] { background: #fdefef; color: #e60b0b; }
-.notak-puce[data-genre='assigne']:not([data-vide]) { background: #eaeffe; color: #2f63f7; }
+.notak-puce[data-genre='assigne']:not([data-vide]) { background: color-mix(in srgb, var(--notak-accent, #d94f6a) 13%, transparent); color: var(--notak-accent, #d94f6a); }
 
 .notak-puce:hover {
   filter: brightness(0.97);

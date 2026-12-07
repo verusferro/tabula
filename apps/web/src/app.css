@@ -108,8 +108,9 @@ html[data-theme='sombre'] body {
  */
 :root,
 .notak-espace {
+  --notak-accent: #d94f6a;
   --texte: var(--notak-texte, #323b4a);
-  --accent: var(--notak-accent, #2f6feb);
+  --accent: var(--notak-accent, #d94f6a);
   --fond: var(--notak-fond, #ebedee);
   --carte: var(--notak-carte, #fff);
   --app-pale: color-mix(in srgb, var(--texte) 62%, transparent);
@@ -126,6 +127,7 @@ html[data-theme='sombre'] body {
 
 /* En sombre, comme les îlots : pas d'ombre portée sous une carte, un anneau d'un pixel. */
 [data-theme='sombre'] {
+  --notak-accent: #f4837d;
   --app-danger: #ff8a80;
   --app-ombre-ilot: 0 0 0 1px rgb(255 255 255 / 0.1);
   --app-ombre-menu: 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 40px -10px rgb(0 0 0 / 0.6);
@@ -4000,8 +4002,8 @@ html[data-bureau]:not([data-plein-ecran]) .app-page {
 }
 
 .biblio-premiers-pastille[data-genre='toile'] {
-  background: color-mix(in srgb, #2f6feb 14%, transparent);
-  color: #2f6feb;
+  background: color-mix(in srgb, var(--notak-accent, #d94f6a) 14%, transparent);
+  color: var(--notak-accent, #d94f6a);
 }
 
 .biblio-premiers-pastille[data-genre='arbre'] {
@@ -4286,7 +4288,7 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
   width: 18px;
   height: 18px;
   border-radius: 5px;
-  background: #5b6cf0;
+  background: linear-gradient(135deg, #f08360 0%, #d94f6a 100%);
   color: #fff;
 }
 
@@ -7103,8 +7105,8 @@ button.biblio-arbre-chevron:hover {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: color-mix(in srgb, #2f6feb 14%, transparent);
-  color: #2f6feb;
+  background: color-mix(in srgb, var(--notak-accent, #d94f6a) 14%, transparent);
+  color: var(--notak-accent, #d94f6a);
 }
 
 .biblio-locale-pastille[data-genre='arbre'] {

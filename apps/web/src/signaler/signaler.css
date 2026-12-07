@@ -5,7 +5,7 @@
   --s-doux: #7a8291;
   --s-trait: #e3e6ea;
   --s-champ: #f5f6f7;
-  --s-accent: #2f6feb;
+  --s-accent: #d94f6a;
   position: fixed;
   inset: 0;
   z-index: 2147483000;
@@ -25,7 +25,7 @@
   --s-doux: #9aa1ad;
   --s-trait: #353a42;
   --s-champ: #1b1e23;
-  --s-accent: #5b8ff9;
+  --s-accent: #f4837d;
   background: rgb(0 0 0 / 0.45);
 }
 @keyframes notak-signaler-voile {
