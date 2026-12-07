@@ -2014,6 +2014,43 @@ body:has(.notak-note-barre) .notak-bulle-decouverte[data-ou='milieu'] {
 
 /* ———— Le contenu des menus de la barre : même corps, mêmes champs, mêmes rangées ———— */
 :is(.notak-note-palette, .notak-colonne-palette, .notak-ligne-palette, .notak-decor-menu, .notak-barre-plus-menu) {
+  animation: notak-volet-entree 200ms var(--notak-ressort-doux, cubic-bezier(0.22, 1.18, 0.36, 1)) both;
+}
+
+.notak-tiroir:not([hidden]) {
+  animation: notak-tiroir-entree 220ms var(--notak-ressort-doux, cubic-bezier(0.22, 1.18, 0.36, 1)) both;
+}
+
+@keyframes notak-volet-entree {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes notak-tiroir-entree {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.notak-note-palette, .notak-colonne-palette, .notak-ligne-palette, .notak-decor-menu, .notak-barre-plus-menu),
+  .notak-tiroir:not([hidden]) {
+    animation: none;
+  }
+}
+
+:is(.notak-note-palette, .notak-colonne-palette, .notak-ligne-palette, .notak-decor-menu, .notak-barre-plus-menu) {
   font-size: 13px;
   line-height: 1.3;
 }

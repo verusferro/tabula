@@ -4168,6 +4168,8 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
   border-radius: 14px;
   background: var(--notak-carte, #fff);
   box-shadow: 0 0 0 1px rgb(27 37 54 / 0.08), 0 14px 34px -10px rgb(27 37 54 / 0.3);
+  transform-origin: top center;
+  animation: app-menu-entree 220ms var(--notak-ressort-doux, cubic-bezier(0.22, 1.18, 0.36, 1)) both;
 }
 
 .biblio-menu button {
@@ -4185,12 +4187,23 @@ html[data-bureau]:not([data-plein-ecran]) .biblio-colonne {
   line-height: 1.25;
   text-align: left;
   cursor: pointer;
+  transition: background-color 140ms ease, transform 180ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.biblio-menu button:active {
+  transform: scale(0.97);
 }
 
 .biblio-menu button svg {
   flex: none;
   margin-top: 1px;
   color: var(--biblio-pale);
+  transition: transform 220ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1)), color 140ms ease;
+}
+
+.biblio-menu button:is(:hover, :focus-visible) svg {
+  transform: scale(1.12);
+  color: inherit;
 }
 
 .biblio-menu button:is(:hover, :focus-visible) {
@@ -8018,6 +8031,42 @@ button.biblio-arbre-chevron:hover {
 }
 
 /* Micro-interactions joyeuses sur l'ensemble de l'interface. */
+@keyframes app-menu-entree {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.app-panneau:not([hidden]) {
+  transform-origin: top right;
+  animation: app-menu-entree 220ms var(--notak-ressort-doux, cubic-bezier(0.22, 1.18, 0.36, 1)) both;
+}
+
+.app-menu-ligne {
+  transition: background-color 140ms ease, transform 180ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.app-menu-ligne:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.app-menu-ligne > svg {
+  transition: transform 220ms var(--notak-ressort, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.app-menu-ligne:is(:hover, :focus-visible):not(:disabled) > svg {
+  transform: scale(1.12);
+}
+
+.biblio-nouveau-bouton[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+
 .biblio,
 .biblio-colonne,
 .notak-ilot {
@@ -8097,6 +8146,12 @@ button.biblio-arbre-chevron:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .biblio-menu,
+  .biblio-menu button,
+  .biblio-menu button svg,
+  .app-panneau:not([hidden]),
+  .app-menu-ligne,
+  .app-menu-ligne > svg,
   .bouton-theme,
   .bouton-theme-svg,
   .bouton-theme-disque,
