@@ -190,7 +190,10 @@ function pack() {
   firefoxManifest.browser_specific_settings = {
     gecko: {
       id: 'notak-clipper@verusferro.com',
-      strict_min_version: '128.0',
+      // `data_collection_permissions` needs Firefox 140. What leaves the browser: the clipped page, its address and
+      // its pictures, sent only to the Notak server the user configured.
+      strict_min_version: '140.0',
+      data_collection_permissions: { required: ['websiteContent', 'browsingActivity'] },
     },
   }
   writeFileSync(join(distFirefox, 'manifest.json'), `${JSON.stringify(firefoxManifest, null, 2)}\n`)
