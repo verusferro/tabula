@@ -20,6 +20,17 @@ const Chevron = () => (
   </svg>
 )
 
+function BoutonRetour({ titre, revenir, ref }: { titre: string; revenir(): void; ref: Ref<HTMLButtonElement> }) {
+  return (
+    <button ref={ref} type="button" className="notak-rgt-lien notak-rg-retour" onClick={revenir}>
+      <svg width="13" height="21" viewBox="0 0 13 21" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M10.5 2L2.5 10.5l8 8.5" />
+      </svg>
+      {titre}
+    </button>
+  )
+}
+
 /** Un écran de la pile : la barre du haut (retour, titre, action), puis ce qui défile. */
 function Ecran({ titre, grandTitre, gauche, droite, cache, defile, children, ...reste }: {
   titre: string
@@ -100,16 +111,35 @@ export function ReglagesTelephone({ fermer, ...c }: ContexteReglages & { fermer(
   // La rubrique montrée reste montée après le retour : elle repart vers la droite au lieu de disparaître.
   const [montree, setMontree] = useState<string | null>(null)
   const [poussee, setPoussee] = useState(false)
+  const [sousPage, setSousPage] = useState<{ titre: string; contenu: ReactNode } | null>(null)
   const rubrique = visibles.find((r) => r.id === montree)
   const pile = useRef<HTMLDivElement>(null)
   const defile = useRef<HTMLDivElement>(null)
   const retourBouton = useRef<HTMLButtonElement>(null)
+  const retourSousPage = useRef<HTMLButtonElement>(null)
+  const sourceSousPage = useRef<HTMLElement>(null)
+
+  const fermerSousPage = () => setSousPage(null)
+  const ouvrirSousPage: NonNullable<ContexteReglages['ouvrirSousPage']> = (titre, rendre, source) => {
+    sourceSousPage.current = source
+    setSousPage({ titre, contenu: rendre(fermerSousPage) })
+  }
+  useEffect(() => {
+    if (sousPage) retourSousPage.current?.focus({ preventScroll: true })
+    else {
+      sourceSousPage.current?.focus({ preventScroll: true })
+      sourceSousPage.current = null
+    }
+  }, [sousPage])
 
   const ouvrir = (r: Rubrique) => {
     setMontree(r.id)
     setPoussee(true)
   }
-  const revenir = () => setPoussee(false)
+  const revenir = () => {
+    if (sousPage) fermerSousPage()
+    else setPoussee(false)
+  }
 
   useEffect(() => {
     if (poussee) {
@@ -169,6 +199,7 @@ export function ReglagesTelephone({ fermer, ...c }: ContexteReglages & { fermer(
   const carte = carteCompte(c)
   const compte = carte ? visibles.find((r) => r.id === 'compte') : undefined
   const profil = !compte && c.compte ? visibles.find((r) => r.id === 'profil') : undefined
+  const contexte = { ...c, ouvrirSousPage }
   return (
     <Dialogue
       nu
@@ -178,7 +209,7 @@ export function ReglagesTelephone({ fermer, ...c }: ContexteReglages & { fermer(
       echap={poussee ? revenir : fermer}
       retour={() => document.querySelector<HTMLElement>('.notak-reglages-bouton')}
     >
-      <div ref={pile} className="notak-rgt-pile">
+      <div ref={pile} className="notak-rgt-pile" data-sous-page={sousPage ? '' : undefined}>
         <Ecran
           className="notak-rgt-ecran notak-rgt-racine"
           titre={t('reglages.titre')}
@@ -233,25 +264,32 @@ export function ReglagesTelephone({ fermer, ...c }: ContexteReglages & { fermer(
         <Ecran
           className="notak-rgt-ecran notak-rgt-rubrique"
           titre={rubrique ? lire(rubrique.titre) : ''}
-          cache={!poussee}
+          cache={!poussee || !!sousPage}
           defile={defile}
           onTouchStart={debut}
           onTouchMove={mouvement}
           onTouchEnd={fin}
           onTouchCancel={fin}
-          gauche={
-            <button ref={retourBouton} type="button" className="notak-rgt-lien notak-rg-retour" onClick={revenir}>
-              <svg width="13" height="21" viewBox="0 0 13 21" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M10.5 2L2.5 10.5l8 8.5" />
-              </svg>
-              {t('reglages.titre')}
-            </button>
-          }
+          gauche={<BoutonRetour ref={retourBouton} titre={t('reglages.titre')} revenir={revenir} />}
         >
           {rubrique?.sections.flatMap((s) => s.lignes).map((l) => (
-            <GroupeReglage key={l.id} ligne={l} c={c} />
+            <GroupeReglage key={l.id} ligne={l} c={contexte} />
           ))}
         </Ecran>
+        {sousPage && rubrique && (
+          <Ecran
+            className="notak-rgt-ecran notak-rgt-sous-page"
+            titre={sousPage.titre}
+            cache={false}
+            onTouchStart={debut}
+            onTouchMove={mouvement}
+            onTouchEnd={fin}
+            onTouchCancel={fin}
+            gauche={<BoutonRetour ref={retourSousPage} titre={lire(rubrique.titre)} revenir={revenir} />}
+          >
+            {sousPage.contenu}
+          </Ecran>
+        )}
       </div>
     </Dialogue>
   )

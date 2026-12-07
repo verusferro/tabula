@@ -1,5 +1,5 @@
 import { type ContexteReglages, Icone, type NomIcone, PastillePersonne, type ServiceCompte, reglerRubriqueCompte } from '@notak/tableau'
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, type MouseEvent, useState } from 'react'
 import { estErreurCoque, estServeurDansApp, joindreServeur, oublierServeur, peutJoindreUnServeur, revenirIci } from '../bureau'
 import { t } from '../langue'
 import { type Echec, echecDe, hoteDe, surAppareil, texteErreur } from './acces'
@@ -86,7 +86,7 @@ function Ligne({
   danger?: boolean
   occupe?: boolean
   desactive?: boolean
-  onClick(): void
+  onClick(e: MouseEvent<HTMLButtonElement>): void
 }) {
   return (
     <button type="button" className="compte-serveur-ligne" data-danger={danger || undefined} aria-busy={occupe || undefined} disabled={desactive} onClick={onClick}>
@@ -100,7 +100,7 @@ function Ligne({
   )
 }
 
-function FormulaireMotDePasse({ email, annuler, termine }: { email: string | undefined; annuler(): void; termine(): void }) {
+function FormulaireMotDePasse({ email, termine }: { email: string | undefined; termine(): void }) {
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
 
@@ -144,19 +144,16 @@ function FormulaireMotDePasse({ email, annuler, termine }: { email: string | und
           <input name="confirmation" type="password" autoComplete="new-password" required disabled={envoi} />
         </label>
         {erreur && <p className="connexion-erreur" role="alert">{erreur}</p>}
-        <div className="acces-actions">
-          <button type="button" className="bouton" disabled={envoi} onClick={annuler}>{t('commun.annuler')}</button>
-          <button type="submit" className="bouton bouton-plein" disabled={envoi}>{t(envoi ? 'connexion.enCours' : 'connexion.changerMdp')}</button>
-        </div>
+        <button type="submit" className="bouton bouton-plein" disabled={envoi}>{t(envoi ? 'connexion.enCours' : 'connexion.changerMdp')}</button>
       </form>
     </div>
   )
 }
 
-export function CompteEtServeur({ compte }: { compte?: CompteLu | undefined }) {
+export function CompteEtServeur({ compte, ouvrirSousPage }: { compte?: CompteLu | undefined; ouvrirSousPage?: ContexteReglages['ouvrirSousPage'] }) {
   const { acces } = useAcces()
   const r = useResume(compte)
-  const [vue, setVue] = useState<'compte' | 'formulaire' | 'oublier' | 'motDePasse'>('compte')
+  const [vue, setVue] = useState<'compte' | 'formulaire' | 'oublier'>('compte')
   const [mdpChange, setMdpChange] = useState(false)
   const [occupe, setOccupe] = useState(false)
   const [echec, setEchec] = useState<Echec | null>(null)
@@ -168,18 +165,6 @@ export function CompteEtServeur({ compte }: { compte?: CompteLu | undefined }) {
       <div className="compte-serveur compte-serveur-formulaire">
         <FormulaireAcces mode="dialogue" acces={acces} surLocal={() => setVue('compte')} surFermer={() => setVue('compte')} />
       </div>
-    )
-
-  if (vue === 'motDePasse' && compte)
-    return (
-      <FormulaireMotDePasse
-        email={compte.email}
-        annuler={() => setVue('compte')}
-        termine={() => {
-          setVue('compte')
-          setMdpChange(true)
-        }}
-      />
     )
 
   /** Un geste qui passe par la coque : on attend, et ce qui manque se dit sous les lignes. */
@@ -236,16 +221,30 @@ export function CompteEtServeur({ compte }: { compte?: CompteLu | undefined }) {
             />
           </>
         )}
-        <Ligne
-          icone="verrou"
-          libelle={t('connexion.changerMdp')}
-          suite
-          desactive={occupe}
-          onClick={() => {
-            setMdpChange(false)
-            setVue('motDePasse')
-          }}
-        />
+        {ouvrirSousPage && (
+          <Ligne
+            icone="verrou"
+            libelle={t('connexion.changerMdp')}
+            suite
+            desactive={occupe}
+            onClick={(e) => {
+              setMdpChange(false)
+              ouvrirSousPage(
+                t('connexion.changerMdp'),
+                (retour) => (
+                  <FormulaireMotDePasse
+                    email={compte.email}
+                    termine={() => {
+                      setMdpChange(true)
+                      retour()
+                    }}
+                  />
+                ),
+                e.currentTarget,
+              )
+            }}
+          />
+        )}
         <Ligne icone="deconnexion" libelle={t('compte.deconnexion')} danger desactive={occupe} onClick={() => void deconnecter()} />
       </>
     )
@@ -306,6 +305,6 @@ export function CompteEtServeur({ compte }: { compte?: CompteLu | undefined }) {
 export function brancherReglagesCompte() {
   reglerRubriqueCompte({
     carte: (c: ContexteReglages) => <ResumeCompte compte={c.compte} />,
-    rendre: (c: ContexteReglages) => <CompteEtServeur compte={c.compte} />,
+    rendre: (c: ContexteReglages) => <CompteEtServeur compte={c.compte} ouvrirSousPage={c.ouvrirSousPage} />,
   })
 }

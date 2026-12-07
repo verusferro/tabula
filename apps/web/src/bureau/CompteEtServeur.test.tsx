@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { definirLangue } from '@notak/tableau'
-import { act } from 'react'
+import { act, type ReactNode, useState } from 'react'
 import { type Root, createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CompteEtServeur, ResumeCompte } from './CompteEtServeur'
@@ -122,7 +122,6 @@ describe('le compte, sur la page d’un serveur', () => {
       expect([...hote.querySelectorAll('.compte-serveur-ligne')].map((b) => b.textContent)).toEqual([
         'Changer de serveur',
         'Toiles de cet appareilPour cette fois, sans serveur ni compte',
-        'Changer le mot de passe',
         'Se déconnecter',
       ])
       act(() => bouton(/^Toiles de cet appareil/)!.click())
@@ -141,7 +140,19 @@ describe('le compte, sur la page d’un serveur', () => {
       requetes.push(JSON.parse(String(init?.body)))
       return requetes.length === 1 ? Response.json({ code: 'INVALID_PASSWORD' }, { status: 400 }) : Response.json({})
     })
-    await monter(compte)
+    function AvecNavigation() {
+      const [page, setPage] = useState<ReactNode>(null)
+      return (
+        <>
+          <div hidden={!!page}>
+            <CompteEtServeur compte={compte} ouvrirSousPage={(_titre, rendre) => setPage(rendre(() => setPage(null)))} />
+          </div>
+          {page}
+        </>
+      )
+    }
+    act(() => racine.render(<AvecNavigation />))
+    await attendre()
     act(() => bouton('Changer le mot de passe')!.click())
     const formulaire = hote.querySelector('form')!
     const champ = (nom: string) => formulaire.querySelector<HTMLInputElement>(`input[name="${nom}"]`)!

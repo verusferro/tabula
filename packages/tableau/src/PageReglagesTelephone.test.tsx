@@ -105,7 +105,15 @@ describe('les réglages sur un téléphone', () => {
   })
   it('ouvrent sur la carte « Compte » quand l’application la donne : elle mène au compte et au serveur, photo et couleur dessous', async () => {
     const { reglerRubriqueCompte } = await import('./rubriquesReglages')
-    reglerRubriqueCompte({ carte: (c) => <span className="essai-carte">{c.compte?.nom ?? 'Pas de compte'}</span>, rendre: () => <p className="essai-serveur">notak.exemple.fr</p> })
+    reglerRubriqueCompte({
+      carte: (c) => <span className="essai-carte">{c.compte?.nom ?? 'Pas de compte'}</span>,
+      rendre: (c) => (
+        <p className="essai-serveur">
+          notak.exemple.fr
+          <button type="button" onClick={(e) => c.ouvrirSousPage?.('Changer le mot de passe', () => <input type="password" />, e.currentTarget)}>Mot de passe</button>
+        </p>
+      ),
+    })
     const compte = { nom: 'Ada', couleur: '#2f6feb', photo: null, changerCouleur: async () => {}, changerPhoto: async () => {} }
     try {
       act(() => racine.render(<PageReglages reglages={reglages} changer={() => {}} fermer={() => {}} compte={compte} />))
@@ -118,6 +126,24 @@ describe('les réglages sur un téléphone', () => {
       expect(document.querySelector('.notak-rgt-rubrique .notak-rgt-barre-titre')!.textContent).toBe('Compte')
       expect(document.querySelector('.notak-rgt-rubrique .essai-serveur')).not.toBeNull()
       expect([...document.querySelectorAll('.notak-rgt-rubrique .notak-rgt-entete')].map((h) => h.textContent)).toEqual(['Serveur Notak', 'Photo', 'Couleur du compte'])
+      const rubrique = document.querySelector<HTMLElement>('.notak-rgt-rubrique')!
+      const motDePasse = rubrique.querySelector<HTMLButtonElement>('.essai-serveur button')!
+      act(() => motDePasse.click())
+      const sousPage = document.querySelector<HTMLElement>('.notak-rgt-sous-page')!
+      const retour = sousPage.querySelector<HTMLButtonElement>('.notak-rg-retour')!
+      expect(sousPage.getAttribute('aria-label')).toBe('Changer le mot de passe')
+      expect(sousPage.querySelector('input[type=password]')).not.toBeNull()
+      expect(rubrique.hasAttribute('inert')).toBe(true)
+      expect(retour.textContent).toBe('Compte')
+      expect(document.activeElement).toBe(retour)
+      act(() => retour.click())
+      expect(document.querySelector('input[type=password]')).toBeNull()
+      expect(rubrique.hasAttribute('inert')).toBe(false)
+      expect(document.activeElement).toBe(motDePasse)
+      act(() => motDePasse.click())
+      act(() => document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+      expect(document.querySelector('.notak-rgt-sous-page')).toBeNull()
+      expect(rubrique.hasAttribute('inert')).toBe(false)
       // Sans compte (l'app, sans serveur) : la carte reste, la rubrique aussi.
       act(() => racine.render(<PageReglages reglages={reglages} changer={() => {}} fermer={() => {}} />))
       expect(document.querySelector('.notak-rgt-racine .essai-carte')!.textContent).toBe('Pas de compte')
