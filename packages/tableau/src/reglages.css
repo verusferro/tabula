@@ -898,7 +898,16 @@
 }
 
 .notak-rgt-libre .notak-rg-controle {
+  align-items: flex-start;
   max-width: none;
+}
+
+.notak-rgt-libre :is(.notak-rg-rang, .notak-rg-couleurs) {
+  flex-wrap: wrap;
+}
+
+.notak-rgt-libre :is(.notak-rg-erreur, .notak-rg-note) {
+  text-align: start;
 }
 
 /* Les trois aperçus du mode se partagent la largeur. */

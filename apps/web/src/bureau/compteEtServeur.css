@@ -134,6 +134,10 @@
   margin: 10px 4px 0;
 }
 
+.compte-serveur > .connexion-avis {
+  margin: 10px 16px 0;
+}
+
 /* Dans les réglages, la rubrique est déjà une carte : le compte y pose ses propres groupes, sur le fond de la page. */
 .notak-rgt-carte:has(> .notak-rgt-libre > .compte-serveur) {
   background: none;

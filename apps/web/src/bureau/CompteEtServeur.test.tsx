@@ -22,6 +22,7 @@ afterEach(() => {
   document.body.innerHTML = ''
   retirerCoque()
   vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
 })
 
 /** Laisse passer les promesses et les rendus qui les suivent. */
@@ -121,6 +122,7 @@ describe('le compte, sur la page d’un serveur', () => {
       expect([...hote.querySelectorAll('.compte-serveur-ligne')].map((b) => b.textContent)).toEqual([
         'Changer de serveur',
         'Toiles de cet appareilPour cette fois, sans serveur ni compte',
+        'Changer le mot de passe',
         'Se déconnecter',
       ])
       act(() => bouton(/^Toiles de cet appareil/)!.click())
@@ -131,10 +133,40 @@ describe('le compte, sur la page d’un serveur', () => {
     }
   })
 
-  it('dans un navigateur : le compte et la déconnexion seulement', async () => {
+  it('change le mot de passe du compte sans envoyer deux nouveaux mots de passe différents', async () => {
     vi.stubEnv('VITE_EDITION', 'serveur')
+    const requetes: unknown[] = []
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      expect(url).toBe('/api/auth/change-password')
+      requetes.push(JSON.parse(String(init?.body)))
+      return requetes.length === 1 ? Response.json({ code: 'INVALID_PASSWORD' }, { status: 400 }) : Response.json({})
+    })
     await monter(compte)
-    expect([...hote.querySelectorAll('.compte-serveur-ligne')].map((b) => b.textContent)).toEqual(['Se déconnecter'])
+    act(() => bouton('Changer le mot de passe')!.click())
+    const formulaire = hote.querySelector('form')!
+    const champ = (nom: string) => formulaire.querySelector<HTMLInputElement>(`input[name="${nom}"]`)!
+    act(() => {
+      saisir(champ('actuel'), 'original-password')
+      saisir(champ('nouveau'), 'replacement-password')
+      saisir(champ('confirmation'), 'different-password')
+      formulaire.requestSubmit()
+    })
+    expect(requetes).toEqual([])
+    expect(alerte()).toContain('ne correspondent pas')
+    await act(async () => {
+      saisir(champ('confirmation'), 'replacement-password')
+      formulaire.requestSubmit()
+      await vi.dynamicImportSettled()
+    })
+    expect(requetes).toEqual([{ currentPassword: 'original-password', newPassword: 'replacement-password', revokeOtherSessions: true }])
+    expect(alerte()).toBe('Le mot de passe actuel est incorrect.')
+    expect(hote.querySelector('form')).toBe(formulaire)
+    await act(async () => {
+      formulaire.requestSubmit()
+      await vi.dynamicImportSettled()
+    })
+    expect(hote.querySelector('form')).toBeNull()
+    expect(hote.querySelector('[role="status"]')?.textContent).toBe('Mot de passe changé.')
   })
 
   it('la carte des réglages : le rond, puis le nom et le serveur dessous', async () => {

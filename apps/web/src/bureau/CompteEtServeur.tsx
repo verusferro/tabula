@@ -1,5 +1,5 @@
 import { type ContexteReglages, Icone, type NomIcone, PastillePersonne, type ServiceCompte, reglerRubriqueCompte } from '@notak/tableau'
-import { useState } from 'react'
+import { type FormEvent, useState } from 'react'
 import { estErreurCoque, estServeurDansApp, joindreServeur, oublierServeur, peutJoindreUnServeur, revenirIci } from '../bureau'
 import { t } from '../langue'
 import { type Echec, echecDe, hoteDe, surAppareil, texteErreur } from './acces'
@@ -100,10 +100,64 @@ function Ligne({
   )
 }
 
+function FormulaireMotDePasse({ email, annuler, termine }: { email: string | undefined; annuler(): void; termine(): void }) {
+  const [envoi, setEnvoi] = useState(false)
+  const [erreur, setErreur] = useState<string | null>(null)
+
+  async function envoyer(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (envoi) return
+    const donnees = new FormData(e.currentTarget)
+    const nouveau = String(donnees.get('nouveau') ?? '')
+    if (nouveau !== donnees.get('confirmation')) {
+      setErreur(t('compte.mdpDifferent'))
+      return
+    }
+    setEnvoi(true)
+    setErreur(null)
+    try {
+      // Comme la déconnexion, l'appel ne fait pas partie de l'édition locale.
+      const { changerMotDePasse } = await import('../api')
+      await changerMotDePasse(String(donnees.get('actuel') ?? ''), nouveau)
+      termine()
+    } catch (e) {
+      setErreur(e instanceof Error ? e.message : t('commun.echec'))
+      setEnvoi(false)
+    }
+  }
+
+  return (
+    <div className="compte-serveur compte-serveur-formulaire">
+      <form className="connexion-carte acces-carte" onSubmit={envoyer} aria-label={t('connexion.changerMdp')}>
+        {email && <input type="text" name="username" autoComplete="username" value={email} hidden readOnly />}
+        <label>
+          {t('compte.mdpActuel')}
+          <input name="actuel" type="password" autoComplete="current-password" required disabled={envoi} />
+        </label>
+        <label>
+          {t('connexion.nouveauMdp')}
+          <input name="nouveau" type="password" autoComplete="new-password" required minLength={8} maxLength={200} disabled={envoi} />
+          <small className="connexion-indice">{t('connexion.mdpCourt')}</small>
+        </label>
+        <label>
+          {t('compte.mdpConfirmation')}
+          <input name="confirmation" type="password" autoComplete="new-password" required disabled={envoi} />
+        </label>
+        {erreur && <p className="connexion-erreur" role="alert">{erreur}</p>}
+        <div className="acces-actions">
+          <button type="button" className="bouton" disabled={envoi} onClick={annuler}>{t('commun.annuler')}</button>
+          <button type="submit" className="bouton bouton-plein" disabled={envoi}>{t(envoi ? 'connexion.enCours' : 'connexion.changerMdp')}</button>
+        </div>
+      </form>
+    </div>
+  )
+}
+
 export function CompteEtServeur({ compte }: { compte?: CompteLu | undefined }) {
   const { acces } = useAcces()
   const r = useResume(compte)
-  const [vue, setVue] = useState<'compte' | 'formulaire' | 'oublier'>('compte')
+  const [vue, setVue] = useState<'compte' | 'formulaire' | 'oublier' | 'motDePasse'>('compte')
+  const [mdpChange, setMdpChange] = useState(false)
   const [occupe, setOccupe] = useState(false)
   const [echec, setEchec] = useState<Echec | null>(null)
   const retenu = acces?.serveur ?? null
@@ -114,6 +168,18 @@ export function CompteEtServeur({ compte }: { compte?: CompteLu | undefined }) {
       <div className="compte-serveur compte-serveur-formulaire">
         <FormulaireAcces mode="dialogue" acces={acces} surLocal={() => setVue('compte')} surFermer={() => setVue('compte')} />
       </div>
+    )
+
+  if (vue === 'motDePasse' && compte)
+    return (
+      <FormulaireMotDePasse
+        email={compte.email}
+        annuler={() => setVue('compte')}
+        termine={() => {
+          setVue('compte')
+          setMdpChange(true)
+        }}
+      />
     )
 
   /** Un geste qui passe par la coque : on attend, et ce qui manque se dit sous les lignes. */
@@ -170,6 +236,16 @@ export function CompteEtServeur({ compte }: { compte?: CompteLu | undefined }) {
             />
           </>
         )}
+        <Ligne
+          icone="verrou"
+          libelle={t('connexion.changerMdp')}
+          suite
+          desactive={occupe}
+          onClick={() => {
+            setMdpChange(false)
+            setVue('motDePasse')
+          }}
+        />
         <Ligne icone="deconnexion" libelle={t('compte.deconnexion')} danger desactive={occupe} onClick={() => void deconnecter()} />
       </>
     )
@@ -213,6 +289,7 @@ export function CompteEtServeur({ compte }: { compte?: CompteLu | undefined }) {
       ) : (
         lignes && <div className="compte-serveur-groupe">{lignes}</div>
       )}
+      {mdpChange && <p className="connexion-avis" role="status">{t('compte.mdpChange')}</p>}
       {echec && (
         <p className="connexion-erreur" role="alert">
           {texteErreur(echec, hote || location.host)}

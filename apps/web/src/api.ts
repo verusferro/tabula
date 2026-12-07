@@ -273,6 +273,11 @@ export async function reinitialiser(jeton: string, motDePasse: string): Promise<
   if (!r.ok) throw await refus(r, REFUS_AUTH)
 }
 
+export async function changerMotDePasse(actuel: string, nouveau: string): Promise<void> {
+  const r = await appeler('/api/auth/change-password', { currentPassword: actuel, newPassword: nouveau, revokeOtherSessions: true })
+  if (!r.ok) throw await refus(r, { ...REFUS_AUTH, INVALID_PASSWORD: 'compte.mdpActuelIncorrect' })
+}
+
 /** Part se connecter par le SSO : par l'adresse, dont le domaine route vers le fournisseur, ou droit au fournisseur connu. */
 export async function connexionSso(connexion: { email?: string; providerId?: string }): Promise<void> {
   const r = await appeler('/api/auth/sign-in/sso', { ...connexion, callbackURL: location.href, errorCallbackURL: location.href })

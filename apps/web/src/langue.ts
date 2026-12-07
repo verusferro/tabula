@@ -140,6 +140,11 @@ export const fr: Textes = {
   'compte.envoyer.detail': 'iPhone, favori',
   'compte.envoyer.detailBureau': 'iPhone, menu Partager',
   'compte.deconnexion': 'Se déconnecter',
+  'compte.mdpActuel': 'Mot de passe actuel',
+  'compte.mdpConfirmation': 'Confirmer le nouveau mot de passe',
+  'compte.mdpDifferent': 'Les nouveaux mots de passe ne correspondent pas.',
+  'compte.mdpChange': 'Mot de passe changé.',
+  'compte.mdpActuelIncorrect': 'Le mot de passe actuel est incorrect.',
   'compte.bibliotheque': 'Bibliothèque',
   'compte.bibliotheque.detail': 'Toiles, pages, cartes mentales',
 
@@ -1394,6 +1399,11 @@ export const en: Textes = {
   'compte.envoyer.detail': 'iPhone, bookmarklet',
   'compte.envoyer.detailBureau': 'iPhone, Share menu',
   'compte.deconnexion': 'Sign out',
+  'compte.mdpActuel': 'Current password',
+  'compte.mdpConfirmation': 'Confirm new password',
+  'compte.mdpDifferent': 'The new passwords don’t match.',
+  'compte.mdpChange': 'Password changed.',
+  'compte.mdpActuelIncorrect': 'Current password is incorrect.',
   'compte.bibliotheque': 'Library',
   'compte.bibliotheque.detail': 'Canvases, pages, mind maps',
 
