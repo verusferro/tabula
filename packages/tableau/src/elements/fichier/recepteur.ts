@@ -1,6 +1,6 @@
 import type { Element, Fichier, Operation } from '../../coeur/tableau'
 import { nouvelId } from '../../coeur/tableau'
-import { LARGEUR_COLONNE, nombreColonnes, placerImages } from '../image/geometrie'
+import { LARGEUR_COLONNE, TAILLE_MAX, nombreColonnes, placerImages } from '../image/geometrie'
 import { prisEnImage } from '../image/conversion'
 import { commencerEnvoi } from '../envois'
 import type { ContexteToile } from '../types'
@@ -16,10 +16,10 @@ const HAUTEUR_ICONE = 12
 const HAUTEUR_CARTE = 9
 
 /** Ce que dit l'avis quand un fichier ne part pas. */
-export function messageDeRefus(nom: string, refus: NonNullable<ReturnType<typeof refusDe>>): string {
+export function messageDeRefus(nom: string, refus: NonNullable<ReturnType<typeof refusDe>>, max: number = TAILLE_MAX): string {
   switch (refus.motif) {
     case 'taille':
-      return t('envois.tropGros', { nom, max: '25' })
+      return t('envois.tropGros', { nom, max: String(Math.round(max / (1024 * 1024))) })
     case 'extension':
       return t('envois.extensionRefusee', { ext: refus.extension ?? '' })
     case 'point':
@@ -41,8 +41,8 @@ export function recevoirFichiers(donnees: DataTransfer, ou: { x: number; y: numb
   // Un fichier refusé le dit (taille, extension, nom) : un filtre muet laisse croire que le dépôt n'a pas pris.
   const fichiers: File[] = []
   for (const f of autres) {
-    const refus = refusDe(f.name, f.size)
-    if (refus) annoncer({ texte: messageDeRefus(f.name || t('type.fichier'), refus) })
+    const refus = refusDe(f.name, f.size, depot.tailleMax)
+    if (refus) annoncer({ texte: messageDeRefus(f.name || t('type.fichier'), refus, depot.tailleMax) })
     else fichiers.push(f)
   }
   if (fichiers.length === 0) return null

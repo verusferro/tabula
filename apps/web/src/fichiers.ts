@@ -4,7 +4,13 @@ import { t } from './langue'
 /** Les fichiers vivent sur le serveur : l'adresse d'un fichier est une route, le cookie de session suffit. */
 export const adresseFichier = (id: string) => `/api/fichiers/${encodeURIComponent(id)}`
 
+/** Au-dessus de 25 Mo, le fichier part en morceaux (`/api/fichiers/lots`) pour passer le plafond d'un tunnel. */
+export const SEUIL_LOT = 25 * 1024 * 1024
+/** Plafond annoncé côté client pour les fichiers déposés (aligné sur `FICHIER_LOT_MAX_DEFAUT_MO`). */
+export const FICHIER_LOT_MAX_CLIENT = 256 * 1024 * 1024
+
 export async function envoyerFichier(blob: Blob, progression?: (envoyes: number, total: number) => void): Promise<string> {
+  if (blob.size > SEUIL_LOT) return envoyerEnLots(blob, progression)
   // Pour dire où en est l'envoi, il faut XMLHttpRequest : `fetch` ne montre pas la progression d'un envoi.
   if (progression) return envoyerAvecProgression(blob, progression)
   const r = await fetch('/api/fichiers', {
@@ -15,6 +21,92 @@ export async function envoyerFichier(blob: Blob, progression?: (envoyes: number,
   })
   if (!r.ok) throw new Error(r.status === 413 ? t('fichiers.tropGros') : t('fichiers.envoiImpossible'))
   return ((await r.json()) as { id: string }).id
+}
+
+/**
+ * Envoi par morceaux avec reprise sur coupure ou 409 (décalage resynchronisé via `GET /api/fichiers/lots/:id`).
+ */
+export async function envoyerEnLots(
+  blob: Blob,
+  progression?: (envoyes: number, total: number) => void,
+  options: { fetchImpl?: typeof fetch; delaiMs?: (essai: number) => number } = {},
+): Promise<string> {
+  const f = options.fetchImpl ?? fetch
+  const delaiMs = options.delaiMs ?? ((essai) => 300 * 2 ** essai)
+  const type = blob.type || 'application/octet-stream'
+
+  const init = await f('/api/fichiers/lots', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type, taille: blob.size }),
+  })
+  if (!init.ok) throw new Error(init.status === 413 ? t('fichiers.tropGros') : t('fichiers.envoiImpossible'))
+  const { id, tailleMorceau } = (await init.json()) as { id: string; tailleMorceau: number }
+  const route = `/api/fichiers/lots/${encodeURIComponent(id)}`
+
+  let decalage = 0
+  let echecs = 0
+  const ESSAIS_MAX = 3
+  try {
+    while (decalage < blob.size) {
+      const fin = Math.min(blob.size, decalage + tailleMorceau)
+      const morceau = blob.slice(decalage, fin)
+      let res: Response | null = null
+      try {
+        res = await f(route, {
+          method: 'PUT',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/octet-stream', 'x-decalage': String(decalage) },
+          body: morceau,
+        })
+      } catch {
+        res = null
+      }
+
+      if (res?.ok) {
+        const { recu } = (await res.json()) as { recu: number }
+        decalage = recu
+        echecs = 0
+        progression?.(decalage, blob.size)
+        continue
+      }
+
+      if (res?.status === 409) {
+        const corps = (await res.json().catch(() => null)) as { recu?: number } | null
+        if (typeof corps?.recu === 'number' && corps.recu >= 0 && corps.recu <= blob.size && ++echecs <= ESSAIS_MAX) {
+          decalage = corps.recu
+          progression?.(decalage, blob.size)
+          continue
+        }
+        throw new Error(t('fichiers.envoiImpossible'))
+      }
+
+      if (res && res.status < 500) {
+        throw new Error(res.status === 413 ? t('fichiers.tropGros') : t('fichiers.envoiImpossible'))
+      }
+
+      if (++echecs > ESSAIS_MAX) throw new Error(t('fichiers.envoiImpossible'))
+      const pause = delaiMs(echecs - 1)
+      if (pause > 0) await new Promise((r) => setTimeout(r, pause))
+      try {
+        const etat = await f(route, { credentials: 'same-origin' })
+        if (etat.ok) {
+          const { recu } = (await etat.json()) as { recu: number }
+          if (typeof recu === 'number' && recu >= 0 && recu <= blob.size) decalage = recu
+        }
+      } catch {
+        // Nouvelle tentative au tour suivant depuis le même décalage.
+      }
+    }
+
+    const fini = await f(`${route}/fin`, { method: 'POST', credentials: 'same-origin' })
+    if (!fini.ok) throw new Error(fini.status === 413 ? t('fichiers.tropGros') : t('fichiers.envoiImpossible'))
+    return ((await fini.json()) as { id: string }).id
+  } catch (e) {
+    void f(route, { method: 'DELETE', credentials: 'same-origin' }).catch(() => {})
+    throw e
+  }
 }
 
 function envoyerAvecProgression(blob: Blob, progression: (envoyes: number, total: number) => void): Promise<string> {
@@ -43,6 +135,7 @@ export const adressePhoto = (id: string) => `${adresseFichier(id)}?l=400`
 export const fichiers: DepotFichiers = {
   enregistrer: envoyerFichier,
   adresse: async (id) => adresseFichier(id),
+  tailleMax: FICHIER_LOT_MAX_CLIENT,
 }
 
 /** Un aperçu manqué porte sa cause (`introuvable`, `refuse`…) : la carte la dit. */

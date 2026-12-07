@@ -60,6 +60,7 @@ import { RELATION_DU_ROLE, type Role, auMoins, role, roleDeRelation } from './dr
 import { decouvrirOidc } from './sso.ts'
 import { routesAgent } from './fram.ts'
 import { lireBorne } from './lireBorne.ts'
+import { TAILLE_MORCEAU, creerDepotLots, fichierLotMaxDe, validerDepotFichier } from './lots.ts'
 import { estFormatExport, exporterTexte, langueExport } from './exporter.ts'
 import { ErreurBanque, chercherImages } from './images.ts'
 import { indexerDocument, requeteIndex } from './indexation.ts'
@@ -153,6 +154,8 @@ export interface Contexte {
   demandesBureau?: Demandes
   /** Les autres outils dont les fiches ont chacune leur dossier ici (`NOTAK_RATTACHEMENTS`) ; à défaut, aucun. */
   rattachements?: readonly SourceRattachement[]
+  /** Plafond (octets) des envois en morceaux (`/api/fichiers/lots`) ; à défaut `NOTAK_FICHIER_MAX_MO` (256 Mo). */
+  fichierLotMax?: number
 }
 
 export interface MoyensConnexion {
@@ -2108,6 +2111,12 @@ export function creerApp(ctx: Contexte): Hono {
 
   // ---- Fichiers ----
 
+  const lots = creerDepotLots({
+    dossierFichiers: ctx.dossierFichiers,
+    tailleMax: ctx.fichierLotMax ?? fichierLotMaxDe(),
+    maintenant: ctx.maintenant,
+  })
+
   app.post('/api/fichiers', async (c) => {
     const u = await utilisateurCourant(c)
     if (!u) return c.json({ erreur: 'non connecté', code: 'non_connecte' }, 401)
@@ -2117,8 +2126,9 @@ export function creerApp(ctx: Contexte): Hono {
     if (octets === 'trop gros') return c.json({ erreur: 'trop gros', code: 'trop_gros' }, 413)
     if (!octets) return c.json({ erreur: 'fichier vide', code: 'fichier_vide' }, 400)
 
-    const type = (c.req.header('content-type') ?? 'application/octet-stream').slice(0, 200)
-    return c.json({ id: await ranger(octets, type, u.id) }, 201)
+    const v = validerDepotFichier(c.req.header('content-type'), octets.length, FICHIER_MAX)
+    if (!v.ok) return c.json({ erreur: v.erreur, code: v.code }, v.statut)
+    return c.json({ id: await ranger(octets, v.type, u.id) }, 201)
   })
 
   /** Range un fichier reçu sur le disque et dans la base ; rend son id. */
@@ -2134,6 +2144,54 @@ export function creerApp(ctx: Contexte): Hono {
     }
     return id
   }
+
+  // Envois en morceaux (> 25 Mo, pour passer le plafond de 100 Mo d'un tunnel Cloudflare) : chaque morceau va dans un
+  // `.part` en clair sous `dossierFichiers/.lots/`, effacé à `/fin`, sur `DELETE`, ou par purge après 24 h.
+  app.post('/api/fichiers/lots', async (c) => {
+    const u = await utilisateurCourant(c)
+    if (!u) return c.json({ erreur: 'non connecté', code: 'non_connecte' }, 401)
+    const b = await corps(c)
+    const r = await lots.creer(u.id, b?.type, Number(b?.taille))
+    if (!r.ok) return c.json({ erreur: r.erreur, code: r.code }, r.statut)
+    return c.json({ id: r.id, tailleMorceau: r.tailleMorceau }, 201)
+  })
+
+  app.get('/api/fichiers/lots/:id', async (c) => {
+    const u = await utilisateurCourant(c)
+    if (!u) return c.json({ erreur: 'non connecté', code: 'non_connecte' }, 401)
+    const e = await lots.etat(u.id, c.req.param('id'))
+    if (!e) return c.json({ erreur: 'introuvable', code: 'introuvable' }, 404)
+    return c.json({ recu: e.recu, taille: e.taille })
+  })
+
+  app.put('/api/fichiers/lots/:id', async (c) => {
+    const u = await utilisateurCourant(c)
+    if (!u) return c.json({ erreur: 'non connecté', code: 'non_connecte' }, 401)
+    const annonce = Number(c.req.header('content-length') ?? 0)
+    if (annonce > TAILLE_MORCEAU) return c.json({ erreur: 'trop gros', code: 'trop_gros' }, 413)
+    const decalage = Number(c.req.header('x-decalage'))
+    const octets = await lireBorne(c.req.raw.body, TAILLE_MORCEAU)
+    if (octets === 'trop gros') return c.json({ erreur: 'trop gros', code: 'trop_gros' }, 413)
+    if (!octets) return c.json({ erreur: 'morceau vide', code: 'morceau_vide' }, 400)
+    const r = await lots.ajouter(u.id, c.req.param('id'), decalage, octets)
+    if (!r.ok) return c.json({ erreur: r.erreur, code: r.code, ...(r.recu !== undefined ? { recu: r.recu } : {}) }, r.statut)
+    return c.json({ recu: r.recu })
+  })
+
+  app.post('/api/fichiers/lots/:id/fin', async (c) => {
+    const u = await utilisateurCourant(c)
+    if (!u) return c.json({ erreur: 'non connecté', code: 'non_connecte' }, 401)
+    const r = await lots.finaliser(u.id, c.req.param('id'))
+    if (!r.ok) return c.json({ erreur: r.erreur, code: r.code }, r.statut)
+    return c.json({ id: await ranger(r.octets, r.type, u.id) }, 201)
+  })
+
+  app.delete('/api/fichiers/lots/:id', async (c) => {
+    const u = await utilisateurCourant(c)
+    if (!u) return c.json({ erreur: 'non connecté', code: 'non_connecte' }, 401)
+    if (!(await lots.supprimer(u.id, c.req.param('id')))) return c.json({ erreur: 'introuvable', code: 'introuvable' }, 404)
+    return c.body(null, 204)
+  })
 
   // Une adresse d'image collée sur la toile : le serveur la rapatrie, pour qu'elle ne dépende plus de son site.
   app.post('/api/fichiers/rapatrier', async (c) => {

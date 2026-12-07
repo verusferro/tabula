@@ -22,6 +22,8 @@ export interface DepotFichiers {
   enregistrer(fichier: Blob, progression?: (envoyes: number, total: number) => void): Promise<Id>
   /** Une adresse affichable (`blob:`, `https:`…), ou `null` si le fichier est introuvable. */
   adresse(id: Id): Promise<string | null>
+  /** Plafond (octets) accepté par le dépôt ; à défaut `TAILLE_MAX` (25 Mo). */
+  tailleMax?: number
 }
 
 /** Qui ramène une image du web dans les fichiers du tableau : elle ne dépendra plus du site qui la sert. */

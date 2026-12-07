@@ -15,13 +15,13 @@ const NOMS_REFUSES = new Set(['.htaccess', 'web.config', 'robots.txt', 'crossdom
 export type Refus = { motif: 'vide' | 'point' | 'nom' | 'extension' | 'taille'; extension?: string }
 
 /** Pourquoi ce fichier ne part pas, ou `null` s'il peut partir. */
-export function refusDe(nom: string, taille: number): Refus | null {
+export function refusDe(nom: string, taille: number, max: number = TAILLE_MAX): Refus | null {
   const minuscule = nom.toLowerCase()
   if (taille <= 0) return { motif: 'vide' }
   if (NOMS_REFUSES.has(minuscule)) return { motif: 'nom' }
   if (nom.startsWith('.')) return { motif: 'point' }
   const extension = extensionDe(nom)
   if (EXTENSIONS_REFUSEES.has(extension)) return { motif: 'extension', extension }
-  if (taille > TAILLE_MAX) return { motif: 'taille', extension }
+  if (taille > max) return { motif: 'taille', extension }
   return null
 }
